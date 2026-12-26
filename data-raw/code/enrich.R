@@ -79,7 +79,7 @@ enrich <- function(vehicles) {
     all(insideevs$insideevs_base_msrp_usd > 0),
     all(cars_com$cars_com_base_msrp_usd > 0),
     all(cargurus$cargurus_base_msrp_usd > 0),
-    all(dc$driveclean_msrp_usd > 0), all(afdc$afdc_base_msrp_usd > 0),
+    all(dc$driveclean_msrp_usd > 0), all(afdc$afdc_base_msrp_usd > 0, na.rm = TRUE),
     all(afdc$afdc_battery_kwh > 0), all(trims$msrp > 0),
     !anyDuplicated(trims[c("id", "trim")])
   )
@@ -141,8 +141,8 @@ enrich <- function(vehicles) {
       )
     )
   stopifnot(
-    all(is.na(out$afdc_page) | (out$afdc_electric_mi == out$epa_electric_mi &
-                                out$afdc_total_mi == out$total_range_mi)),
+    all(is.na(out$afdc_electric_mi) | (out$afdc_electric_mi == out$epa_electric_mi &
+                                         out$afdc_total_mi == out$total_range_mi)),
     all(is.na(out$epa_listing_electric_mi) |
           (out$epa_listing_electric_mi >= 0 &
              out$epa_listing_electric_mi <= out$charge_depleting_range_mi))

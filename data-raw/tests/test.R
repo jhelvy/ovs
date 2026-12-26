@@ -487,6 +487,7 @@ stopifnot(
 )
 message("Passed matching and Parquet checks.")
 source("data-raw/tests/test-driveclean.R")
+source("data-raw/tests/test-afdc.R")
 source("data-raw/tests/test-enrichment.R")
 source("data-raw/tests/test-listings.R")
 source("data-raw/tests/test-archive.R")

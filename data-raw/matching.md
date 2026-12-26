@@ -770,6 +770,27 @@ of EPA's file, dated November 20. It has the same 84 columns as the August 2025 
 EV Compare lists the Mercedes-Maybach EQS 680 under its own make, which EPA calls
 Mercedes-Benz. It cites the EPA ID, so accept the match.
 
+## Battery sizes from DOE guides
+
+DOE's guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles),
+[2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and
+[2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) have 321 rows for electric
+vehicles with a battery capacity. Earlier guides give amp-hours, which EPA already reports.
+
+- Match a row on year, make, drive and base model. EPA's combined MPGe and range must be within the
+  row's figures, which can span several wheel sizes.
+- Leave out a vehicle if its rows give different batteries.
+- **Check the size.** EPA's range × 33.7 ÷ MPGe is the energy drawn from the wall for a full charge.
+  Usable capacity in EV Compare is mostly 83–97% of it, because charging loses energy. Accept
+  80–100%, since the guides mostly list total capacity.
+
+The size check left out 172 vehicles, and 13 more had ambiguous rows. Some rows give the wrong version's battery or an impossible size.
+The 2023 iX xDrive50 has 76 kWh for a 324-mile range, and one Taycan row gives both of its packs
+109 kWh. The check cannot find a wrong size that is close to the right one.
+
+This added 418 battery sizes, for 427 of the 736 electric vehicles from 2023–2025. On 35 that EV Compare
+also covers, the guides are 0–8% higher for 29. The largest gap is 17%, on the 2024 Acura ZDX Type S.
+
 ## Archived EPA listings on December 25, 2026
 
 FuelEconomy.gov was still offline, so we looked for its listing pages in the

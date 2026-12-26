@@ -137,7 +137,7 @@
 #' `afdc_page` |  | Page of the PDF guide. | AFDC
 #' `afdc_electric_mi` | miles | Electric range in the guide. Can include blended use. | AFDC
 #' `afdc_total_mi` | miles | Total range in the guide. | AFDC
-#' `afdc_battery_kwh` | kWh | Battery capacity in the guide. Can differ from usable energy. | AFDC
+#' `afdc_battery_kwh` | kWh | Battery capacity in the guide. Usually total capacity. Can exceed usable energy. | AFDC
 #' `afdc_base_msrp_usd` | USD | Base MSRP in the guide. | AFDC
 #' `insideevs_label` |  | Model label in the article. | InsideEVs
 #' `insideevs_base_msrp_usd` | USD | Base MSRP for the wheel configuration. | InsideEVs

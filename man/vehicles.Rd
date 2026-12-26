@@ -129,7 +129,7 @@ A data frame with 50,744 rows and 150 columns.\tabular{llll}{
    \code{afdc_page} \tab  \tab Page of the PDF guide. \tab AFDC \cr
    \code{afdc_electric_mi} \tab miles \tab Electric range in the guide. Can include blended use. \tab AFDC \cr
    \code{afdc_total_mi} \tab miles \tab Total range in the guide. \tab AFDC \cr
-   \code{afdc_battery_kwh} \tab kWh \tab Battery capacity in the guide. Can differ from usable energy. \tab AFDC \cr
+   \code{afdc_battery_kwh} \tab kWh \tab Battery capacity in the guide. Usually total capacity. Can exceed usable energy. \tab AFDC \cr
    \code{afdc_base_msrp_usd} \tab USD \tab Base MSRP in the guide. \tab AFDC \cr
    \code{insideevs_label} \tab  \tab Model label in the article. \tab InsideEVs \cr
    \code{insideevs_base_msrp_usd} \tab USD \tab Base MSRP for the wheel configuration. \tab InsideEVs \cr

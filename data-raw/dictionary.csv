@@ -121,7 +121,7 @@ vehicles,driveclean_url,character,,Page with the DriveClean price.,DriveClean
 vehicles,afdc_page,numeric,,Page of the PDF guide.,AFDC
 vehicles,afdc_electric_mi,numeric,miles,Electric range in the guide. Can include blended use.,AFDC
 vehicles,afdc_total_mi,numeric,miles,Total range in the guide.,AFDC
-vehicles,afdc_battery_kwh,numeric,kWh,Battery capacity in the guide. Can differ from usable energy.,AFDC
+vehicles,afdc_battery_kwh,numeric,kWh,Battery capacity in the guide. Usually total capacity. Can exceed usable energy.,AFDC
 vehicles,afdc_base_msrp_usd,numeric,USD,Base MSRP in the guide.,AFDC
 vehicles,insideevs_label,character,,Model label in the article.,InsideEVs
 vehicles,insideevs_base_msrp_usd,numeric,USD,Base MSRP for the wheel configuration.,InsideEVs

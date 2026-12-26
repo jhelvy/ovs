@@ -149,6 +149,19 @@ The first live run also checks IDs collected from indexed pages.
 Check the extract before running the offline build and tests. The collector
 does not modify the public Parquet file.
 
+### DOE battery sizes
+
+DOE publishes a [guide](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles)
+to each year's electric vehicles, with the battery capacity in kWh from 2023 on.
+
+```sh
+Rscript data-raw/code/read-afdc-guides.R
+```
+
+The [reader](code/read-afdc-guides.R) adds battery sizes to [afdc.csv](afdc.csv) and never changes
+an existing row. Add the year when DOE publishes the 2026 guide. It applies the
+[checks](matching.md#battery-sizes-from-doe-guides) against EPA's range and MPGe.
+
 ### Archived listings
 
 When the site is down, copies of its pages are in the
