@@ -523,7 +523,8 @@ the [US pricing guide](https://media.mbusa.com/storage/media/api/1/releases/9ce9
 On 48384, 48385, 48390 and 48392, EV Compare exceeds MSRP by exactly
 the $1,150 delivery fee. Keep the original observations. The guide also
 prices the AMG EQE SUV (48393) $300 below EPA and the EQB 300 and 350
-(49117 and 49118) $200 below EPA and EV Compare respectively.
+(49117 and 49118) $200 below EPA and EV Compare respectively. The guide has the
+[earlier prices](#price-dates-on-december-26-2026).
 
 ## Porsche variants
 
@@ -549,7 +550,8 @@ price and specifications cannot identify the optional pack.
   and ordinary sedan except where EPA groups them under `/Exec/ST`.
   Keep 4 and 4S separate even in those groups. Retain the 10 Years
   and Platinum editions with the matching sedan. On 43913 CarSheet
-  reports $103,800 and EPA reports $105,000. On 46256 the Platinum
+  reports $103,800 and EPA reports the [2022 price](#price-dates-on-december-26-2026)
+  of $105,000. On 46256 the Platinum
   Edition extends EPA's $109,000 starting price to $118,800.
 - CarSheet classifies both Cayenne bodies as SUVs. Match Coupe by model
   name. The two 2022 `/Coupe` ratings include both bodies. Porsche's
@@ -583,7 +585,8 @@ tables. The Turbo GT costs $230,000 with or without Weissach. The Macan
 4S and Turbo both have 288 miles but cost $84,900 and $105,300.
 For the 2025 Cayenne hybrids (49023–49026 and 49028),
 [Motor Authority](https://www.motorauthority.com/news/1143195_2025-porsche-cayenne-price)
-confirms EPA's prices. DriveClean is $1,700 or $1,800 higher for an unknown reason.
+confirms EPA's prices. DriveClean is $1,700 or $1,800 higher, which fits a
+[later price increase](#price-dates-on-december-26-2026).
 EV Compare exceeds Porsche by $1,995 on 48415, 48729 and 48739. On 48727 it
 lists the 2026 price. Keep those original prices for comparison.
 
@@ -842,6 +845,32 @@ price has no explanation, so the flag stays.
 | 2024 Tesla Model X | 47915 | InsideEVs reports $79,990 in [September 2023](https://insideevs.com/news/684663/tesla-model-s-model-x-price-cuts-standard-range-removal/) and [July 2024](https://insideevs.com/news/727287/tesla-models-modelx-2000usd-price-hike/). DriveClean lists $63,990. |
 | 2022 BMW i4 eDrive40 | 45133 | [BMWBlog](https://www.bmwblog.com/2021/12/23/bmw-i4-epa-miles/) reports $55,400 before destination. DriveClean lists $64,820. |
 
+## Price dates on December 26, 2026
+
+Another search explained 13 of the 30 conflicts left on December 25. No selected
+price changed. The [price review](price-review.csv) has one entry per ID.
+
+| Vehicle | EPA ID | Finding |
+| --- | --- | --- |
+| 2021 Panamera 4 e-Hybrid | 43913 | InsideEVs lists [$103,800 in May 2021](https://insideevs.com/news/504909/2021-porsche-panamera-phevs-range/), as CarSheet does. EPA's $105,000 is the 2022 price and also that of the [2021 Panamera 4S](https://www.slashgear.com/2021-porsche-panamera-pricing-revealed-and-a-track-record-for-620hp-turbo-s-22656321). |
+| 2023 Pacifica Hybrid | 46249 | The price rose during the year. AFDC's $50,495 is below CarSheet and EPA, and Carscoops reports [$51,095 in September 2023](https://www.carscoops.com/2023/09/chrysler-slashes-2024-pacifica-hybrid-lineup-to-two-trims/). |
+| 2024 R1T All-Terrain Dual Large | 47861 | InsideEVs prices the All-Terrain Upgrade at [$3,850](https://insideevs.com/news/668956/2023-rivian-r1t-prices-range/). Added to $79,000, that is DriveClean's $82,850. InsideEVs' $82,500 is the only All-Terrain price in its 2024 table that does not include the full charge. |
+| 2025 AMG EQE SUV | 48393 | Green Car Reports lists [$110,450 in November 2024](https://www.greencarreports.com/news/1144870_2025-mercedes-benz-eqe-suv-price), or $109,300 before the $1,150 delivery fee. EPA has listed $109,600 since May 2025. |
+| 2025 Niro PHEV | 48666 | The 2025 price is [$100 above 2024](https://www.greencarreports.com/news/1144383_2025-kia-niro-hybrid-costs-28-365-phev-costs-35-865). AFDC is $100 below Kia's 2025 price. |
+| 2025 Cayenne E-Hybrids | 49023–49026, 49028 | EPA has the launch prices. Porsche raised the base Cayenne from [$86,695](https://www.motor1.com/news/719938/2025-porsche-cayenne-price/) to [$88,795](https://www.motor1.com/news/765818/porsche-2025-price-increase/) with delivery before July 2025, then raised it again. We did not find DriveClean's exact prices elsewhere. |
+| 2025 EQB 300 and 350 | 49117, 49118 | Green Car Reports lists [$58,150 and $61,800 in February 2025](https://www.greencarreports.com/news/1145836_2025-mercedes-benz-eqb-price), or Mercedes' $57,000 and $60,650 before delivery. The other sources are $200 higher. |
+| 2025 Taycan GTS Sport Turismo | 49122 | DriveClean's $156,100 is 4.2% above launch. The base Taycan rose from [$101,395](https://www.motor1.com/news/707654/2025-porsche-taycan-pricing/) to [$106,250](https://www.motor1.com/news/765818/porsche-2025-price-increase/) with delivery by July 2025. We did not find $156,100 elsewhere. |
+
+Some of the 17 that stay flagged have partial answers.
+
+| Vehicle | EPA ID | What we found |
+| --- | --- | --- |
+| 2019 S 560e | 42209 | Mercedes' [August 2018 guide](https://media.mbusa.com/news/2019-s-class-sedan-quick-reference-guide) lists $109,750 for a car due in late 2019. That is also the 2020 price. Cars.com lists $106,400. |
+| 2022 SF90 Spider | 45179 | DriveClean exceeds Cars.com by exactly $5,000. For 2023 both list $5,000 more than [Motor1](https://www.motor1.com/features/345015/how-much-is-a-ferrari/). This may be a delivery fee, but no page we could read confirms it. |
+| 2023 S 580e | 47279 | Mercedes announced [$122,550](https://media.mbusa.com/news/mercedes-benz-usa-announces-pricing-for-the-all-new-s-class-plug-in-hybrid) in February 2023, as DriveClean lists. CarSheet and EPA have $120,500, which we could not date. |
+| 2024 Tucson Plug-in Hybrid | 47495 | Search results quote CarSheet's prices from a [Hyundai price sheet](https://www.hyundainews.com/assets/documents/original/58171-2024MYTucsonPriceSheetJan032024.pdf) effective January 3, 2024, which we could not open. AFDC is $250 lower and may be an earlier price. |
+| 2025 ID.4 AWD Pro | 48773 | Carscoops lists [$48,995](https://www.carscoops.com/2025/02/vw-ditches-base-2025-id-4-for-now-meaning-starting-price-is-increased-by-5360/) for 2025, as EPA does. DriveClean's $48,495 is unexplained. |
+
 ## Price dates on December 25, 2026
 
 We compared the 41 remaining conflicts with dated news reports, with prices in
@@ -849,7 +878,7 @@ neighboring model years and with archived copies of the EPA listings. Eleven now
 have a `price_date` entry in the [price review](price-review.csv). In each, one
 source lists a launch price, a later price or another model year's price.
 The only selected price to change is the [2025 Lucid Air Pure](#lucid-variants).
-The other 30 stay flagged.
+The other 30 stayed flagged, and [13 more](#price-dates-on-december-26-2026) are now explained.
 
 | Vehicle | EPA ID | What we found |
 | --- | --- | --- |

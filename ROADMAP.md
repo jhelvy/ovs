@@ -362,7 +362,8 @@ and 1,422 plug-ins (94.1%) have a price.
   plug-ins (95.3%) have a price.
 - [x] Compare the 41 remaining conflicts with [dated prices](data-raw/matching.md#price-dates-on-december-25-2026).
   Eleven came from different dates or model years.
-- [ ] Review the remaining 30 flagged conflicts and 71 gaps as evidence appears.
+- [x] Search for the other 30 conflicts again. This [explained 13](data-raw/matching.md#price-dates-on-december-26-2026).
+- [ ] Review the remaining 17 flagged conflicts and 71 gaps as evidence appears.
   Of the gaps, 49 predate 2022 and many were leased or sold only to fleets.
 
 The BYD review started [manual-values.csv](data-raw/manual-values.csv)
