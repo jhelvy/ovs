@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://jhelvy.github.io/ovs/man/ovs_cache_clear.html</loc>
-    <lastmod>2026-12-26T21:28:09.173Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jhelvy.github.io/ovs/man/trims.html</loc>
-    <lastmod>2026-12-26T21:28:09.942Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jhelvy.github.io/ovs/man/vehicles.html</loc>
-    <lastmod>2026-12-26T21:28:10.025Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jhelvy.github.io/ovs/index.html</loc>
-    <lastmod>2026-12-26T21:28:09.099Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jhelvy.github.io/ovs/vignettes/dictionary.html</loc>
-    <lastmod>2026-12-26T21:28:10.047Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jhelvy.github.io/ovs/vignettes/license.html</loc>
-    <lastmod>2026-12-26T21:28:10.047Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jhelvy.github.io/ovs/vignettes/get-started.html</loc>
-    <lastmod>2026-12-26T21:28:10.047Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jhelvy.github.io/ovs/NEWS.html</loc>
-    <lastmod>2026-12-26T21:28:09.079Z</lastmod>
+    <loc>https://jhelvy.github.io/ovs/CITATION.html</loc>
+    <lastmod>2026-12-26T21:30:05.448Z</lastmod>
   </url>
   <url>
     <loc>https://jhelvy.github.io/ovs/LICENSE.html</loc>
-    <lastmod>2026-12-26T21:28:09.086Z</lastmod>
+    <lastmod>2026-12-26T21:30:05.411Z</lastmod>
   </url>
   <url>
-    <loc>https://jhelvy.github.io/ovs/CITATION.html</loc>
-    <lastmod>2026-12-26T21:28:09.118Z</lastmod>
+    <loc>https://jhelvy.github.io/ovs/vignettes/dictionary.html</loc>
+    <lastmod>2026-12-26T21:30:06.633Z</lastmod>
   </url>
   <url>
-    <loc>https://jhelvy.github.io/ovs/vignettes/download.html</loc>
-    <lastmod>2026-12-26T21:28:10.047Z</lastmod>
+    <loc>https://jhelvy.github.io/ovs/vignettes/get-started.html</loc>
+    <lastmod>2026-12-26T21:30:06.633Z</lastmod>
   </url>
   <url>
     <loc>https://jhelvy.github.io/ovs/vignettes/sources.html</loc>
-    <lastmod>2026-12-26T21:28:10.047Z</lastmod>
+    <lastmod>2026-12-26T21:30:06.633Z</lastmod>
   </url>
   <url>
-    <loc>https://jhelvy.github.io/ovs/vignettes/quality.html</loc>
-    <lastmod>2026-12-26T21:28:10.047Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jhelvy.github.io/ovs/man/ovs_versions.html</loc>
-    <lastmod>2026-12-26T21:28:09.827Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jhelvy.github.io/ovs/man/ovs_dictionary.html</loc>
-    <lastmod>2026-12-26T21:28:09.735Z</lastmod>
+    <loc>https://jhelvy.github.io/ovs/man/vehicles.html</loc>
+    <lastmod>2026-12-26T21:30:06.608Z</lastmod>
   </url>
   <url>
     <loc>https://jhelvy.github.io/ovs/man/ovs_data.html</loc>
-    <lastmod>2026-12-26T21:28:09.626Z</lastmod>
+    <lastmod>2026-12-26T21:30:05.984Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jhelvy.github.io/ovs/man/ovs_versions.html</loc>
+    <lastmod>2026-12-26T21:30:06.327Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jhelvy.github.io/ovs/man/trims.html</loc>
+    <lastmod>2026-12-26T21:30:06.515Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jhelvy.github.io/ovs/man/ovs_cache_clear.html</loc>
+    <lastmod>2026-12-26T21:30:05.507Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jhelvy.github.io/ovs/man/ovs_dictionary.html</loc>
+    <lastmod>2026-12-26T21:30:06.161Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jhelvy.github.io/ovs/vignettes/license.html</loc>
+    <lastmod>2026-12-26T21:30:06.633Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jhelvy.github.io/ovs/vignettes/download.html</loc>
+    <lastmod>2026-12-26T21:30:06.633Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jhelvy.github.io/ovs/vignettes/quality.html</loc>
+    <lastmod>2026-12-26T21:30:06.633Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jhelvy.github.io/ovs/index.html</loc>
+    <lastmod>2026-12-26T21:30:05.427Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jhelvy.github.io/ovs/NEWS.html</loc>
+    <lastmod>2026-12-26T21:30:05.404Z</lastmod>
   </url>
 </urlset>
