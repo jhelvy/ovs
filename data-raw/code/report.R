@@ -1,25 +1,28 @@
 library(dplyr)
 library(stringr)
 
-# The published file to compare with is a commit, so rebuilding cannot move it.
-read_previous <- function(name, path = "data-raw/previous-release.txt") {
-  if (!file.exists(path)) return(NULL)
-  commit <- readLines(path)
-  stopifnot(length(commit) == 1L, str_detect(commit, "^[0-9a-f]{40}$"))
-  files <- suppressWarnings(
-    system2("git", c("ls-tree", "--name-only", commit, "data/", "data-raw/output/"),
+# release.R tags every data release. Rebuilding cannot move a tag.
+latest_release <- function(repo = ".") {
+  tag <- suppressWarnings(
+    system2("git", shQuote(c("-C", repo, "describe", "--tags", "--match", "data-*", "--abbrev=0")),
             stdout = TRUE, stderr = FALSE)
   )
-  if (!length(files)) {
-    stop("Cannot read the previous release ", commit, ". Fetch it with git, or delete ", path,
-         " to report a first release.")
-  }
+  if (length(tag)) tag[1] else NULL
+}
+
+read_previous <- function(name, release = latest_release()) {
+  if (is.null(release)) return(NULL)
+  files <- suppressWarnings(
+    system2("git", c("ls-tree", "--name-only", release, "data/", "data-raw/output/"),
+            stdout = TRUE, stderr = FALSE)
+  )
+  if (!length(files)) stop("Cannot read the previous release ", release, ".")
   # Releases before the move to an R package kept the files in data/.
   file <- intersect(str_c(c("data-raw/output/", "data/"), name, ".parquet"), files)
   if (!length(file)) return(NULL)
   tmp <- tempfile(fileext = ".parquet")
   on.exit(unlink(tmp))
-  stopifnot(system2("git", c("show", str_c(commit, ":", file)), stdout = tmp) == 0)
+  stopifnot(system2("git", c("show", str_c(release, ":", file)), stdout = tmp) == 0)
   arrow::read_parquet(tmp, mmap = FALSE)
 }
 

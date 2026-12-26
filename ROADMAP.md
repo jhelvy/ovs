@@ -295,8 +295,7 @@ $1,995 delivery fee. Add an entry to the review only with evidence.
 - [x] Generate a [Markdown summary](data-raw/quality-report.md) from the saved inputs and previous release.
 
 Every build now writes the [report](data-raw/README.md#rebuild-and-test). The baseline
-is the published commit in [previous-release.txt](data-raw/previous-release.txt),
-currently `d3c6021`. Tests reconcile the totals to the Parquet file, rebuild
+is the newest `data-*` release tag. Tests reconcile the totals to the Parquet file, rebuild
 the report from identical inputs, and cover a first release, an EPA revision
 and a new unmatched ID. The report lists 152 unpriced plug-ins, 58 price
 conflicts and 11,778 records with several CarSheet trims. The widest
