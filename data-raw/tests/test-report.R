@@ -51,18 +51,33 @@ test_that("identical inputs reproduce the saved report and report no changes", {
   expect_equal(vapply(same, NROW, integer(1), USE.NAMES = FALSE), rep(0L, 7))
 })
 
+test_that("the report compares with the newest data release in the history", {
+  repo <- tempfile()
+  git <- function(...) {
+    settings <- c("user.name=test", "user.email=test", "commit.gpgsign=false", "tag.gpgsign=false")
+    args <- c("-C", repo, rbind("-c", settings), ...)
+    expect_equal(system2("git", shQuote(args), stdout = FALSE, stderr = FALSE), 0)
+  }
+  dir.create(repo)
+  expect_null(latest_release(repo))
+  git("init", "-b", "main")
+  git("commit", "--allow-empty", "-m", "first")
+  expect_null(latest_release(repo))
+  git("tag", "data-2026.12.25")
+  git("commit", "--allow-empty", "-m", "second")
+  git("tag", "data-2026.12.25.1")
+  git("commit", "--allow-empty", "-m", "package release")
+  git("tag", "v0.1.0")
+  expect_equal(latest_release(repo), "data-2026.12.25.1")
+})
+
 test_that("the first release needs no baseline and a missing one stops the report", {
-  expect_null(read_previous("vehicles", "data-raw/missing.txt"))
+  expect_null(read_previous("vehicles", NULL))
   first <- quality_report(current, current_trims, NULL, NULL, epa_names)
   expect_true("This is the first release, so there is nothing to compare." %in% first)
-  path <- tempfile()
-  writeLines(strrep("0", 40), path)
-  expect_error(read_previous("vehicles", path), "Cannot read the previous release")
-  writeLines("main", path)
-  expect_error(read_previous("vehicles", path))
+  expect_error(read_previous("vehicles", "data-0"), "Cannot read the previous release")
   # This release came before the trims file.
-  writeLines("d3c602120cb059e4f5318d902dada99b26588975", path)
-  expect_null(read_previous("trims", path))
+  expect_null(read_previous("trims", "d3c602120cb059e4f5318d902dada99b26588975"))
 })
 
 test_that("EPA revisions stay separate from changes to evidence and rules", {

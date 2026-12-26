@@ -38,13 +38,12 @@ It adds IDs for new trims to the [registry](ovs-registry.csv) and writes
 coverage by powertrain, model year and make, ambiguous links, unexplained
 conflicts, plug-ins without a price and changes since the previous release.
 
-The report compares with the published file at the commit in
-[previous-release.txt](previous-release.txt), read from the local
-git history. Rebuilding never moves that baseline, so identical inputs give
-an identical report. After publishing a release, replace the hash with the
-commit that was published. Delete the file to report a first release or to
-build outside a git clone. EPA additions, removals and revisions are listed
-apart from changes on EPA records that stayed the same.
+The report compares with the newest data release in the local git history,
+found by its `data-*` tag. Rebuilding never moves a tag, so identical inputs
+give an identical report. Publishing creates the tag on GitHub, so run
+`git pull --tags` afterwards. Without a tag, the build reports a first release.
+EPA additions, removals and revisions are listed apart from changes on EPA
+records that stayed the same.
 
 The tests cover duplicate IDs, trim conflicts, body styles, cross-year matches,
 source precedence, fuel-specific range and preservation of the EPA records.
@@ -235,7 +234,7 @@ replaces them.
 5. Check the files with `Rscript data-raw/release.R`.
 6. Commit and push to `main`.
 7. Publish with `Rscript data-raw/release.R --publish`.
-8. Put the published commit in [previous-release.txt](previous-release.txt).
+8. Run `git pull --tags`, so the next quality report compares with this release.
 
 The new release becomes GitHub's latest, so `ovs_data()` and the download links
 point to it. Never replace the files in a published release. Publish a new
