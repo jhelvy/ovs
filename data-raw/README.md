@@ -64,7 +64,18 @@ Rscript data-raw/tests/test.R
 The EPA step downloads the [uncompressed CSV](https://www.fueleconomy.gov/feg/epadata/vehicles.csv).
 It stops if the download lacks required fields, duplicates IDs, has fewer rows
 or ends earlier than the saved copy. Review legitimate deletions manually.
-If the service returns a maintenance page, keep the previous snapshot.
+If the service returns a maintenance page, use a saved copy. The Wayback Machine
+keeps EPA's [zipped CSV](https://web.archive.org/web/2026*/https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip).
+Unzip it and give its path. The same checks apply:
+
+```sh
+Rscript data-raw/code/refresh.R epa path/to/vehicles.csv
+```
+
+EPA sometimes revises the MPG of older vehicles. CarSheet keeps the ratings it copied,
+so its trims stop matching. Add the old ratings of those IDs to
+[epa-former-ratings.csv](epa-former-ratings.csv), which is used only to match CarSheet.
+The quality report lists the prices and trims that a refresh loses.
 The EV Compare step selects fields from the feed's `models` array.
 To replace CarSheet, copy the scraper's `data-raw/data.parquet` and
 `data-raw/columns.csv` to [carsheet.parquet](carsheet.parquet) and

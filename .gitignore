@@ -5,7 +5,7 @@
 .Ruserdata
 .env
 
-.cache/epa-listings/
+.cache/
 data-raw/driveclean/
 data-raw/output/manifest.json
 

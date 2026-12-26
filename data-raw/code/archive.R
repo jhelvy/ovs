@@ -84,22 +84,72 @@ join_chunks <- function(body) {
   }
 }
 
-# The desktop page compares cars in columns. Accept only a page for one car.
-# It is not used for plug-ins, whose page also reports electric efficiency.
+# The desktop page compares cars in columns. Each row has one cell per car.
+# Reword the car's cells like the mobile page, so both pass the same checks.
 parse_desktop_listing <- function(html, vehicle) {
   doc <- rvest::read_html(charToRaw(html), encoding = "UTF-8")
-  text <- function(css) str_squish(rvest::html_text2(rvest::html_elements(doc, css)))
-  titles <- text("div.allTabs th.sbsCellHeader[scope=col]") |>
+  cells <- function(css, parent = doc) rvest::html_elements(parent, css)
+  text <- function(x) str_squish(rvest::html_text2(x))
+  titles <- text(cells("div.allTabs th.sbsCellHeader[scope=col]")) |>
     str_remove("^X ") |>
     str_remove(" ?Emissions Modified$")
-  if (!identical(titles, with(vehicle, str_squish(paste(year, make, model))))) {
+  column <- which(titles == with(vehicle, str_squish(paste(year, make, model))))
+  prices <- text(cells("div.allTabs div.msrp"))
+  if (length(column) != 1L || length(prices) != length(titles)) {
     stop("Missing or ambiguous vehicle heading")
   }
-  price <- text("div.allTabs div.msrp")
-  combined <- str_extract(text("#tab1 td.combinedMPG")[1], "\\d+$")
-  unit <- if (vehicle$powertrain == "fcev") "mpge" else "mpg"
-  listing_fields(str_squish(paste(str_c(price, collapse = " "), "EPA Fuel Economy Combined:",
-                                  combined, unit)), vehicle)
+  ratings <- if (length(titles) == 1L) doc else cells("#tab1 td.fueleconRow")[[column]]
+  combined <- str_extract(text(cells("td.combinedMPG", ratings)), "\\d+$")
+  range <- text(cells("#tab1 td.range"))[column]
+  miles <- function(pattern) str_match(range, pattern)[, 2]
+  total <- miles("(\\d+) miles Total Range")
+  section <- switch(vehicle$powertrain,
+    bev = str_c(combined[1], " mpge All-Electric Range: ", total, " miles"),
+    # The first rating is for electricity. "All Elec: 0-27 mi" is the electric distance.
+    phev = str_c(
+      combined[2], " mpg Total Range: ", total, " miles",
+      coalesce(str_c(" Blended Gasoline/Electric Range: ", miles("(\\d+) miles Elec \\+ Gas"), " miles"), ""),
+      coalesce(str_c(" Electric Range: ", miles("All Elec: ([0-9 -]+) mi"), " miles"), "")
+    ),
+    fcev = str_c(combined[1], " mpge"),
+    str_c(combined[1], " mpg")
+  )
+  listing_fields(str_squish(str_c(prices[column], " EPA Fuel Economy Combined: ", section)), vehicle)
+}
+
+# The Wayback Machine lists saved comparison pages by address. One page can
+# hold several vehicles.
+parse_wayback <- function(lines) {
+  pages <- str_match(lines, "^(\\d{14}) (\\S+) 200 \\d+$")
+  ids <- lapply(str_match_all(pages[, 3], "[?&]id\\d?=(\\d+)"), \(x) as.integer(x[, 2]))
+  tibble(id = unlist(ids), captured = rep(pages[, 2], lengths(ids)),
+         url = rep(pages[, 3], lengths(ids))) |>
+    distinct() |>
+    arrange(id, desc(captured)) |>
+    mutate(kind = "desktop", file = NA_character_, offset = NA_real_, length = NA_real_)
+}
+
+# Pages stay in the cache, so an interrupted run can resume. Ask for one page
+# at a time and leave a pause, because the Wayback Machine limits requests.
+read_wayback <- function(pages, cache = ".cache/wayback") {
+  dir.create(cache, recursive = TRUE, showWarnings = FALSE)
+  key <- str_replace_all(str_extract(pages$url, "(?<=\\?).*"), "[^a-z0-9]+", "-")
+  files <- file.path(cache, str_c(pages$captured, "-", key, ".html"))
+  Map(function(file, address) {
+    if (!file.exists(file)) {
+      response <- httr2::request(address) |>
+        httr2::req_user_agent("OpenVehicleSpecs (https://github.com/jhelvy/ovs)") |>
+        httr2::req_throttle(capacity = 1, fill_time_s = 3) |>
+        httr2::req_timeout(60) |>
+        httr2::req_retry(max_tries = 3) |>
+        httr2::req_error(is_error = \(x) FALSE) |>
+        httr2::req_perform()
+      if (httr2::resp_status(response) != 200L) return(NULL)
+      writeBin(httr2::resp_body_raw(response), file)
+    }
+    iconv(rawToChar(readBin(file, "raw", file.size(file))), "UTF-8", "UTF-8", sub = "")
+  }, files, str_c("https://web.archive.org/web/", pages$captured, "id_/", pages$url)) |>
+    unname()
 }
 
 # Plug-in pages in the archive add nothing to the reviewed listings.
@@ -108,9 +158,32 @@ archive_targets <- function(vehicles) {
          is.na(msrp_min_usd), is.na(listed_msrp_usd))
 }
 
+read_records <- function(pages) {
+  read_archive(pages$file, pages$offset, pages$length) |>
+    lapply(\(x) tryCatch(read_record(x), error = \(e) NULL))
+}
+
+# Vehicles from 2025 on also gain a listing when another source gives a price.
+wayback_targets <- function(vehicles) {
+  filter(vehicles, year >= 2025 | (year >= 2010 & is.na(msrp_min_usd) & is.na(listed_msrp_usd)))
+}
+
+save_archived <- function(found, saved, path, log_path) {
+  write_listings(rows_insert(saved, select(found, all_of(names(saved))), by = "id"), path)
+  log <- if (file.exists(log_path)) readr::read_csv(log_path, col_types = "icccdd")
+  found |>
+    select(id, captured, url, file, offset, length) |>
+    bind_rows(log) |>
+    arrange(id) |>
+    mutate(across(c(offset, length), \(x) {
+      if_else(is.na(x), NA, format(x, scientific = FALSE, trim = TRUE))
+    })) |>
+    readr::write_csv(log_path, na = "")
+}
+
 # Read the newest page for each vehicle. Try an older one only if the newest
 # cannot be read or describes another configuration.
-collect_archived <- function(vehicles, captures, read = read_archive, tries = 3L) {
+collect_archived <- function(vehicles, captures, read = read_records, tries = 3L) {
   queue <- captures |>
     filter(id %in% vehicles$id) |>
     distinct(id, captured, .keep_all = TRUE) |>
@@ -122,15 +195,15 @@ collect_archived <- function(vehicles, captures, read = read_archive, tries = 3L
   for (i in seq_len(tries)) {
     pages <- filter(queue, try == i, !id %in% done)
     if (!nrow(pages)) next
-    records <- read(pages$file, pages$offset, pages$length)
+    documents <- read(pages)
     results[[i]] <- lapply(seq_len(nrow(pages)), function(k) {
       vehicle <- vehicles[vehicles$id == pages$id[k], ]
       parse <- if (pages$kind[k] == "mobile") parse_listing else parse_desktop_listing
-      row <- tryCatch(parse(read_record(records[[k]]), vehicle), error = \(e) NULL)
+      row <- tryCatch(parse(documents[[k]], vehicle), error = \(e) NULL)
       if (!is.null(row)) bind_cols(row, select(pages[k, ], captured, url, file, offset, length))
     }) |>
       bind_rows()
-    done <- c(done, results[[i]]$id)
+    if (nrow(results[[i]])) done <- c(done, results[[i]]$id)
   }
   bind_rows(results)
 }

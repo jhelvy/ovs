@@ -5,7 +5,7 @@
 \alias{vehicles}
 \title{Vehicles in the Open Vehicle Specs data}
 \format{
-A data frame with 48,671 rows and 150 columns.\tabular{llll}{
+A data frame with 50,744 rows and 150 columns.\tabular{llll}{
    Variable \tab Unit \tab Description \tab Source \cr
    \code{id} \tab  \tab EPA vehicle ID. Unique in this table. \tab EPA \cr
    \code{year} \tab  \tab Model year. \tab EPA \cr

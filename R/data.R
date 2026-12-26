@@ -11,7 +11,7 @@
 #' version. Use [ovs_data()] to load a different one.
 #'
 #' @format
-#' A data frame with 48,671 rows and 150 columns.
+#' A data frame with 50,744 rows and 150 columns.
 #'
 #' Variable | Unit | Description | Source
 #' -------- | ---- | ----------- | ------
@@ -191,7 +191,7 @@
 #' trims here is unresolved, not trimless.
 #'
 #' @format
-#' A data frame with 26,569 rows and 8 columns.
+#' A data frame with 26,641 rows and 8 columns.
 #'
 #' Variable | Unit | Description | Source
 #' -------- | ---- | ----------- | ------

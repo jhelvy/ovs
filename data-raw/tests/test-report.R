@@ -48,6 +48,8 @@ test_that("identical inputs reproduce the saved report and report no changes", {
                                   read_previous("trims"), epa_names),
                    readLines("data-raw/quality-report.md"))
   same <- compare_releases(current, current, epa_names)
+  expect_equal(same$costs, 0)
+  same$costs <- NULL
   expect_equal(vapply(same, NROW, integer(1), USE.NAMES = FALSE), rep(0L, 7))
 })
 
@@ -94,6 +96,14 @@ test_that("EPA revisions stay separate from changes to evidence and rules", {
   expect_equal(changes$dropped_fields, "gone")
   counts <- count_changes(changes$rules)
   expect_equal(c(counts$Gained, counts$Lost, counts$Changed), c(1, 1, 0))
+})
+
+test_that("a new fuel price is not a revised EPA record", {
+  old <- tibble(id = 1:2, comb08 = 30, fuelCost08 = 1500, youSaveSpend = 100)
+  new <- tibble(id = 1:2, comb08 = c(30, 29), fuelCost08 = 1600, youSaveSpend = c(100, 90))
+  changes <- compare_releases(old, new, names(old))
+  expect_equal(unique(changes$epa$id), 2)
+  expect_equal(changes$costs, 1)
 })
 
 test_that("new unmatched EPA IDs are listed until they have a price", {

@@ -368,7 +368,7 @@ test_that("BYD fleet pricing and battery evidence stay with their model years", 
 
 test_that("Lucid prices follow the trim and wheels in the EPA label", {
   out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
-  lucid <- filter(out, make == "Lucid")
+  lucid <- filter(out, make == "Lucid", year <= 2025)
   one <- function(key) filter(lucid, id == key)
   expect_equal(nrow(lucid), 39)
   expect_true(all(!is.na(lucid$msrp_min_usd) | !is.na(lucid$listed_msrp_usd)))

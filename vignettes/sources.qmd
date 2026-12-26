@@ -12,7 +12,7 @@ values are.
 
 | Input | Snapshot | Contribution |
 | --- | --- | --- |
-| [EPA and DOE Find a Car](https://www.fueleconomy.gov/feg/ws/) · [CSV](https://github.com/jhelvy/ovs/blob/main/data-raw/vehicles.csv) | Archived August 2025 | All 84 source fields, including vehicle ID, model year, fuel, drive, efficiency, range and emissions. Determines the set and order of rows. |
+| [EPA and DOE Find a Car](https://www.fueleconomy.gov/feg/ws/) · [CSV](https://github.com/jhelvy/ovs/blob/main/data-raw/vehicles.csv) | November 20, 2026, from the [Wayback Machine](https://web.archive.org/web/20261129155802/https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip) | All 84 source fields, including vehicle ID, model year, fuel, drive, efficiency, range and emissions. Determines the set and order of rows. |
 | [CarSheet](https://carsheet.io/) · [Parquet](https://github.com/jhelvy/ovs/blob/main/data-raw/carsheet.parquet) · [column dictionary](https://github.com/jhelvy/ovs/blob/main/data-raw/carsheet-columns.csv) | December 22, 2026 scrape, 65,310 rows from 1990 through a partial 2025 | Historical trims, MSRP, horsepower, curb weight and range. The input is the parsed output of the separate CarSheet scraper. |
 | [EV Compare](https://evcompare.org/data/evs.json) · [selected fields](https://github.com/jhelvy/ovs/blob/main/data-raw/evcompare.json) | September 2, 2026, 154 BEV trims for 2024–2027 | Recent BEV prices, usable battery capacity and DC charging power. The extract retains the identifiers, URLs and values used by the build. |
 

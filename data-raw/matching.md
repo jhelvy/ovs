@@ -746,6 +746,30 @@ and the [30 kWh version](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=3
 both show $29,010–$36,790 despite different ranges of 84 and 107 miles.
 The listings alone cannot assign either price to a battery pack.
 
+## EPA data from November 2026
+
+FuelEconomy.gov is still offline, so the EPA records come from the Wayback Machine's
+[November 29, 2026 copy](https://web.archive.org/web/20261129155802/https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip)
+of EPA's file, dated November 20. It has the same 84 columns as the August 2025 copy.
+
+- **Added.** 2,074 vehicles: 36 for 2025, 1,187 for 2026 and 851 for 2027. Of these, 586 are
+  BEVs and 60 are PHEVs.
+- **Removed.** One 2025 Porsche 911 Carrera GTS Cabriolet (49036). It had no price or trim here, and
+  the same car is still listed as 49035.
+- **Fuel costs.** `fuelCost08`, `fuelCostA08` and `youSaveSpend` changed on nearly every record,
+  because EPA recalculates them with current fuel prices. The quality report counts
+  these apart from other revisions.
+- **Nissan ratings.** EPA changed city or highway MPG on 43 Nissans from 2017–2025, and combined MPG fell by 1 on 14 of
+  them. CarSheet
+  has the old ratings, so matching on the new ones would have dropped 79 trims and two prices.
+  Match these on [EPA's former ratings](epa-former-ratings.csv). Every price and
+  trim stayed the same. `vehicles.parquet` has the new ratings.
+- **Names.** Six Toyota Corolla Hybrids gained "(Sport/Normal/Eco Modes)". Two are in the
+  saved listings, which now use the new name.
+
+EV Compare lists the Mercedes-Maybach EQS 680 under its own make, which EPA calls
+Mercedes-Benz. It cites the EPA ID, so accept the match.
+
 ## Archived EPA listings on December 25, 2026
 
 FuelEconomy.gov was still offline, so we looked for its listing pages in the
