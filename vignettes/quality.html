@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d0abcfe0c7c52c3686591bf3cecdc4e9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c3f2b8af642fc90fe1dca1b2e80821ca.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -450,8 +450,8 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><code>msrp_conflict</code></td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">540</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">553</td>
 <td style="text-align: right;">941</td>
 </tr>
 <tr class="even">
@@ -462,17 +462,17 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td><code>manually_reviewed</code></td>
-<td style="text-align: right;">661</td>
-<td style="text-align: right;">779</td>
+<td style="text-align: right;">669</td>
+<td style="text-align: right;">771</td>
 <td style="text-align: right;">71</td>
 </tr>
 </tbody>
 </table>
-<p>Across all powertrains, 24,447 of 28,171 prices have an <code>exact</code> match, 173 are <code>reviewed</code>, 2,336 are <code>partial</code> and 1,215 are <code>unconfirmed</code>. No other powertrain has a second price source, so <code>msrp_conflict</code> is missing there. As a check, we compared 206 archived EPA prices with prices we already had. 199 overlapped. EPA listings often give one price or interval for the whole model, so it may not describe a particular engine or trim.</p>
+<p>Across all powertrains, 24,446 of 28,171 prices have an <code>exact</code> match, 174 are <code>reviewed</code>, 2,336 are <code>partial</code> and 1,215 are <code>unconfirmed</code>. No other powertrain has a second price source, so <code>msrp_conflict</code> is missing there. As a check, we compared 206 archived EPA prices with prices we already had. 199 overlapped. EPA listings often give one price or interval for the whole model, so it may not describe a particular engine or trim.</p>
 </section>
 <section id="price-differences" class="level2">
 <h2 class="anchored" data-anchor-id="price-differences">Price differences</h2>
-<p>Prices disagree on 106 plug-ins. The <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv">price review</a> explains 76 of them, 19 as <code>destination</code> fees, 29 as <code>price_date</code>, 16 as <code>options</code> and 12 as <code>trim</code> coverage. Each entry records the lowest and highest observed price. The build stops if those prices change, so an old explanation cannot hide a new difference. The other 30 stay flagged. They range from $50 on the 2023 V60 T8 (46262) to $16,000 on the 2024 Model X (47915). A flag does not identify which source is wrong. The CarSheet common starting price is excluded because it ignores wheels and options by design.</p>
+<p>Prices disagree on 106 plug-ins. The <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv">price review</a> explains 89 of them, 19 as <code>destination</code> fees, 41 as <code>price_date</code>, 17 as <code>options</code> and 12 as <code>trim</code> coverage. Each entry records the lowest and highest observed price. The build stops if those prices change, so an old explanation cannot hide a new difference. The other 17 stay flagged. They range from $50 on the 2023 V60 T8 (46262) to $16,000 on the 2024 Model X (47915). A flag does not identify which source is wrong. The CarSheet common starting price is excluded because it ignores wheels and options by design.</p>
 
 
 </section>
