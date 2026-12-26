@@ -17,19 +17,7 @@ The file has 48,671 EPA records and 150 columns. 1,511 records are plug-ins and 
 
 Values added to EPA records that did not change. New fields: none. Dropped fields: none.
 
-| Field | Gained | Lost | Changed |
-| --- | ---: | ---: | ---: |
-| msrp_usd | 0 | 0 | 1 |
-| msrp_min_usd | 0 | 0 | 1 |
-| msrp_max_usd | 0 | 0 | 1 |
-| msrp_source | 0 | 0 | 1 |
-| manufacturer_min_usd | 1 | 0 | 0 |
-| manufacturer_max_usd | 1 | 0 | 0 |
-| match_method | 0 | 0 | 1 |
-| match_quality | 0 | 0 | 1 |
-| msrp_n_sources | 0 | 0 | 1 |
-| msrp_conflict | 0 | 0 | 11 |
-| manually_reviewed | 0 | 0 | 6 |
+None.
 
 ### Values on revised EPA records
 
@@ -37,16 +25,13 @@ None.
 
 ### Lost or changed prices and electric ranges
 
-| ID | Vehicle | Field | Before | After |
-| --- | --- | --- | --- | --- |
-| 48374 | 2025 Lucid Air Pure RWD with 19 inch wheels | msrp_max_usd | 70900 | 69900 |
-| 48374 | 2025 Lucid Air Pure RWD with 19 inch wheels | msrp_min_usd | 70900 | 69900 |
+None.
 
 ### Trims
 
 - New trims: 0
 - Trims no longer listed: 0
-- Changed MSRPs: 1
+- Changed MSRPs: 0
 
 ## New EPA IDs awaiting matches
 
