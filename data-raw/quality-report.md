@@ -19,8 +19,16 @@ Values added to EPA records that did not change. New fields: none. Dropped field
 
 | Field | Gained | Lost | Changed |
 | --- | ---: | ---: | ---: |
+| msrp_usd | 0 | 0 | 1 |
+| msrp_min_usd | 0 | 0 | 1 |
+| msrp_max_usd | 0 | 0 | 1 |
+| msrp_source | 0 | 0 | 1 |
+| manufacturer_min_usd | 1 | 0 | 0 |
+| manufacturer_max_usd | 1 | 0 | 0 |
+| match_method | 0 | 0 | 1 |
+| match_quality | 0 | 0 | 1 |
 | msrp_conflict | 0 | 0 | 13 |
-| manually_reviewed | 0 | 0 | 7 |
+| manually_reviewed | 0 | 0 | 8 |
 
 ### Values on revised EPA records
 
@@ -28,13 +36,16 @@ None.
 
 ### Lost or changed prices and electric ranges
 
-None.
+| ID | Vehicle | Field | Before | After |
+| --- | --- | --- | --- | --- |
+| 47279 | 2023 Mercedes-Benz S580e 4matic | msrp_max_usd | 120500 | 122550 |
+| 47279 | 2023 Mercedes-Benz S580e 4matic | msrp_min_usd | 120500 | 122550 |
 
 ### Trims
 
 - New trims: 0
 - Trims no longer listed: 0
-- Changed MSRPs: 0
+- Changed MSRPs: 1
 
 ## New EPA IDs awaiting matches
 
@@ -364,12 +375,12 @@ None.
 | hev | model | partial | 12 |
 | hev | model | unconfirmed | 47 |
 | other | epa_id | exact | 1 |
-| phev | base_rating | exact | 167 |
+| phev | base_rating | exact | 166 |
 | phev | crosswalk | exact | 17 |
 | phev | crosswalk | partial | 14 |
 | phev | crosswalk | unconfirmed | 3 |
 | phev | curated | exact | 1 |
-| phev | curated | reviewed | 24 |
+| phev | curated | reviewed | 25 |
 | phev | drive_label | exact | 8 |
 | phev | epa_id | exact | 106 |
 | phev | model | exact | 57 |
@@ -426,7 +437,7 @@ None.
 | 48660 | 2025 Ferrari SF90 Spider | cars_com $590,000, cargurus $572,439 |
 | 47495 | 2024 Hyundai Tucson Plug-in Hybrid | carsheet $38,725–$45,450, epa_listing $38,725–$45,450, afdc $38,475 |
 | 42209 | 2019 Mercedes-Benz S560e | manufacturer $109,750, cars_com $106,400 |
-| 47279 | 2023 Mercedes-Benz S580e 4matic | carsheet $120,500, epa_listing $120,500, driveclean $122,550, afdc $124,000 |
+| 47279 | 2023 Mercedes-Benz S580e 4matic | manufacturer $122,550, carsheet $120,500, epa_listing $120,500, driveclean $122,550, afdc $124,000 |
 | 47000 | 2023 Rivian R1T 21 inch Dual Large | driveclean $83,500, insideevs $79,000 |
 | 47001 | 2023 Rivian R1T 21 inch Performance Dual Large | driveclean $92,000, insideevs $84,000 |
 | 47915 | 2024 Tesla Model X | epa_listing $79,990, driveclean $63,990 |

@@ -84,9 +84,9 @@ never counts as agreement. The rules live in [quality.R](https://github.com/jhel
 | --- | ---: | ---: | ---: |
 | `msrp_conflict` | 17 | 553 | 941 |
 | `range_conflict` | 16 | 879 | 616 |
-| `manually_reviewed` | 668 | 772 | 71 |
+| `manually_reviewed` | 669 | 771 | 71 |
 
-Across all powertrains, 24,447 of 28,171 prices have an `exact` match, 173
+Across all powertrains, 24,446 of 28,171 prices have an `exact` match, 174
 are `reviewed`, 2,336 are `partial` and 1,215 are `unconfirmed`.
 No other powertrain has a second price source, so `msrp_conflict` is
 missing there. As a check, we compared 206 archived EPA prices with prices we

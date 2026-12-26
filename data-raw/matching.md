@@ -847,8 +847,8 @@ price has no explanation, so the flag stays.
 
 ## Price dates on December 26, 2026
 
-Another search explained 13 of the 30 conflicts left on December 25. No selected
-price changed. The [price review](price-review.csv) has one entry per ID.
+Another search explained 13 of the 30 conflicts left on December 25. The only
+selected price to change is the 2023 S 580e, below. The [price review](price-review.csv) has one entry per ID.
 
 | Vehicle | EPA ID | Finding |
 | --- | --- | --- |
@@ -867,7 +867,7 @@ Some of the 17 that stay flagged have partial answers.
 | --- | --- | --- |
 | 2019 S 560e | 42209 | Mercedes' [August 2018 guide](https://media.mbusa.com/news/2019-s-class-sedan-quick-reference-guide) lists $109,750 for a car due in late 2019. That is also the 2020 price. Cars.com lists $106,400. |
 | 2022 SF90 Spider | 45179 | DriveClean exceeds Cars.com by exactly $5,000. For 2023 both list $5,000 more than [Motor1](https://www.motor1.com/features/345015/how-much-is-a-ferrari/). This may be a delivery fee, but no page we could read confirms it. |
-| 2023 S 580e | 47279 | Mercedes announced [$122,550](https://media.mbusa.com/news/mercedes-benz-usa-announces-pricing-for-the-all-new-s-class-plug-in-hybrid) in February 2023, as DriveClean lists. CarSheet and EPA have $120,500, which we could not date. |
+| 2023 S 580e | 47279 | Mercedes announced [$122,550](https://media.mbusa.com/news/mercedes-benz-usa-announces-pricing-for-the-all-new-s-class-plug-in-hybrid) in February 2023, as DriveClean lists. Use that price. CarSheet and EPA have $120,500, which we could not date, so the flag stays. |
 | 2024 Tucson Plug-in Hybrid | 47495 | Search results quote CarSheet's prices from a [Hyundai price sheet](https://www.hyundainews.com/assets/documents/original/58171-2024MYTucsonPriceSheetJan032024.pdf) effective January 3, 2024, which we could not open. AFDC is $250 lower and may be an earlier price. |
 | 2025 ID.4 AWD Pro | 48773 | Carscoops lists [$48,995](https://www.carscoops.com/2025/02/vw-ditches-base-2025-id-4-for-now-meaning-starting-price-is-increased-by-5360/) for 2025, as EPA does. DriveClean's $48,495 is unexplained. |
 
