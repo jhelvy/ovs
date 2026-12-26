@@ -401,6 +401,9 @@ test_that("individual sources fill reviewed gaps and leave uncertain prices open
   out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   one <- function(key) filter(out, id == key)
   expect_equal(one(47831)$msrp_usd, 32675)
+  # CarSheet and EPA list less than Mercedes announced for the 2023 S 580e.
+  expect_equal(one(47279)$msrp_usd, 122550)
+  expect_equal(one(47279)$carsheet_msrp_min_usd, 120500)
   expect_equal(c(one(47449)$msrp_min_usd, one(47449)$msrp_max_usd), c(36675, 41045))
   # These sources give a starting price without tying trims to the EPA ID.
   starting <- filter(out, id %in% c(42291, 42373, 42374, 44778, 44779)) |> arrange(id)
