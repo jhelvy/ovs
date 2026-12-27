@@ -107,7 +107,7 @@ median_range <- bevs |>
   )
 
 median_range |>
-  filter(year %in% c(2012, 2016, 2020, 2025))
+  filter(year %in% c(2012, 2016, 2020, 2026))
 ```
 
 Plot every vehicle as a dot and the medians as lines. The chart uses ggplot2 and
@@ -117,7 +117,7 @@ cowplot.
 #| message: false
 #| fig-width: 8
 #| fig-height: 5
-#| fig-alt: "Median electric range by model year, 2012 to 2025. Other makes rise from 76 to about 290 miles. Tesla rises from 265 to 325 miles."
+#| fig-alt: "Median electric range by model year, 2012 to 2027. Other makes rise from 76 to about 308 miles. Tesla rises from 265 to 326 miles."
 library(ggplot2)
 library(cowplot)
 
@@ -134,7 +134,7 @@ ggplot(median_range, aes(x = year, y = range_mi, color = group)) +
     hjust = 0, nudge_x = 0.4
   ) +
   scale_x_continuous(
-    breaks = seq(2012, 2024, 2),
+    breaks = seq(2012, 2026, 2),
     expand = expansion(mult = c(0.02, 0.2))
   ) +
   scale_y_continuous(limits = c(0, NA)) +
@@ -154,8 +154,8 @@ ggplot(median_range, aes(x = year, y = range_mi, color = group)) +
   )
 ```
 
-The median for other makes rose from 76 miles in 2012 to about 290 in 2025, and
-the gap with Tesla shrank from 189 miles to about 37.
+The median for other makes rose from 76 miles in 2012 to 294 in 2026, and
+the gap with Tesla shrank from 189 miles to 31. Model year 2027 is still incomplete.
 
 - **Check who is in each group.** Tesla has 18 of the 31 electric vehicles in
   2016. One median for all makes would jump from 90 to 218 miles that year, even

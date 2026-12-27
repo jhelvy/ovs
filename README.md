@@ -4,7 +4,7 @@
 
 Open Vehicle Specs adds prices, driving ranges, and other vehicle specifications to the US
 [FuelEconomy.gov vehicle table](https://www.fueleconomy.gov/feg/download.shtml).
-It covers 48,671 vehicles (including trim-level details) from model years 1984 to 2026 in two tables that join
+It covers 50,744 vehicles (including trim-level details) from model years 1984 to 2027 in two tables that join
 on the EPA `id`:
 
 | Table | One row per | Holds |
@@ -40,10 +40,11 @@ vehicles = pd.read_parquet(
 
 ## What to know first
 
-- **Prices are incomplete.** 28,171 vehicles have one, including 95% of electric
-  vehicles and plug-in hybrids and 92% of all vehicles from 2010 on. Prices are MSRPs in nominal dollars.
-- **Trims are incomplete.** 26,569 trims cover 13,894 vehicles.
-- **Recent years are thin.** The EPA records are from August 13, 2025.
+- **Prices are incomplete.** 28,794 vehicles have one. For model years 2010 to 2025, that is
+  93% of all vehicles and 95% of electric vehicles and plug-in hybrids. Prices are MSRPs in nominal dollars.
+- **Trims are incomplete.** 26,765 trims cover 14,060 vehicles.
+- **Recent years are thin.** The EPA records are from November 20, 2026. Only 40% of 2026
+  vehicles and 5% of 2027 vehicles have a price so far.
 
 [Get started](https://jhelvy.github.io/ovs/vignettes/get-started.html) shows how to use both tables, and
 [Sources](https://jhelvy.github.io/ovs/vignettes/sources.html) explains where each value comes from.
