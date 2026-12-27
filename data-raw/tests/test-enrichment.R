@@ -541,6 +541,9 @@ test_that("carmakers' 2026 and 2027 prices go to one version and leave out deliv
   expect_equal(delivered$msrp_min_usd, c(34900, 45300, 27600))
   expect_equal(delivered$evcompare_msrp_min_usd - delivered$msrp_min_usd, c(1450, 1450, 1395))
   expect_false(any(delivered$msrp_conflict))
+  expect_equal(bounds(50372), c(27600, 31600))
+  # Tesla's 2026 cars came with a $10,000 increase.
+  expect_equal(c(one(49741)$msrp_usd, one(49742)$msrp_usd), c(94990, 109990))
   # Its price for the Gravity Touring is $1,625 higher, which matches no known fee.
   expect_equal(one(50221)$msrp_usd, 79900)
   expect_true(one(50221)$msrp_conflict)
@@ -550,6 +553,9 @@ test_that("carmakers' 2026 and 2027 prices go to one version and leave out deliv
   expect_equal(bounds(50450), c(47500, 55900))
   # Where wheel sizes share a price list, the other sizes stay open.
   expect_true(all(is.na(filter(out, id %in% c(50451, 50697, 50873, 51012))$msrp_min_usd)))
-  expect_equal(one(49693)$listed_msrp_usd, 84990)
-  expect_true(is.na(one(49694)$listed_msrp_usd))
+  expect_equal(one(49693)$msrp_usd, 84990)
+  expect_true(is.na(one(49694)$msrp_usd))
+  # Rivian prices the 2027 R1S Premium with 22-inch wheels and the R1T with 20-inch.
+  expect_equal(c(one(50670)$msrp_usd, one(50681)$msrp_usd), c(83990, 79990))
+  expect_true(all(is.na(filter(out, id %in% c(50669, 50682))$msrp_min_usd)))
 })

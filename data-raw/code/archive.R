@@ -10,7 +10,7 @@ listing_keys <- c(
 
 archive_request <- function(file, offset, length) {
   httr2::request(paste0(archive_url, file)) |>
-    httr2::req_user_agent("OpenVehicleSpecs (https://github.com/jhelvy/ovs)") |>
+    httr2::req_user_agent("R httr2") |>
     httr2::req_headers(Range = sprintf("bytes=%.0f-%.0f", offset, offset + length - 1)) |>
     httr2::req_timeout(60) |>
     httr2::req_retry(max_tries = 3)
@@ -138,7 +138,7 @@ read_wayback <- function(pages, cache = ".cache/wayback") {
   Map(function(file, address) {
     if (!file.exists(file)) {
       response <- httr2::request(address) |>
-        httr2::req_user_agent("OpenVehicleSpecs (https://github.com/jhelvy/ovs)") |>
+        httr2::req_user_agent("R httr2") |>
         httr2::req_throttle(capacity = 1, fill_time_s = 3) |>
         httr2::req_timeout(60) |>
         httr2::req_retry(max_tries = 3) |>

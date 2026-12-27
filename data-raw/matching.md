@@ -809,14 +809,15 @@ size the source calls standard, and the others stay open.
 | Mercedes-Benz | Use the [2026](https://media.mbusa.com/download-media/11092) and [2027](https://media.mbusa.com/download-media/51418) guides. The GLC 400's "up to 350 miles" is 50856. The 2027 GLB 250+ and AMG GT stay open: one has two wheel versions and the other has no price yet. |
 | Nissan | EV Compare gives the LEAF S+ steel wheels and the SV+ 18-inch alloys. That leaves the 19-inch version for the [Platinum+](https://usa.nissannews.com/en-US/releases/2026-nissan-leaf-pricing). |
 | Porsche | The January 2026 [Taycan](https://newsroom.porsche.com/dam/jcr:d4c6c8d5-14cc-46be-9707-3dae22d89e60/20260106_TaycanTechSpecs.pdf) and [Macan](https://newsroom.porsche.com/dam/jcr:82fd2b33-f0be-47f8-a4cf-d88d64b3e30e/260105%20Macan%20Electric%20Specs.pdf) tables price each battery. All 15 Taycan ranges match EPA's. The Macan and Macan 4 come with 20-inch wheels. |
-| Rivian | [InsideEVs](https://insideevs.com/news/762663/2026-rivian-r1t-r1s-price/) lists 2026 starting prices and [Motor1](https://www.motor1.com/news/804834/2027-rivian-r1s-rit-trims-pricing-updates/) lists 2027. Neither ties them to wheels. Dual-motor and Premium prices go to 20-inch road tires, which DriveClean shows as the cheapest in 2025. The 2027 Performance and Quad have several wheel choices and stay open. InsideEVs prints $83,900 for the 2026 R1S Dual Large, which does not follow its other prices, so leave it open too. |
+| Rivian | [Drive Tesla](https://driveteslacanada.ca/news/rivian-announces-2026-r1t-and-r1s-pricing-in-the-u-s/) lists 2026 starting prices without wheels. Dual Standard and Dual Max go to 20-inch road tires, whose price they had in 2025, and Tri Max to 22-inch. The Dual Large price stays open because its 2025 equivalent was the 22-inch price on the R1S. For 2027, Rivian's [R1S](https://rivian.com/r1s/premium) and [R1T](https://rivian.com/r1t/premium) pages name the wheels included. The Premium Long Range stays open because the only full prices are on sites that bar reuse. |
 | Subaru | Limited and higher trims have 20-inch wheels on the [Solterra](https://media.subaru.com/newsrelease.do?id=2370) and [Trailseeker](https://media.subaru.com/newsrelease.do?id=2397). On the [Uncharted](https://media.subaru.com/newsrelease.do?id=2403) only the GT does. |
+| Tesla | Tesla raised the 2026 Model S and X by [$10,000](https://www.notateslaapp.com/news/3027/tesla-introduces-luxe-package-for-model-s-and-model-x-raises-price-by-10k) in August 2025. EPA's archived pages show the new prices, so use them for 49741, 49742 and 49745. |
 | Toyota | [Carscoops](https://www.carscoops.com/2025/08/toyota-slashed-thousands-off-new-base-bz-but-raised-it-for-everyone-else/) lists all five 2026 bZ prices. [The Drive](https://www.thedrive.com/news/2026-toyota-bz-ev-now-costs-36350) ties each to its range. |
 | Volvo | Volvo gives a range for each [2026 EX30](https://news.cision.com/volvo-car-usa/r/volvo-car-usa-announces-major-upgrades-and-new-models-as-part-of-its-electric-2026-lineup,c4252194). The EX60's 22-inch versions stay open. |
 
 EV Compare's prices include delivery for some 2026 and 2027 cars. The
-[price review](price-review.csv) confirms this for the bZ (49983, 49986) and Bolt
-(50372). Its $81,525 for the Gravity Touring (50221) is $1,625 above Lucid's price, but
+[price review](price-review.csv) confirms this for the bZ (49983, 49986). For the Bolt
+(50372), EPA lists $27,600 to $31,600, which is $1,395 below both of EV Compare's prices. Its $81,525 for the Gravity Touring (50221) is $1,625 above Lucid's price, but
 Carscoops reports a [$1,650 fee](https://www.carscoops.com/2025/11/lucids-new-gravity-loses-268-hp-but-will-save-you-15000/), so the flag stays.
 
 ## Archived EPA listings on December 25, 2026
@@ -854,6 +855,23 @@ We searched the new prices for outliers and kept six out of `msrp_min_usd` and
 
 The search compared engines and model names. It cannot find every listing that
 gives a model's starting price for a more expensive version.
+
+### Newer listings on December 26, 2026
+
+The Wayback Machine holds newer copies of the same pages. We [collected](code/collect-wayback-listings.R)
+those saved since August 2025 for vehicles from 2025 onward, plus older ones from 2010 on
+with no price. Of 4,050 vehicles without a listing, 1,163 had a page and 1,132 could be
+read. The other 31 failed the checks above. The pages gave 576 prices and 33 electric-only
+ranges, and 457 vehicles got their first price.
+
+- Pages can compare up to four vehicles. Read only the column whose year, make, model and
+  ratings match the EPA record.
+- Plug-ins are included. EPA range must match too.
+- EPA often gives one interval for a whole model. The Bolt, LEAF and bZ show the same prices
+  on every version, so carmaker and EV Compare prices come first.
+- The 2026 GR Supra (49178) starts at $31,200, the price of a GR86, so keep it out of `msrp_min_usd`.
+- New listings disagree with 16 prices. Some may be increases during the model year, but
+  we have not found a source for each one, so the flags stay.
 
 ## Individual price sources
 

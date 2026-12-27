@@ -177,6 +177,18 @@ It takes about two minutes and adds rows to [epa-listings.csv](epa-listings.csv)
 price. It never changes an existing row. Look for implausible prices, then build and test.
 See the [review](matching.md#archived-epa-listings-on-december-25-2026).
 
+The Internet Archive's [Wayback Machine](https://web.archive.org/) has newer pages. This
+reads listings saved since a date you give, for vehicles from 2025 onward and for older
+ones that still have no price:
+
+```sh
+Rscript data-raw/code/collect-wayback-listings.R 20250801
+```
+
+It asks for one page at a time, so it can take over an hour. Pages are kept in
+`.cache/wayback`, which Git ignores, and a stopped run picks up where it left off. Delete
+that folder to look for newer pages.
+
 ## Add DriveClean prices
 
 DriveClean's Specs & Trims pages list every version of a model for one year.

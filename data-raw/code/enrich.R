@@ -120,7 +120,9 @@ enrich <- function(vehicles) {
         !(id %in% c(38564, 38565) & epa_listing_max_usd == 11000) &
         !(id == 39920 & epa_listing_max_usd == 85000) &
         !(id == 30042 & epa_listing_max_usd == 22145) &
-        !(id %in% c(44055, 44056) & epa_listing_max_usd == 50095),
+        !(id %in% c(44055, 44056) & epa_listing_max_usd == 50095) &
+        # The 2026 GR Supra listing starts at the price of a GR86.
+        !(id == 49178 & epa_listing_min_usd == 31200),
       msrp_source = case_when(
         !is.na(manufacturer_min_usd) ~ "manufacturer",
         !is.na(msrp_source) ~ msrp_source,

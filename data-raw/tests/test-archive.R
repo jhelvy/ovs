@@ -189,11 +189,19 @@ test_that("saving adds rows to the listings and the log without changing others"
 test_that("archived prices fill gaps only and keep a link to the saved page", {
   log <- readr::read_csv("data-raw/epa-listings-archive.csv", col_types = "icccdd")
   listings <- readr::read_csv("data-raw/epa-listings.csv", show_col_types = FALSE)
-  out <- arrow::read_parquet("data-raw/output/vehicles.parquet") |> filter(id %in% log$id)
+  vehicles <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   expect_false(anyDuplicated(log$id) > 0)
-  expect_equal(nrow(out), nrow(log))
+  expect_true(all(log$id %in% vehicles$id))
+  expect_true(all(str_detect(log$url, paste0("fueleconomy\\.gov/.*id=", log$id, "(&|$)"))))
+  # End of Term pages have a file. The Wayback Machine's need only a date and address.
+  recent <- filter(log, is.na(file))
+  expect_true(all(is.na(recent$offset) & is.na(recent$length)))
+  expect_true(all(recent$captured >= "20250801"))
+  supra <- filter(vehicles, id == 49178)
+  expect_equal(c(supra$epa_listing_min_usd, supra$msrp_min_usd), c(31200, NA))
+  log <- filter(log, !is.na(file))
+  out <- filter(vehicles, id %in% log$id)
   expect_false(anyNA(filter(listings, id %in% log$id)$epa_listing_min_usd))
-  expect_true(all(str_detect(log$url, paste0("fueleconomy\\.gov/.*id=", log$id, "$"))))
   expect_true(all(out$year >= 2010 & !out$powertrain %in% c("bev", "phev")))
   # These pages show the price of a conversion package or a cheaper version.
   wrong <- c(30042, 38564, 38565, 39920, 44055, 44056)
