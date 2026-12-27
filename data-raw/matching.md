@@ -791,6 +791,34 @@ The 2023 iX xDrive50 has 76 kWh for a 324-mile range, and one Taycan row gives b
 This added 418 battery sizes, for 427 of the 736 electric vehicles from 2023–2025. On 35 that EV Compare
 also covers, the guides are 0–8% higher for 29. The largest gap is 17%, on the 2024 Acura ZDX Type S.
 
+## Prices for 2026 and 2027
+
+CarSheet and DriveClean do not cover these years yet, so prices come from EV Compare,
+carmakers' announcements and archived EPA listings. Each price in the
+[manufacturer extract](manufacturer.csv) links to the page we read. It leaves out delivery
+and goes to one EPA version. When several wheel sizes share a price list, it goes to the
+size the source calls standard, and the others stay open.
+
+| Make | How prices match EPA's versions |
+| --- | --- |
+| BMW | The 2027 i3's price is for 19-inch wheels, since [20-inch wheels cost extra](https://www.bmwblog.com/2026/10/06/2027-bmw-i3-pricing-guide-options/). The 2026 i7 eDrive50 takes the 19-inch version, as EV Compare does for the xDrive60. BMW's page does not say whether the 2027 iX5 comes with all-season or summer tires, so leave it open. |
+| Chevrolet | GM's prices include delivery. Its [Bolt announcement](https://news.gm.com/home.detail.html/Pages/news/us/en/2025/oct/1009-2027-Chevrolet-Bolt.html) states the $1,395 fee, so use $27,600 for the LT. Other GM pages do not state the fee, so do not use them. |
+| Hyundai, Kia | Match drive, battery and trim. Kia says all seven [2027 EV6 prices](https://www.prnewswire.com/news-releases/kia-announces-pricing-for-2027-ev6-302918552.html) match 2026, so use them for both years. The GT-Line AWD has 20-inch wheels, as in 2025. |
+| Lexus | The ES price tables [include a $1,395 fee](https://pressroom.lexus.com/2026-lexus-es-launches-with-battery-electric-models-new-hybrid-coming-soon/), so subtract it. The results match the base prices in the text. Use the standard 19-inch wheels. |
+| Lucid | The third row and 22/23-inch wheels are [options](https://www.prnewswire.com/news-releases/lucid-reveals-2027-gravity-lineup-with-expanded-standard-features-302733144.html) on the 2027 Gravity Grand Touring, so use the two-row version with 20/21-inch wheels. |
+| Mercedes-Benz | Use the [2026](https://media.mbusa.com/download-media/11092) and [2027](https://media.mbusa.com/download-media/51418) guides. The GLC 400's "up to 350 miles" is 50856. The 2027 GLB 250+ and AMG GT stay open: one has two wheel versions and the other has no price yet. |
+| Nissan | EV Compare gives the LEAF S+ steel wheels and the SV+ 18-inch alloys. That leaves the 19-inch version for the [Platinum+](https://usa.nissannews.com/en-US/releases/2026-nissan-leaf-pricing). |
+| Porsche | The January 2026 [Taycan](https://newsroom.porsche.com/dam/jcr:d4c6c8d5-14cc-46be-9707-3dae22d89e60/20260106_TaycanTechSpecs.pdf) and [Macan](https://newsroom.porsche.com/dam/jcr:82fd2b33-f0be-47f8-a4cf-d88d64b3e30e/260105%20Macan%20Electric%20Specs.pdf) tables price each battery. All 15 Taycan ranges match EPA's. The Macan and Macan 4 come with 20-inch wheels. |
+| Rivian | [InsideEVs](https://insideevs.com/news/762663/2026-rivian-r1t-r1s-price/) lists 2026 starting prices and [Motor1](https://www.motor1.com/news/804834/2027-rivian-r1s-rit-trims-pricing-updates/) lists 2027. Neither ties them to wheels. Dual-motor and Premium prices go to 20-inch road tires, which DriveClean shows as the cheapest in 2025. The 2027 Performance and Quad have several wheel choices and stay open. InsideEVs prints $83,900 for the 2026 R1S Dual Large, which does not follow its other prices, so leave it open too. |
+| Subaru | Limited and higher trims have 20-inch wheels on the [Solterra](https://media.subaru.com/newsrelease.do?id=2370) and [Trailseeker](https://media.subaru.com/newsrelease.do?id=2397). On the [Uncharted](https://media.subaru.com/newsrelease.do?id=2403) only the GT does. |
+| Toyota | [Carscoops](https://www.carscoops.com/2025/08/toyota-slashed-thousands-off-new-base-bz-but-raised-it-for-everyone-else/) lists all five 2026 bZ prices. [The Drive](https://www.thedrive.com/news/2026-toyota-bz-ev-now-costs-36350) ties each to its range. |
+| Volvo | Volvo gives a range for each [2026 EX30](https://news.cision.com/volvo-car-usa/r/volvo-car-usa-announces-major-upgrades-and-new-models-as-part-of-its-electric-2026-lineup,c4252194). The EX60's 22-inch versions stay open. |
+
+EV Compare's prices include delivery for some 2026 and 2027 cars. The
+[price review](price-review.csv) confirms this for the bZ (49983, 49986) and Bolt
+(50372). Its $81,525 for the Gravity Touring (50221) is $1,625 above Lucid's price, but
+Carscoops reports a [$1,650 fee](https://www.carscoops.com/2025/11/lucids-new-gravity-loses-268-hp-but-will-save-you-15000/), so the flag stays.
+
 ## Archived EPA listings on December 25, 2026
 
 FuelEconomy.gov was still offline, so we looked for its listing pages in the

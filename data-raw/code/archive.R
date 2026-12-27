@@ -143,8 +143,9 @@ read_wayback <- function(pages, cache = ".cache/wayback") {
         httr2::req_timeout(60) |>
         httr2::req_retry(max_tries = 3) |>
         httr2::req_error(is_error = \(x) FALSE) |>
-        httr2::req_perform()
-      if (httr2::resp_status(response) != 200L) return(NULL)
+        httr2::req_perform() |>
+        tryCatch(httr2_failure = \(e) NULL)
+      if (is.null(response) || httr2::resp_status(response) != 200L) return(NULL)
       writeBin(httr2::resp_body_raw(response), file)
     }
     iconv(rawToChar(readBin(file, "raw", file.size(file))), "UTF-8", "UTF-8", sub = "")

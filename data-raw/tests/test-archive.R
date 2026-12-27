@@ -101,6 +101,9 @@ test_that("Wayback pages are read once and then come from the cache", {
     httr2::response(status, body = charToRaw(desktop))
   }
   expect_equal(httr2::with_mocked_responses(serve(404), read_wayback(page, cache)), list(NULL))
+  failure <- structure(class = c("httr2_failure", "error", "condition"), list(message = "x"))
+  offline <- function(req) stop(failure)
+  expect_equal(httr2::with_mocked_responses(offline, read_wayback(page, cache)), list(NULL))
   for (i in 1:2) {
     expect_equal(httr2::with_mocked_responses(serve(200), read_wayback(page, cache)), list(desktop))
   }
