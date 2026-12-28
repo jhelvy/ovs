@@ -10,7 +10,7 @@ driveclean_excluded <- c(
   48682, 49030, # Audi, Mazda
   46025, 48342, # Porsche, Chevrolet
   49700:49702, 49704, 49726, 49730, 49731, # 2026 Rivian
-  49945:49947, 49951, 49952 # 2026 BMW, Cadillac
+  49945:49947, 49631:49635, 49948, 49951, 49952 # 2026 BMW, Cadillac
 )
 
 # Prices accepted in the matching.md reviews although the published ranges differ.

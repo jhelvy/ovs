@@ -553,6 +553,13 @@ test_that("carmakers' 2026 and 2027 prices go to one version and leave out deliv
   expect_equal(bounds(50450), c(47500, 55900))
   # Where wheel sizes share a price list, the other sizes stay open.
   expect_true(all(is.na(filter(out, id %in% c(50451, 50697, 50873, 51012))$msrp_min_usd)))
+  # DriveClean's 2026 Lyriq prices include delivery, so use Cadillac's.
+  expect_equal(c(one(49631)$msrp_usd, one(49633)$msrp_usd), c(59200, 78595))
+  expect_true(all(is.na(filter(out, id %in% c(49631:49635, 49948))$driveclean_msrp_usd)))
+  # Range Setup is a free option on the electric Cayenne. The Turbo comes with all-season tires.
+  expect_equal(filter(out, id %in% 51103:51104)$msrp_usd, c(109000, 109000))
+  expect_equal(one(51112)$msrp_usd, 163000)
+  expect_true(all(is.na(filter(out, id %in% 51110:51111)$msrp_min_usd)))
   # Rivian's 2026 starting prices are for 22-inch wheels. DriveClean prices the others.
   expect_equal(c(one(49694)$msrp_usd, one(49719)$msrp_usd), c(84990, 90990))
   expect_equal(filter(out, id %in% c(49693, 49708, 49718))$listed_msrp_usd, c(88940, 81940, 94690))

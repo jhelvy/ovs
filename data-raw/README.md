@@ -214,7 +214,7 @@ the others for review.
 
 Plug-in hybrids show gasoline MPG and charge-depleting miles, so compare those
 instead. The December 24, 2026 review covered 31 pages and accepted 101 new prices. The [December 28
-review](matching.md#driveclean-pages-for-2026-and-2027) covered 24 pages and accepted 142.
+review](matching.md#driveclean-pages-for-2026-and-2027) covered 25 pages and accepted 142.
 
 - **Ranges that differ.** Accept the 2024 Hummer EV Pickup (46951) and SUV with MT
   tires (46954), 2025 bZ4X Limited AWD (49129), 2024 S60 (47503), 2025 Urus

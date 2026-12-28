@@ -802,13 +802,14 @@ size the source calls standard, and the others stay open.
 | Make | How prices match EPA's versions |
 | --- | --- |
 | BMW | The 2027 i3's price is for 19-inch wheels, since [20-inch wheels cost extra](https://www.bmwblog.com/2026/10/06/2027-bmw-i3-pricing-guide-options/). The 2026 i7 eDrive50 takes the 19-inch version, as EV Compare does for the xDrive60. BMW's page does not say whether the 2027 iX5 comes with all-season or summer tires, so leave it open. |
+| Cadillac | [Cadillac's site](https://www.cadillac.com/electric/lyriq) gives starting prices without delivery for the Lyriq, Optiq and Vistiq, with 2026 on [separate](https://www.cadillac.com/electric/preceding-year/lyriq) [pages](https://www.cadillac.com/electric/preceding-year/optiq). Use them for the versions with the 11 kW charger. The other AWD versions stay open. |
 | Chevrolet | GM's prices include delivery. Its [Bolt announcement](https://news.gm.com/home.detail.html/Pages/news/us/en/2025/oct/1009-2027-Chevrolet-Bolt.html) states the $1,395 fee, so use $27,600 for the LT. Other GM pages do not state the fee, so do not use them. |
 | Hyundai, Kia | Match drive, battery and trim. Kia says all seven [2027 EV6 prices](https://www.prnewswire.com/news-releases/kia-announces-pricing-for-2027-ev6-302918552.html) match 2026, so use them for both years. The GT-Line AWD has 20-inch wheels, as in 2025. |
 | Lexus | The ES price tables [include a $1,395 fee](https://pressroom.lexus.com/2026-lexus-es-launches-with-battery-electric-models-new-hybrid-coming-soon/), so subtract it. The results match the base prices in the text. Use the standard 19-inch wheels. |
 | Lucid | The third row and 22/23-inch wheels are [options](https://www.prnewswire.com/news-releases/lucid-reveals-2027-gravity-lineup-with-expanded-standard-features-302733144.html) on the 2027 Gravity Grand Touring, so use the two-row version with 20/21-inch wheels. |
 | Mercedes-Benz | Use the [2026](https://media.mbusa.com/download-media/11092) and [2027](https://media.mbusa.com/download-media/51418) guides. The GLC 400's "up to 350 miles" is 50856. The 2027 GLB 250+ and AMG GT stay open: one has two wheel versions and the other has no price yet. |
 | Nissan | EV Compare gives the LEAF S+ steel wheels and the SV+ 18-inch alloys. That leaves the 19-inch version for the [Platinum+](https://usa.nissannews.com/en-US/releases/2026-nissan-leaf-pricing). |
-| Porsche | The January 2026 [Taycan](https://newsroom.porsche.com/dam/jcr:d4c6c8d5-14cc-46be-9707-3dae22d89e60/20260106_TaycanTechSpecs.pdf) and [Macan](https://newsroom.porsche.com/dam/jcr:82fd2b33-f0be-47f8-a4cf-d88d64b3e30e/260105%20Macan%20Electric%20Specs.pdf) tables price each battery. All 15 Taycan ranges match EPA's. The Macan and Macan 4 come with 20-inch wheels. |
+| Porsche | The January 2026 [Taycan](https://newsroom.porsche.com/dam/jcr:d4c6c8d5-14cc-46be-9707-3dae22d89e60/20260106_TaycanTechSpecs.pdf) and [Macan](https://newsroom.porsche.com/dam/jcr:82fd2b33-f0be-47f8-a4cf-d88d64b3e30e/260105%20Macan%20Electric%20Specs.pdf) tables price each battery. All 15 Taycan ranges match EPA's. The Macan and Macan 4 come with 20-inch wheels. For the 2026 [electric Cayenne](https://configurator.porsche.com/en-US/mode/model/2026/X1AAA1), Porsche lists Range Setup as a $0 option and 21-inch all-season tires as standard. The Turbos without all-season tires stay open. |
 | Rivian | [Drive Tesla](https://driveteslacanada.ca/news/rivian-announces-2026-r1t-and-r1s-pricing-in-the-u-s/) lists 2026 starting prices without wheels. DriveClean ties them to versions: Dual Standard starts on 20-inch wheels and the others on 22-inch. [InsideEVs](https://insideevs.com/news/762663/2026-rivian-r1t-r1s-price/) gives the same R1T Dual Large price as DriveClean's 22-inch version. For 2027, Rivian's [R1S](https://rivian.com/r1s/premium) and [R1T](https://rivian.com/r1t/premium) pages name the wheels included. [Motor1](https://www.motor1.com/news/804834/2027-rivian-r1s-rit-trims-pricing-updates/) supplies the Premium Long Range prices and the R1S Premium on 20-inch tires. It does not name the wheels. |
 | Subaru | Limited and higher trims have 20-inch wheels on the [Solterra](https://media.subaru.com/newsrelease.do?id=2370) and [Trailseeker](https://media.subaru.com/newsrelease.do?id=2397). On the [Uncharted](https://media.subaru.com/newsrelease.do?id=2403) only the GT does. |
 | Tesla | Tesla raised the 2026 Model S and X by [$10,000](https://www.notateslaapp.com/news/3027/tesla-introduces-luxe-package-for-model-s-and-model-x-raises-price-by-10k) in August 2025. EPA's archived pages show the new prices, so use them for 49741, 49742 and 49745. |
@@ -822,7 +823,7 @@ Carscoops reports a [$1,650 fee](https://www.carscoops.com/2025/11/lucids-new-gr
 
 ### DriveClean pages for 2026 and 2027
 
-On December 28, 2026 the owner saved 24 more pages. We accepted 142 prices that match one EPA
+On December 28, 2026 the owner saved 25 more pages. We accepted 142 prices that match one EPA
 ID on name, range and all ratings, and 100 vehicles got their first price. DriveClean gives
 a price for each wheel size, so they are listed prices and do not replace a carmaker's.
 
@@ -831,14 +832,15 @@ a price for each wheel size, so they are listed prices and do not replace a carm
 - Leave out the Polestar 3 Performance Pack (50231). Its range differs, and the
   22-inch version has the same ratings and another price.
 
-These 12 prices contradict another source or the rest of the page, so the reader rejects them.
+These 18 prices contradict another source or the rest of the page, so the reader rejects them.
 
 | ID | Vehicle | DriveClean | Why |
 | --- | --- | ---: | --- |
 | 49730, 49731 | 2026 R1S Tri Max | $90,990, $94,690 | Same as the Dual Max. [Drive Tesla](https://driveteslacanada.ca/news/rivian-announces-2026-r1t-and-r1s-pricing-in-the-u-s/) reports $106,990. |
 | 49701, 49702, 49704, 49726 | 2026 R1 Performance Dual Large Plus | $91,990–$98,490 | $12,000 to $14,500 above the version without the upgrade, which costs $5,000. |
 | 49700 | 2026 R1T All-Terrain Dual Large Plus | $92,440 | $8,500 above the same truck on 20-inch wheels. Every other All-Terrain version costs the same. |
-| 49951, 49952 | 2026 Optiq AWD | $68,795, $70,040 | The first equals the Optiq-V's price with delivery, going by search results. We have not read a source page for it. |
+| 49951, 49952 | 2026 Optiq AWD | $68,795, $70,040 | The first is [Cadillac's $67,300](https://www.cadillac.com/electric/preceding-year/optiq) for the Optiq-V plus a $1,495 delivery fee. |
+| 49631–49635, 49948 | 2026 Lyriq | $60,695–$81,570 | Four match [Cadillac Society's prices with delivery](https://cadillacsociety.com/2025/08/05/2026-cadillac-lyriq-pricing-slightly-higher-than-2025-model/). The AWD (49948) repeats the Lyriq-V's price. |
 | 49945–49947 | 2026 i7 xDrive60 | $132,950–$134,250 | [BMWBlog](https://www.bmwblog.com/2025/12/08/2026-bmw-i7-no-price-hike-before-refresh/) and EV Compare give $124,200. |
 
 The [price review](price-review.csv) explains eight new differences. Four stay flagged: the i4

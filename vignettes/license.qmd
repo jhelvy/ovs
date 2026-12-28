@@ -27,9 +27,9 @@ restrictions on its copies, and the Internet Archive's Wayback Machine.
 | EPA vehicle table | The [EPA license](https://edg.epa.gov/EPA_Data_License.htm) puts EPA data in the public domain. | Allowed | – |
 | AFDC | The [DOE policy](https://www.energy.gov/about-us/web-policies) lets public domain information be copied and asks for credit. AFDC's own page is silent. | Allowed | 1 |
 | EV Compare | [CC0 1.0](https://evcompare.org/terms/), for any purpose. | Allowed | 50 |
-| CarSheet | No terms, license or data source on its [home page](https://carsheet.io/). It supplies 26,412 of the 26,768 trims. | Unclear | 376 |
+| CarSheet | No terms, license or data source on its [home page](https://carsheet.io/). It supplies 26,412 of the 26,786 trims. | Unclear | 376 |
 | FuelEconomy.gov listing prices | Published by EPA and DOE on a government site, which [credits Edmunds for its MSRP data](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994), whose [copyright page](https://www.edmunds.com/about/copyright.html) grants permission case by case. | Unclear | 188 |
-| Carmakers | [Porsche](https://newsroom.porsche.com/en/images-videos/porsche-newsroom-terms-and-conditions.html) offers its newsroom to journalists and bars commercial use. The others are unread. | Unclear | 55 |
+| Carmakers | [Porsche](https://newsroom.porsche.com/en/images-videos/porsche-newsroom-terms-and-conditions.html) offers its newsroom to journalists and bars commercial use. The others are unread. | Unclear | 73 |
 | Carscoops, Drive Tesla, Green Car Reports, Motor Authority, Electrek | Terms not read. They sit on other sites or were not found. | Unclear | 17 |
 | BMWBlog | Its [terms](https://www.bmwblog.com/terms-of-use/) bar putting its intellectual property in another site or service. They do not mention facts such as prices. | Unclear | 1 |
 | PR Newswire | It carries press releases that Hyundai, Kia and Lucid wrote. Its [terms](https://www.prnewswire.com/terms-of-use/) bar republishing them and automated access. | Restricted | 18 |
