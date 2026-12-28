@@ -61,7 +61,7 @@ None.
 
 ### Trims
 
-- New trims: 217
+- New trims: 219
 - Trims no longer listed: 0
 - Changed MSRPs: 0
 
@@ -591,11 +591,11 @@ None.
 
 ## Trims by powertrain
 
-[trims.parquet](output/trims.parquet) has 26,786 trims for 14,081 vehicles. Every trim has an MSRP.
+[trims.parquet](output/trims.parquet) has 26,788 trims for 14,082 vehicles. Every trim has an MSRP.
 
 | Powertrain | Vehicles | With trims | Trims | Horsepower | Curb weight | Battery kWh |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| bev | 1,693 | 722 | 961 | 547 | 514 | 122 |
+| bev | 1,693 | 723 | 963 | 547 | 514 | 122 |
 | cng | 60 | 15 | 22 | 22 | 21 | 0 |
 | diesel | 1,326 | 136 | 239 | 239 | 223 | 0 |
 | fcev | 43 | 14 | 14 | 14 | 14 | 0 |
@@ -651,7 +651,7 @@ None.
 | 2023 | 1,330 | 657 | 1,465 | 1,444 | 1,371 | 0 |
 | 2024 | 1,277 | 614 | 1,380 | 1,359 | 1,281 | 2 |
 | 2025 | 1,273 | 207 | 357 | 230 | 211 | 49 |
-| 2026 | 1,197 | 134 | 150 | 0 | 0 | 61 |
+| 2026 | 1,197 | 135 | 152 | 0 | 0 | 61 |
 | 2027 | 851 | 52 | 66 | 0 | 0 | 10 |
 
 ## Match quality by powertrain
@@ -660,9 +660,9 @@ None.
 | --- | --- | --- | ---: |
 | bev | base_rating | exact | 319 |
 | bev | crosswalk | exact | 8 |
-| bev | curated | reviewed | 276 |
+| bev | curated | reviewed | 277 |
 | bev | drive_label | exact | 8 |
-| bev | epa_id | exact | 632 |
+| bev | epa_id | exact | 631 |
 | bev | model | exact | 112 |
 | bev | model | unconfirmed | 3 |
 | bev | trim | partial | 9 |

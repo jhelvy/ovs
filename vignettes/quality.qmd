@@ -90,11 +90,11 @@ never counts as agreement. The rules live in [quality.R](https://github.com/jhel
 
 | Among 2,157 plug-ins | `TRUE` | `FALSE` | Missing |
 | --- | ---: | ---: | ---: |
-| `msrp_conflict` | 31 | 639 | 1,487 |
+| `msrp_conflict` | 31 | 640 | 1,486 |
 | `range_conflict` | 16 | 980 | 1,161 |
-| `manually_reviewed` | 904 | 879 | 374 |
+| `manually_reviewed` | 905 | 878 | 374 |
 
-Across all powertrains, 25,062 of 28,916 prices have an `exact` match, 303
+Across all powertrains, 25,061 of 28,916 prices have an `exact` match, 304
 are `reviewed`, 2,336 are `partial` and 1,215 are `unconfirmed`.
 Only 56 other vehicles have a second price source, and seven of those prices conflict.
 `msrp_conflict` is missing for the rest. As a check, we compared 206 archived EPA prices

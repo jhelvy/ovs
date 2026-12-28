@@ -370,12 +370,12 @@ and 1,422 plug-ins (94.1%) have a price.
 - [x] Add battery sizes from DOE's 2023 to 2025 guides. AFDC now supplies 486, up from 68.
 - [x] Price the new plug-ins from [carmakers' announcements](data-raw/matching.md#prices-for-2026-and-2027) and
   archived EPA listings. Of the 646, 243 got a price.
-- [x] Read 25 [DriveClean pages for 2026 and 2027](data-raw/matching.md#driveclean-pages-for-2026-and-2027).
+- [x] Read 30 [DriveClean pages for 2026 and 2027](data-raw/matching.md#driveclean-pages-for-2026-and-2027).
   They priced 100 more, for 343 of the 646.
 - [ ] Review the 38 flagged conflicts and 374 plug-in gaps as evidence appears. Through model
   year 2025 there are 83 gaps, and many of those cars were leased or sold only to fleets.
   The other 291 are from 2026 and 2027.
-- [ ] Add more DriveClean pages for 2026 and 2027. CarSheet is no longer being updated, so it
+- [ ] Check DriveClean again for the 14 models from 2027 that had no details yet. CarSheet is no longer being updated, so it
   will not fill these years.
 
 The BYD review started [manual-values.csv](data-raw/manual-values.csv)

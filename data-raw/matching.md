@@ -804,6 +804,7 @@ size the source calls standard, and the others stay open.
 | BMW | The 2027 i3's price is for 19-inch wheels, since [20-inch wheels cost extra](https://www.bmwblog.com/2026/10/06/2027-bmw-i3-pricing-guide-options/). The 2026 i7 eDrive50 takes the 19-inch version, as EV Compare does for the xDrive60. BMW's page does not say whether the 2027 iX5 comes with all-season or summer tires, so leave it open. |
 | Cadillac | [Cadillac's site](https://www.cadillac.com/electric/lyriq) gives starting prices without delivery for the Lyriq, Optiq and Vistiq, with 2026 on [separate](https://www.cadillac.com/electric/preceding-year/lyriq) [pages](https://www.cadillac.com/electric/preceding-year/optiq). Use them for the versions with the 11 kW charger. The other AWD versions stay open. |
 | Chevrolet | GM's prices include delivery. Its [Bolt announcement](https://news.gm.com/home.detail.html/Pages/news/us/en/2025/oct/1009-2027-Chevrolet-Bolt.html) states the $1,395 fee, so use $27,600 for the LT. Other GM pages do not state the fee, so do not use them. |
+| Dodge | [Dodge](https://www.dodge.com/news/2026-charger-rt-sixpack.html) prices the 2026 electric Scat Pack with two and four doors. Use both for the 305/35ZR20 version. The 325/35ZR20 tires come with the Track Pack, which costs extra. |
 | Hyundai, Kia | Match drive, battery and trim. Kia says all seven [2027 EV6 prices](https://www.prnewswire.com/news-releases/kia-announces-pricing-for-2027-ev6-302918552.html) match 2026, so use them for both years. The GT-Line AWD has 20-inch wheels, as in 2025. |
 | Lexus | The ES price tables [include a $1,395 fee](https://pressroom.lexus.com/2026-lexus-es-launches-with-battery-electric-models-new-hybrid-coming-soon/), so subtract it. The results match the base prices in the text. Use the standard 19-inch wheels. |
 | Lucid | The third row and 22/23-inch wheels are [options](https://www.prnewswire.com/news-releases/lucid-reveals-2027-gravity-lineup-with-expanded-standard-features-302733144.html) on the 2027 Gravity Grand Touring, so use the two-row version with 20/21-inch wheels. |
@@ -823,7 +824,7 @@ Carscoops reports a [$1,650 fee](https://www.carscoops.com/2025/11/lucids-new-gr
 
 ### DriveClean pages for 2026 and 2027
 
-On December 28, 2026 the owner saved 25 more pages. We accepted 142 prices that match one EPA
+On December 28, 2026 the owner saved 30 more pages. We accepted 142 prices that match one EPA
 ID on name, range and all ratings, and 100 vehicles got their first price. DriveClean gives
 a price for each wheel size, so they are listed prices and do not replace a carmaker's.
 
@@ -832,7 +833,7 @@ a price for each wheel size, so they are listed prices and do not replace a carm
 - Leave out the Polestar 3 Performance Pack (50231). Its range differs, and the
   22-inch version has the same ratings and another price.
 
-These 18 prices contradict another source or the rest of the page, so the reader rejects them.
+These 30 prices contradict another source or the rest of the page, so the reader rejects them.
 
 | ID | Vehicle | DriveClean | Why |
 | --- | --- | ---: | --- |
@@ -841,7 +842,19 @@ These 18 prices contradict another source or the rest of the page, so the reader
 | 49700 | 2026 R1T All-Terrain Dual Large Plus | $92,440 | $8,500 above the same truck on 20-inch wheels. Every other All-Terrain version costs the same. |
 | 49951, 49952 | 2026 Optiq AWD | $68,795, $70,040 | The first is [Cadillac's $67,300](https://www.cadillac.com/electric/preceding-year/optiq) for the Optiq-V plus a $1,495 delivery fee. |
 | 49631–49635, 49948 | 2026 Lyriq | $60,695–$81,570 | Four match [Cadillac Society's prices with delivery](https://cadillacsociety.com/2025/08/05/2026-cadillac-lyriq-pricing-slightly-higher-than-2025-model/). The AWD (49948) repeats the Lyriq-V's price. |
+| 49648–49650, 49957–49959 | 2026 Charger Daytona | $51,490–$60,690 | The Scat Pack's $54,995 is [the gasoline two-door's price](https://www.dodge.com/news/2026-charger-rt-sixpack.html). Dodge [postponed the electric R/T](https://www.carscoops.com/2025/05/you-arent-buying-it-so-dodge-might-kill-the-electric-charger-daytona-r-t/), so its prices may be gasoline ones too. |
+| 50254–50259 | 2026 EX90 | $78,090–$87,190 | The Twin Motor is EV Compare's $79,995 plus Volvo's $1,395 delivery fee. |
 | 49945–49947 | 2026 i7 xDrive60 | $132,950–$134,250 | [BMWBlog](https://www.bmwblog.com/2025/12/08/2026-bmw-i7-no-price-hike-before-refresh/) and EV Compare give $124,200. |
+
+The Silverado EV page names versions by battery module, which EPA does not, so none match. Its
+prices also seem to include delivery, as may EV Compare's $54,895 for the 2026 Work Truck
+(49642). Chevrolet's site starts that truck at $52,800 but does not state the model year. EPA's
+$54,990 lower price for the Track Pack Charger (49650) also looks like a gasoline price. We
+have not changed either one.
+
+The 2026 Ariya and Spectre pages show no prices. On December 28, 2026 DriveClean had no details
+for 14 models from 2027: the R1S, R1T, i5, i7, iX3, iX4, iX5, Taycan, Macan, Cayenne, Ioniq 5,
+EX90, Gravity and GV60.
 
 The [price review](price-review.csv) explains eight new differences. Four stay flagged: the i4
 eDrive40 on 18-inch wheels (50188), the M5 Sedan (49757), the Taycan 4 with Performance Battery

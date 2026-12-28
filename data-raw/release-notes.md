@@ -5,7 +5,7 @@ Updates the EPA records to November 20, 2026 and adds model year 2027.
 - 745 more vehicles have a price, 98 of them already in the last release. The prices come from
   [archived EPA listings](https://jhelvy.github.io/ovs/vignettes/sources.html#archived-epa-listings),
   carmakers' announcements, EV Compare and DriveClean. In total, 28,916 vehicles have one.
-- `trims` gains 217 trims, for a total of 26,786. Existing trim IDs did not change.
+- `trims` gains 219 trims, for a total of 26,788. Existing trim IDs did not change.
 - `afdc_battery_kwh` now covers 486 vehicles, up from 68, using DOE's 2023 to 2025 guides.
 - `msrp_conflict` is now `TRUE` for 13 vehicles from the last release, because new EPA listings
   disagree with the price they had. The prices stayed the same.

@@ -556,6 +556,8 @@ test_that("carmakers' 2026 and 2027 prices go to one version and leave out deliv
   # DriveClean's 2026 Lyriq prices include delivery, so use Cadillac's.
   expect_equal(c(one(49631)$msrp_usd, one(49633)$msrp_usd), c(59200, 78595))
   expect_true(all(is.na(filter(out, id %in% c(49631:49635, 49948))$driveclean_msrp_usd)))
+  # DriveClean lists the gasoline Charger's price for the electric one.
+  expect_equal(bounds(49648), c(59995, 61995))
   # Range Setup is a free option on the electric Cayenne. The Turbo comes with all-season tires.
   expect_equal(filter(out, id %in% 51103:51104)$msrp_usd, c(109000, 109000))
   expect_equal(one(51112)$msrp_usd, 163000)
