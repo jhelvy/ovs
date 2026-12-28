@@ -557,5 +557,8 @@ test_that("carmakers' 2026 and 2027 prices go to one version and leave out deliv
   expect_true(is.na(one(49694)$msrp_usd))
   # Rivian prices the 2027 R1S Premium with 22-inch wheels and the R1T with 20-inch.
   expect_equal(c(one(50670)$msrp_usd, one(50681)$msrp_usd), c(83990, 79990))
-  expect_true(all(is.na(filter(out, id %in% c(50669, 50682))$msrp_min_usd)))
+  expect_true(is.na(one(50682)$msrp_min_usd))
+  # Prices the owner chose to keep from InsideEVs and Motor1.
+  expect_equal(one(49708)$listed_msrp_usd, 77990)
+  expect_equal(filter(out, id %in% c(50669, 50672, 50684))$msrp_usd, c(83990, 90990, 86990))
 })

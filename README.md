@@ -40,11 +40,11 @@ vehicles = pd.read_parquet(
 
 ## What to know first
 
-- **Prices are incomplete.** 28,794 vehicles have one. For model years 2010 to 2025, that is
+- **Prices are incomplete.** 28,798 vehicles have one. For model years 2010 to 2025, that is
   93% of all vehicles and 95% of electric vehicles and plug-in hybrids. Prices are MSRPs in nominal dollars.
-- **Trims are incomplete.** 26,765 trims cover 14,060 vehicles.
-- **Recent years are thin.** The EPA records are from November 20, 2026. Only 40% of 2026
-  vehicles and 5% of 2027 vehicles have a price so far.
+- **Trims are incomplete.** 26,768 trims cover 14,063 vehicles.
+- **Recent years are thin.** The EPA records are from November 20, 2026. Only 41% of 2026
+  vehicles and 6% of 2027 vehicles have a price so far.
 
 [Get started](https://jhelvy.github.io/ovs/vignettes/get-started.html) shows how to use both tables, and
 [Sources](https://jhelvy.github.io/ovs/vignettes/sources.html) explains where each value comes from.

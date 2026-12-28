@@ -253,3 +253,6 @@ id,year,make,model,trim,msrp,url
 50681,2027,"Rivian","R1T Premium (20in)","Premium",79990,"https://rivian.com/r1t/premium"
 50678,2027,"Rivian","R1T Performance (20in)","Performance",100990,"https://rivian.com/r1t/premium"
 50688,2027,"Rivian","R1T Quad (22in)","Quad",115990,"https://rivian.com/r1t/premium"
+50669,2027,"Rivian","R1S Premium (20in)","Premium",83990,"https://www.motor1.com/news/804834/2027-rivian-r1s-rit-trims-pricing-updates/"
+50672,2027,"Rivian","R1S Premium Long Range (20in)","Premium Long Range",90990,"https://www.motor1.com/news/804834/2027-rivian-r1s-rit-trims-pricing-updates/"
+50684,2027,"Rivian","R1T Premium Long Range (20in)","Premium Long Range",86990,"https://www.motor1.com/news/804834/2027-rivian-r1s-rit-trims-pricing-updates/"
