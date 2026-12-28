@@ -553,12 +553,15 @@ test_that("carmakers' 2026 and 2027 prices go to one version and leave out deliv
   expect_equal(bounds(50450), c(47500, 55900))
   # Where wheel sizes share a price list, the other sizes stay open.
   expect_true(all(is.na(filter(out, id %in% c(50451, 50697, 50873, 51012))$msrp_min_usd)))
-  expect_equal(one(49693)$msrp_usd, 84990)
-  expect_true(is.na(one(49694)$msrp_usd))
+  # Rivian's 2026 starting prices are for 22-inch wheels. DriveClean prices the others.
+  expect_equal(c(one(49694)$msrp_usd, one(49719)$msrp_usd), c(84990, 90990))
+  expect_equal(filter(out, id %in% c(49693, 49708, 49718))$listed_msrp_usd, c(88940, 81940, 94690))
+  # DriveClean repeats the Dual Max price on the Tri Max, so the reported one stays.
+  expect_equal(one(49730)$msrp_usd, 106990)
   # Rivian prices the 2027 R1S Premium with 22-inch wheels and the R1T with 20-inch.
   expect_equal(c(one(50670)$msrp_usd, one(50681)$msrp_usd), c(83990, 79990))
   expect_true(is.na(one(50682)$msrp_min_usd))
   # Prices the owner chose to keep from InsideEVs and Motor1.
-  expect_equal(one(49708)$listed_msrp_usd, 77990)
+  expect_equal(one(49707)$insideevs_base_msrp_usd, 77990)
   expect_equal(filter(out, id %in% c(50669, 50672, 50684))$msrp_usd, c(83990, 90990, 86990))
 })

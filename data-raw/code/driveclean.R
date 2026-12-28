@@ -8,11 +8,13 @@ driveclean_excluded <- c(
   47217, 48446, 48448:48450, 47224, 47225, 48668, # Ferrari, Volvo, Land Rover
   47478:47481, 48440:48443, 45017, 45196, 49092, # Rolls-Royce, Tesla, Hyundai
   48682, 49030, # Audi, Mazda
-  46025, 48342 # Porsche, Chevrolet
+  46025, 48342, # Porsche, Chevrolet
+  49700:49702, 49704, 49726, 49730, 49731, # 2026 Rivian
+  49945:49947, 49951, 49952 # 2026 BMW, Cadillac
 )
 
 # Prices accepted in the matching.md reviews although the published ranges differ.
-driveclean_reviewed <- c(46951, 46954, 47503, 48724:48726, 49004, 49129)
+driveclean_reviewed <- c(46951, 46954, 47503, 48724:48726, 49004, 49129, 49625)
 
 # Read a "Specs & Trims" page saved from a browser. The page has no EPA ID.
 read_driveclean <- function(html) {

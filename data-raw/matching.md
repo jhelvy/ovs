@@ -793,8 +793,8 @@ also covers, the guides are 0–8% higher for 29. The largest gap is 17%, on the
 
 ## Prices for 2026 and 2027
 
-CarSheet and DriveClean do not cover these years yet, so prices come from EV Compare,
-carmakers' announcements and archived EPA listings. Each price in the
+CarSheet is no longer updated, so prices come from EV Compare, carmakers' announcements,
+archived EPA listings and [saved DriveClean pages](#driveclean-pages-for-2026-and-2027). Each price in the
 [manufacturer extract](manufacturer.csv) links to the page we read. It leaves out delivery
 and goes to one EPA version. When several wheel sizes share a price list, it goes to the
 size the source calls standard, and the others stay open.
@@ -809,7 +809,7 @@ size the source calls standard, and the others stay open.
 | Mercedes-Benz | Use the [2026](https://media.mbusa.com/download-media/11092) and [2027](https://media.mbusa.com/download-media/51418) guides. The GLC 400's "up to 350 miles" is 50856. The 2027 GLB 250+ and AMG GT stay open: one has two wheel versions and the other has no price yet. |
 | Nissan | EV Compare gives the LEAF S+ steel wheels and the SV+ 18-inch alloys. That leaves the 19-inch version for the [Platinum+](https://usa.nissannews.com/en-US/releases/2026-nissan-leaf-pricing). |
 | Porsche | The January 2026 [Taycan](https://newsroom.porsche.com/dam/jcr:d4c6c8d5-14cc-46be-9707-3dae22d89e60/20260106_TaycanTechSpecs.pdf) and [Macan](https://newsroom.porsche.com/dam/jcr:82fd2b33-f0be-47f8-a4cf-d88d64b3e30e/260105%20Macan%20Electric%20Specs.pdf) tables price each battery. All 15 Taycan ranges match EPA's. The Macan and Macan 4 come with 20-inch wheels. |
-| Rivian | [Drive Tesla](https://driveteslacanada.ca/news/rivian-announces-2026-r1t-and-r1s-pricing-in-the-u-s/) lists 2026 starting prices without wheels. Dual Standard and Dual Max go to 20-inch road tires, whose price they had in 2025, and Tri Max to 22-inch. [InsideEVs](https://insideevs.com/news/762663/2026-rivian-r1t-r1s-price/) supplies the R1T Dual Large price, also placed on 20-inch tires. The R1S Dual Large stays open because its 2025 equivalent was the 22-inch price. For 2027, Rivian's [R1S](https://rivian.com/r1s/premium) and [R1T](https://rivian.com/r1t/premium) pages name the wheels included. [Motor1](https://www.motor1.com/news/804834/2027-rivian-r1s-rit-trims-pricing-updates/) supplies the Premium Long Range prices and the R1S Premium on 20-inch tires. It does not name the wheels. |
+| Rivian | [Drive Tesla](https://driveteslacanada.ca/news/rivian-announces-2026-r1t-and-r1s-pricing-in-the-u-s/) lists 2026 starting prices without wheels. DriveClean ties them to versions: Dual Standard starts on 20-inch wheels and the others on 22-inch. [InsideEVs](https://insideevs.com/news/762663/2026-rivian-r1t-r1s-price/) gives the same R1T Dual Large price as DriveClean's 22-inch version. For 2027, Rivian's [R1S](https://rivian.com/r1s/premium) and [R1T](https://rivian.com/r1t/premium) pages name the wheels included. [Motor1](https://www.motor1.com/news/804834/2027-rivian-r1s-rit-trims-pricing-updates/) supplies the Premium Long Range prices and the R1S Premium on 20-inch tires. It does not name the wheels. |
 | Subaru | Limited and higher trims have 20-inch wheels on the [Solterra](https://media.subaru.com/newsrelease.do?id=2370) and [Trailseeker](https://media.subaru.com/newsrelease.do?id=2397). On the [Uncharted](https://media.subaru.com/newsrelease.do?id=2403) only the GT does. |
 | Tesla | Tesla raised the 2026 Model S and X by [$10,000](https://www.notateslaapp.com/news/3027/tesla-introduces-luxe-package-for-model-s-and-model-x-raises-price-by-10k) in August 2025. EPA's archived pages show the new prices, so use them for 49741, 49742 and 49745. |
 | Toyota | [Carscoops](https://www.carscoops.com/2025/08/toyota-slashed-thousands-off-new-base-bz-but-raised-it-for-everyone-else/) lists all five 2026 bZ prices. [The Drive](https://www.thedrive.com/news/2026-toyota-bz-ev-now-costs-36350) ties each to its range. |
@@ -819,6 +819,31 @@ EV Compare's prices include delivery for some 2026 and 2027 cars. The
 [price review](price-review.csv) confirms this for the bZ (49983, 49986). For the Bolt
 (50372), EPA lists $27,600 to $31,600, which is $1,395 below both of EV Compare's prices. Its $81,525 for the Gravity Touring (50221) is $1,625 above Lucid's price, but
 Carscoops reports a [$1,650 fee](https://www.carscoops.com/2025/11/lucids-new-gravity-loses-268-hp-but-will-save-you-15000/), so the flag stays.
+
+### DriveClean pages for 2026 and 2027
+
+On December 28, 2026 the owner saved 24 more pages. We accepted 142 prices that match one EPA
+ID on name, range and all ratings, and 100 vehicles got their first price. DriveClean gives
+a price for each wheel size, so they are listed prices and do not replace a carmaker's.
+
+- Accept the iX xDrive60 on 22-inch wheels (49625) although DriveClean shows 290 miles and EPA
+  327. The name and ratings match no other version.
+- Leave out the Polestar 3 Performance Pack (50231). Its range differs, and the
+  22-inch version has the same ratings and another price.
+
+These 12 prices contradict another source or the rest of the page, so the reader rejects them.
+
+| ID | Vehicle | DriveClean | Why |
+| --- | --- | ---: | --- |
+| 49730, 49731 | 2026 R1S Tri Max | $90,990, $94,690 | Same as the Dual Max. [Drive Tesla](https://driveteslacanada.ca/news/rivian-announces-2026-r1t-and-r1s-pricing-in-the-u-s/) reports $106,990. |
+| 49701, 49702, 49704, 49726 | 2026 R1 Performance Dual Large Plus | $91,990–$98,490 | $12,000 to $14,500 above the version without the upgrade, which costs $5,000. |
+| 49700 | 2026 R1T All-Terrain Dual Large Plus | $92,440 | $8,500 above the same truck on 20-inch wheels. Every other All-Terrain version costs the same. |
+| 49951, 49952 | 2026 Optiq AWD | $68,795, $70,040 | The first equals the Optiq-V's price with delivery, going by search results. We have not read a source page for it. |
+| 49945–49947 | 2026 i7 xDrive60 | $132,950–$134,250 | [BMWBlog](https://www.bmwblog.com/2025/12/08/2026-bmw-i7-no-price-hike-before-refresh/) and EV Compare give $124,200. |
+
+The [price review](price-review.csv) explains eight new differences. Four stay flagged: the i4
+eDrive40 on 18-inch wheels (50188), the M5 Sedan (49757), the Taycan 4 with Performance Battery
+Plus (50235) and the three-row Gravity Grand Touring (50029).
 
 ## Archived EPA listings on December 25, 2026
 

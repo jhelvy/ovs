@@ -26,7 +26,7 @@ reviewed and which pages were available.
 
 | Input | Coverage and use |
 | --- | --- |
-| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/driveclean.csv) | 396 listed prices for 2022–2025. Match the site's EPA ID, year, make and model. For [saved Specs & Trims pages](https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#add-driveclean-prices), which omit the ID, match the exact name, range and MPGe ratings. The URL points to the source page, which can contain multiple years. |
+| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/driveclean.csv) | 538 listed prices for 2022–2027. Match the site's EPA ID, year, make and model. For [saved Specs & Trims pages](https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#add-driveclean-prices), which omit the ID, match the exact name, range and MPGe ratings. The URL points to the source page, which can contain multiple years. |
 | InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/insideevs.csv) | 41 Rivian, five [Tesla](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#tesla-variants), nine [Ford](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ford-variants), 37 [BMW](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#bmw-variants), eight [Mercedes-Benz](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#mercedes-benz-variants), eight [Porsche](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#porsche-variants) and 33 [Lucid](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#lucid-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
 | [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz, three MINI, one Kia, one Porsche and six [Rolls-Royce](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#rolls-royce-variants) IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
 | CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
@@ -48,8 +48,7 @@ The source of these prices is FuelEconomy.gov. The archives are where we read th
 Most copies date from early 2025. The [page list](https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-archive.csv)
 gives the address, date and archive location behind each price, and
 [Matching decisions](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#archived-epa-listings-on-december-25-2026)
-explains the checks. Our saved CarSheet, DriveClean and AFDC data have no 2026 or 2027
-prices.
+explains the checks. CarSheet and AFDC have no 2026 or 2027 prices.
 
 ## Gaps and unused sources
 
