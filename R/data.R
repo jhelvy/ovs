@@ -191,7 +191,7 @@
 #' trims here is unresolved, not trimless.
 #'
 #' @format
-#' A data frame with 33,879 rows and 8 columns.
+#' A data frame with 35,113 rows and 8 columns.
 #'
 #' Variable | Unit | Description | Source
 #' -------- | ---- | ----------- | ------
@@ -202,7 +202,7 @@
 #' `horsepower` | hp | Horsepower. | CarSheet
 #' `curb_weight_lbs` | pounds | Curb weight. | CarSheet
 #' `battery_kwh` | kWh | Usable battery energy. | EV Compare
-#' `sources` |  | Sources for the row, separated by a vertical bar. The first supplies the name and price. | Open Vehicle Specs
+#' `sources` |  | Sources for the row, separated by a vertical bar: manufacturer, evcompare, carsheet or epa_listing. The first supplies the name and price. | Open Vehicle Specs
 #'
 #' @section License:
 #' The data are licensed under

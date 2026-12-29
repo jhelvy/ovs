@@ -126,6 +126,12 @@ without changing an existing trim.
   such as "LX, Coupe". Copies with the same name and price become one trim. A vehicle
   whose names still repeat is left out.
 
+- **Trims named by EPA.** EPA's listing for the 2025 330i Sedan has one price, $45,500, and its
+  name is the trim. When a vehicle is priced only by such a listing, take the name without the
+  base model, body and drive if the make uses it for a trim in CarSheet or the carmaker prices.
+  Words such as Hybrid don't count. On 224 vehicles that already had trims from another source,
+  98% had only one and 98% had EPA's price. The `sources` value is `epa_listing`.
+
 **EPA's 2011 listings include delivery for many models.** They equal the prices in the
 [Car and Driver data](https://github.com/jhelvy/car-and-driver), which include delivery,
 for 156 of the 256 vehicles from 2011 priced only by EPA. Almost none do in other years.

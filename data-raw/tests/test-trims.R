@@ -143,3 +143,18 @@ test_that("repeated names gain the detail that differs and true copies merge", {
   expect_equal(mustang$trim, c("LX, Coupe", "LX, Hatchback", "LX, Convertible"))
   expect_equal(mustang$msrp_usd, c(13926, 13926, 20293))
 })
+
+test_that("EPA's name and single price give a trim only when the make uses that name", {
+  listed <- saved[1:6, ] |>
+    mutate(id = 1:6, year = c(2024L, 2024L, 2024L, 2011L, 2024L, 2024L), make = "Example",
+           baseModel = "One", msrp_source = c(rep("epa_listing", 5), "carsheet"), msrp_usd = 30000,
+           model = c("One LE AWD Sedan", "Sport One GT Coupe", "One (3-mode)", "One LE", "One Hybrid", "One LE"))
+  cars <- tibble(make = "EXAMPLE", trim = c("Le", "Sport GT", "Hybrid"))
+  found <- listed_trims(listed, cars, cars[0, ])
+  expect_equal(found$id, 1:2)
+  expect_equal(found$trim, c("Le", "Sport GT"))
+  expect_equal(filter(public, id == 48163)[c("trim", "msrp_usd", "sources")],
+               tibble(trim = "330i", msrp_usd = 45500, sources = "epa_listing"))
+  # These rows never add to another source's trims.
+  expect_false(any(str_detect(public$sources, "epa_listing\\||\\|epa_listing")))
+})

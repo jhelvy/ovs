@@ -1,16 +1,17 @@
-Updates the EPA records to November 20, 2026 and adds model year 2027.
+Adds 8,326 trims and prices for 806 more vehicles.
 
-- `vehicles` gains 2,074 vehicles, including 646 plug-ins, for a total of 50,744. EPA
-  dropped one ID, the 2025 Porsche 911 Carrera GTS Cabriolet (49036), so it is gone here too.
-- 744 more vehicles have a price, 98 of them already in the last release. The prices come from
-  [archived EPA listings](https://jhelvy.github.io/ovs/vignettes/sources.html#archived-epa-listings),
-  carmakers' announcements, EV Compare and DriveClean. In total, 28,915 vehicles have one.
-- `trims` gains 218 trims, for a total of 26,787. Existing trim IDs did not change.
-- `afdc_battery_kwh` now covers 486 vehicles, up from 68, using DOE's 2023 to 2025 guides.
-- `msrp_conflict` is now `TRUE` for 13 vehicles from the last release, because new EPA listings
-  disagree with the price they had. The prices stayed the same.
-- No existing price or electric range changed. Both tables have the same columns.
+- `trims` now has 35,113 rows for 17,951 vehicles, up from 26,787 rows for 14,081. No existing
+  trim changed. The new ones come from CarSheet trims that we could not match before and from
+  [EPA listings](https://jhelvy.github.io/ovs/vignettes/sources.html#archived-epa-listings) that name one
+  version, such as the 2025 BMW 330i.
+- A trim name that repeats within a vehicle now says what differs, such as "LX, Coupe".
+- 29,721 vehicles have a price, up from 28,915.
+- **1,018 price intervals changed.** 714 are narrower, because a trim that EPA names, such as the
+  SL65 AMG, no longer counts toward its siblings. The other 304 now use CarSheet's trim prices in place
+  of EPA's interval for the whole model.
+- `carsheet_match` and `match_method` have a new value, `alias`, and `sources` in the trims has a new
+  value, `epa_listing`.
 
-Recent years are still thin. 47% of 2026 vehicles and 10% of 2027 vehicles have a price.
+Known issue: at least 156 vehicles from 2011 have an EPA price that includes the delivery fee.
 
 The data are under [CC BY 4.0](https://jhelvy.github.io/ovs/vignettes/license.html).

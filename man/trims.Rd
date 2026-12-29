@@ -5,7 +5,7 @@
 \alias{trims}
 \title{Trims in the Open Vehicle Specs data}
 \format{
-A data frame with 33,879 rows and 8 columns.\tabular{llll}{
+A data frame with 35,113 rows and 8 columns.\tabular{llll}{
    Variable \tab Unit \tab Description \tab Source \cr
    \code{ovs_id} \tab  \tab Permanent ID of the trim. Unique in this table. \tab Open Vehicle Specs \cr
    \code{id} \tab  \tab EPA vehicle ID. Joins to the vehicles table. \tab EPA \cr
@@ -14,7 +14,7 @@ A data frame with 33,879 rows and 8 columns.\tabular{llll}{
    \code{horsepower} \tab hp \tab Horsepower. \tab CarSheet \cr
    \code{curb_weight_lbs} \tab pounds \tab Curb weight. \tab CarSheet \cr
    \code{battery_kwh} \tab kWh \tab Usable battery energy. \tab EV Compare \cr
-   \code{sources} \tab  \tab Sources for the row, separated by a vertical bar. The first supplies the name and price. \tab Open Vehicle Specs \cr
+   \code{sources} \tab  \tab Sources for the row, separated by a vertical bar: manufacturer, evcompare, carsheet or epa_listing. The first supplies the name and price. \tab Open Vehicle Specs \cr
 }
 }
 \source{

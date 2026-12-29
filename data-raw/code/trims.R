@@ -31,6 +31,33 @@ label_repeats <- function(rows) {
               .by = c(id, key, msrp))
 }
 
+# EPA often names one version, such as the 330i Sedan, and lists one price for
+# it. Accept the name only if the make uses it for a trim in another source, and
+# spell it that way. Many of EPA's 2011 prices include delivery.
+listed_trims <- function(vehicles, cars, manufacturer) {
+  known <- bind_rows(cars[c("make", "trim")], manufacturer[c("make", "trim")]) |>
+    transmute(brand = name_key(make), key = name_key(trim), trim) |>
+    filter(!key %in% c("hybrid", "electric", "pluginhybrid", "plugin", "diesel", "quattro",
+                       "lwb", "spider")) |>
+    slice_head(n = 1, by = c(brand, key))
+  # Drives and bodies have their own fields.
+  other <- regex(str_c("\\b(2WD|4WD|AWD|FWD|RWD|FFV|HEV|FF|Sedan|Gran Coupe|Coupe|Convertible|",
+                       "Cabriolet|Roadster|Hardtop|Sports? Wagon|Wagon|Gran Turismo|",
+                       "[2-5][- ]doors?)\\b"), ignore_case = TRUE)
+  names <- vehicles |>
+    filter(msrp_source %in% "epa_listing", !is.na(msrp_usd), year != 2011) |>
+    transmute(
+      id, brand = name_key(make), msrp = msrp_usd, whole = str_remove_all(model, other),
+      part = str_remove(whole, regex(str_c("\\b", str_escape(baseModel), "(?![a-z0-9])"),
+                                     ignore_case = TRUE))
+    )
+  # The Cooper S keeps its whole name because the trim is called that.
+  bind_rows(mutate(names, key = name_key(whole)), mutate(names, key = name_key(part))) |>
+    inner_join(known, join_by(brand, key), na_matches = "never") |>
+    slice_head(n = 1, by = id) |>
+    select(id, trim, msrp)
+}
+
 # One source must name every trim it links to the EPA ID without repeating a
 # label. CarSheet must also match all ratings, and no other ID can claim a trim.
 find_trims <- function(vehicles, cars, evs, manufacturer) {
@@ -59,9 +86,12 @@ find_trims <- function(vehicles, cars, evs, manufacturer) {
       select(id, trim, msrp) |>
       inner_join(models, join_by(id)) |>
       mutate(trim = trim_label(trim, baseModel), eligible = TRUE),
-    evcompare = evcompare, carsheet = carsheet, .id = "source"
+    evcompare = evcompare, carsheet = carsheet,
+    epa_listing = listed_trims(vehicles, cars, manufacturer) |> mutate(eligible = TRUE),
+    .id = "source"
   ) |>
-    mutate(key = name_key(trim), rank = match(source, c("manufacturer", "evcompare", "carsheet")))
+    mutate(key = name_key(trim),
+           rank = match(source, c("manufacturer", "evcompare", "carsheet", "epa_listing")))
 
   # The preferred source defines the trims. Others can only describe them.
   defining <- evidence |>
