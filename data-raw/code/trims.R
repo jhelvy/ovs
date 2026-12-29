@@ -7,6 +7,30 @@ trim_label <- function(trim, base_model) {
   if_else(label == base_model, "Base", str_remove(label, str_c("^", str_escape(base_model), " ")))
 }
 
+# CarSheet gives the cabs, bodies and wheelbases of a trim one name. Add what
+# differs, one detail at a time, until the names of a vehicle are distinct.
+label_repeats <- function(rows) {
+  rows <- rows |>
+    mutate(
+      doors = str_c(num_doors, "-door"),
+      wheelbase = str_c(wheelbase_in, "-in. wheelbase")
+    )
+  for (detail in c("body_style", "doors", "model", "wheelbase")) {
+    rows <- rows |>
+      mutate(
+        distinct = n_distinct(.data[[detail]]) > 1 & !anyNA(.data[[detail]]),
+        .by = c(id, key)
+      ) |>
+      mutate(trim = if_else(distinct, str_c(trim, ", ", .data[[detail]]), trim),
+             key = name_key(trim))
+  }
+  # Copies with the same name and price are one trim.
+  rows |>
+    summarise(source_id = first(source_id), eligible = all(eligible), trim = first(trim),
+              horsepower = consensus(horsepower), curb_weight_lbs = consensus(curb_weight_lbs),
+              .by = c(id, key, msrp))
+}
+
 # One source must name every trim it links to the EPA ID without repeating a
 # label. CarSheet must also match all ratings, and no other ID can claim a trim.
 find_trims <- function(vehicles, cars, evs, manufacturer) {
@@ -19,9 +43,12 @@ find_trims <- function(vehicles, cars, evs, manufacturer) {
   }
   carsheet <- unpack("carsheet_ids") |>
     mutate(shared = n() > 1, .by = source_id) |>
-    inner_join(select(cars, carsheet_id, trim, msrp, horsepower, curb_weight_lbs),
+    inner_join(select(cars, carsheet_id, trim, msrp, horsepower, curb_weight_lbs, model,
+                      body_style, num_doors, wheelbase_in),
                join_by(source_id == carsheet_id)) |>
-    mutate(eligible = all(exact & !shared), .by = id)
+    mutate(eligible = all(exact & !shared), .by = id) |>
+    mutate(key = name_key(trim)) |>
+    label_repeats()
   models <- select(vehicles, id, baseModel)
   evcompare <- unpack("evcompare_ids") |>
     inner_join(select(evs, id, trim, msrp, usableKwh), join_by(source_id == id)) |>

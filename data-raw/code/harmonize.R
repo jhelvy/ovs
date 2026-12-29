@@ -85,6 +85,22 @@ separate_engines <- function(candidates) {
     filter(reviewed | exact_mpg | !trim_matched | !any(supported), .by = id)
 }
 
+# EPA names some trims, such as the 330ci or the Yukon Denali. A trim named by
+# one of its EPA IDs belongs there, and that ID takes only the trims it names.
+# An ID that would lose every trim keeps them all.
+separate_names <- function(candidates) {
+  candidates |>
+    mutate(
+      named = !reviewed & powertrain %in% c("gasoline", "diesel", "flex", "hev") &
+        str_detect(str_to_lower(epa_model),
+                   str_c("(?<![a-z0-9])", str_escape(str_to_lower(trim)), "(?![a-z0-9])"))
+    ) |>
+    mutate(claimed = any(named) & !all(named), .by = carsheet_id) |>
+    mutate(keep = reviewed | named | !(claimed | any(named & claimed)), .by = id) |>
+    filter(keep | !any(keep), .by = id) |>
+    select(-named, -claimed, -keep)
+}
+
 rivian_specs <- function(epa) {
   r1 <- epa |>
     filter(make == "Rivian", powertrain == "bev", baseModel %in% c("R1T", "R1S"),
@@ -359,7 +375,30 @@ longer_models <- function(epa, cars) {
 # The number in names such as E350 4matic, GLC 300e or Defender 110.
 badge_number <- "(?<![0-9.])[0-9]{2,3}(?![0-9.])"
 
-match_carsheet <- function(epa, cars, crosswalk) {
+read_aliases <- function(path = "data-raw/model-aliases.csv") {
+  rows <- readr::read_csv(path, col_types = readr::cols(.default = "c"))
+  readr::stop_for_problems(rows)
+  stopifnot(!anyNA(rows[c("make", "carsheet_model", "epa_base_model")]), !anyDuplicated(rows))
+  rows
+}
+
+# CarSheet and EPA file some models under different names. An alias has the
+# lowest priority and still has to pass every configuration check.
+alias_keys <- function(keys, epa, aliases) {
+  epa |>
+    transmute(id, brand = name_key(make), epa_base_model = baseModel, model) |>
+    inner_join(mutate(aliases, brand = name_key(make), make = NULL),
+               join_by(brand, epa_base_model), relationship = "many-to-many") |>
+    filter(str_detect(model, coalesce(epa_model, "."))) |>
+    transmute(id, alias = name_key(carsheet_model), alias_body = str_to_lower(body_style)) |>
+    inner_join(filter(keys, rule == "model", !powertrain %in% c("bev", "phev", "fcev")),
+               join_by(id), relationship = "many-to-many") |>
+    filter(alias != name, alias != base_name) |>
+    mutate(name = alias, body = alias_body, rule = "alias", tier = 5L, alias = NULL,
+           alias_body = NULL)
+}
+
+match_carsheet <- function(epa, cars, crosswalk, aliases = read_aliases()) {
   keys <- epa |>
     transmute(
       id, year, powertrain,
@@ -433,7 +472,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
         .default = name_key(baseModel)
       ),
       city08, highway08, comb08, epa_electric_mi,
-      epa_listing_electric_mi, displ, tCharger, sCharger
+      epa_listing_electric_mi, displ, tCharger, sCharger, epa_model = model
     )
 
   # EPA groups both 2022 Cayenne bodies under one rating per engine.
@@ -471,6 +510,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
       mutate(drivetrain = if_else(drivetrain == "4WD", "AWD", "4WD"),
              rule = "drive_label", tier = tier + 2L)
   )
+  keys <- bind_rows(keys, alias_keys(keys, epa, aliases))
 
   trims <- cars |>
     transmute(
@@ -523,7 +563,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
       !(tesla | bmw | lucid) | (name == base_name & trim == variant),
       !porsche | (name == base_name & porsche_trim_matches(variant, trim, body_style)),
       is.na(body) | body == str_to_lower(body_style),
-      rule != "drive_label" | coalesce(badge == str_extract(trim, badge_number), TRUE),
+      !rule %in% c("drive_label", "alias") | coalesce(badge == str_extract(trim, badge_number), TRUE),
       coalesce(gm_series == str_extract(trim, "\\b[1-3]500\\b"), TRUE),
       !bmw | base_name == "i3" | wheel_size_in %in% 18:22
     ) |>
@@ -550,7 +590,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
   # evidence separate from the configuration match and its specifications.
   variants <- pairs |>
     filter(
-      msrp > 0, rule != "drive_label",
+      msrp > 0, !rule %in% c("drive_label", "alias"),
       (r1 & (year == 2025 | wheel_size_in != 21)) |
         bmw_listed | lucid_listed | taycan_plus |
         (wheel_only & trim %in% c("Performance", "Plaid")) |
@@ -587,11 +627,14 @@ match_carsheet <- function(epa, cars, crosswalk) {
         range_match,
         comb08 > 0 & combined_fuel_economy_mpg == comb08
       ),
-      rule != "drive_label" | (mpge_match & (!powertrain %in% c("bev", "phev") | range_match))
+      rule != "drive_label" | (mpge_match & (!powertrain %in% c("bev", "phev") | range_match)),
+      rule != "alias" | mpge_match
     ) |>
     filter(tier == min(tier), .by = id) |>
     filter(rule != "drive_label" | !any(rule != "drive_label"), .by = carsheet_id) |>
-    separate_engines()
+    filter(rule != "alias" | !any(rule != "alias"), .by = carsheet_id) |>
+    separate_engines() |>
+    separate_names()
   missing <- anti_join(included, candidates, join_by(id, carsheet_id))
   if (nrow(missing) > 0) {
     stop("Crosswalk includes incompatible EPA/CarSheet pairs: ",

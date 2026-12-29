@@ -114,7 +114,7 @@
 #' `motor_count` |  | Number of electric motors. Filled for a few makes. | Model name
 #' `wheel_size_in` | inches | Wheel diameter. Missing if EPA groups several sizes. | Model name
 #' `performance_variant` |  | TRUE if the vehicle is a performance version. Filled for a few makes. | Model name
-#' `carsheet_match` |  | Rule that linked the CarSheet trims: model, base_rating, drive_label, reviewed or reviewed_phev. Missing if none matched. | Open Vehicle Specs
+#' `carsheet_match` |  | Rule that linked the CarSheet trims: model, base_rating, drive_label, alias, reviewed or reviewed_phev. Missing if none matched. | Open Vehicle Specs
 #' `carsheet_ids` |  | CarSheet IDs, separated by a vertical bar. Look them up in carsheet_id in the source file. | CarSheet
 #' `carsheet_trim` |  | CarSheet trim, if the matches agree. | CarSheet
 #' `carsheet_msrp_min_usd` | USD | Lowest CarSheet MSRP. | CarSheet
@@ -191,7 +191,7 @@
 #' trims here is unresolved, not trimless.
 #'
 #' @format
-#' A data frame with 26,787 rows and 8 columns.
+#' A data frame with 33,879 rows and 8 columns.
 #'
 #' Variable | Unit | Description | Source
 #' -------- | ---- | ----------- | ------

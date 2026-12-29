@@ -106,7 +106,7 @@ A data frame with 50,744 rows and 150 columns.\tabular{llll}{
    \code{motor_count} \tab  \tab Number of electric motors. Filled for a few makes. \tab Model name \cr
    \code{wheel_size_in} \tab inches \tab Wheel diameter. Missing if EPA groups several sizes. \tab Model name \cr
    \code{performance_variant} \tab  \tab TRUE if the vehicle is a performance version. Filled for a few makes. \tab Model name \cr
-   \code{carsheet_match} \tab  \tab Rule that linked the CarSheet trims: model, base_rating, drive_label, reviewed or reviewed_phev. Missing if none matched. \tab Open Vehicle Specs \cr
+   \code{carsheet_match} \tab  \tab Rule that linked the CarSheet trims: model, base_rating, drive_label, alias, reviewed or reviewed_phev. Missing if none matched. \tab Open Vehicle Specs \cr
    \code{carsheet_ids} \tab  \tab CarSheet IDs, separated by a vertical bar. Look them up in carsheet_id in the source file. \tab CarSheet \cr
    \code{carsheet_trim} \tab  \tab CarSheet trim, if the matches agree. \tab CarSheet \cr
    \code{carsheet_msrp_min_usd} \tab USD \tab Lowest CarSheet MSRP. \tab CarSheet \cr

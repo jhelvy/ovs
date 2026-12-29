@@ -118,6 +118,35 @@ test_that("a 4WD and AWD label difference needs the same ratings", {
   expect_equal(match_carsheet(configs, trims, none)$id, 9)
 })
 
+test_that("a model alias needs every rating and yields to any other link", {
+  configs <- x[c(1, 1), ] |>
+    mutate(id = 8:9, model = c("Uno 1500", "Uno Hybrid"), baseModel = "Uno", drivetrain = "FWD")
+  aliases <- tibble(make = "EXAMPLE", carsheet_model = "One", epa_base_model = "Uno",
+                    epa_model = "1500", body_style = "Sedan")
+  trims <- cars[1:3, ]
+  found <- match_carsheet(configs, trims, none, aliases)
+  expect_equal(found[c("id", "carsheet_match", "carsheet_ids")],
+               tibble(id = 8L, carsheet_match = "alias", carsheet_ids = "a|b"))
+  # A blank pattern covers the whole family.
+  expect_equal(match_carsheet(configs, trims, none, mutate(aliases, epa_model = NA))$id, 8:9)
+  off <- mutate(trims, highway_fuel_economy_mpg = 40)
+  expect_equal(nrow(match_carsheet(configs, off, none, aliases)), 0)
+  own <- bind_rows(trims, mutate(trims[1, ], carsheet_id = "own", model = "Uno"))
+  expect_equal(match_carsheet(configs[1, ], own, none, aliases)$carsheet_ids, "own")
+})
+
+test_that("a trim named by an EPA model goes only to that ID", {
+  configs <- x[c(1, 1, 1), ] |> mutate(id = 7:9, model = c("One 600", "One GT", "One"))
+  trims <- cars[c(1, 1, 1), ] |> mutate(carsheet_id = c("a", "b", "c"), trim = c("600", "GT", "Base"))
+  found <- match_carsheet(configs, trims, none) |> arrange(id)
+  expect_equal(found$carsheet_ids, c("a", "b", "c"))
+  # Whole words only, and an ID never loses its last trims.
+  found <- match_carsheet(configs, mutate(trims, trim = c("60", "GT", "GT")), none) |> arrange(id)
+  expect_equal(found$carsheet_ids, c("a", "b|c", "a"))
+  found <- match_carsheet(configs[2:3, ], trims[2, ], none) |> arrange(id)
+  expect_equal(found$carsheet_ids, c("b", "b"))
+})
+
 test_that("a GM trim that names another truck series is not a match", {
   configs <- x[3, ] |> mutate(make = "GMC", model = "Two 1500 AWD")
   trims <- cars[rep(4, 3), ] |>

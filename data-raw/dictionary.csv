@@ -98,7 +98,7 @@ vehicles,battery_pack,character,,"Battery pack name. A Tesla number is a badge, 
 vehicles,motor_count,integer,,Number of electric motors. Filled for a few makes.,Model name
 vehicles,wheel_size_in,integer,inches,Wheel diameter. Missing if EPA groups several sizes.,Model name
 vehicles,performance_variant,logical,,TRUE if the vehicle is a performance version. Filled for a few makes.,Model name
-vehicles,carsheet_match,character,,"Rule that linked the CarSheet trims: model, base_rating, drive_label, reviewed or reviewed_phev. Missing if none matched.",Open Vehicle Specs
+vehicles,carsheet_match,character,,"Rule that linked the CarSheet trims: model, base_rating, drive_label, alias, reviewed or reviewed_phev. Missing if none matched.",Open Vehicle Specs
 vehicles,carsheet_ids,character,,"CarSheet IDs, separated by a vertical bar. Look them up in carsheet_id in the source file.",CarSheet
 vehicles,carsheet_trim,character,,"CarSheet trim, if the matches agree.",CarSheet
 vehicles,carsheet_msrp_min_usd,numeric,USD,Lowest CarSheet MSRP.,CarSheet

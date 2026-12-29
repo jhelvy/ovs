@@ -125,3 +125,21 @@ test_that("the package holds the built tables and documents every column", {
     expect_true(all(documented %in% help), label = table)
   }
 })
+
+test_that("repeated names gain the detail that differs and true copies merge", {
+  rows <- tibble(
+    id = 1L, key = c("xl", "xl", "xl", "lt", "lt", "s", "s"), trim = c("XL", "XL", "XL", "LT", "LT", "S", "S"),
+    msrp = c(1, 2, 3, 4, 4, 5, 6), source_id = letters[1:7], eligible = TRUE,
+    horsepower = c(1, 1, 1, 200, 210, 1, 1), curb_weight_lbs = 1, model = "F-150",
+    body_style = "Truck", num_doors = c(2L, 4L, 4L, 4L, 4L, 4L, 4L),
+    wheelbase_in = c(126, 145, 157.1, 145, 145, NA, 145)
+  )
+  found <- label_repeats(rows)
+  expect_equal(found$trim, c("XL, 2-door", "XL, 4-door, 145-in. wheelbase",
+                             "XL, 4-door, 157.1-in. wheelbase", "LT", "S", "S"))
+  # The copies disagree on horsepower, so it stays missing.
+  expect_equal(found$horsepower[4], NA_real_)
+  mustang <- filter(public, id == 9754)
+  expect_equal(mustang$trim, c("LX, Coupe", "LX, Hatchback", "LX, Convertible"))
+  expect_equal(mustang$msrp_usd, c(13926, 13926, 20293))
+})

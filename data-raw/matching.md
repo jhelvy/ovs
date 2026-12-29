@@ -46,14 +46,16 @@ estimate the number of distinct retail trims.
    ratings to agree, the electric distance too for plug-ins, and any number in
    the name, such as E 350. It never reuses a trim that has a match under its
    own label. Porsche and Rivian are left out because their variants can share
-   every rating.
+   every rating. After that, the [model aliases](#model-aliases-and-repeated-trim-names) pair
+   models that the two sources file under different names.
 4. **Separate shared CarSheet trims.** For gasoline, diesel and non-plug-in
    hybrids, compare positive city, highway and combined MPG with EPA's
    `city08`, `highway08` and `comb08`. Remove a mismatch only if the trim
    matches all three ratings on another EPA ID and the current ID has a
    trim matching all three. Both exact matches must pass the engine checks
    [described below](#carsheet-engine-review). Keep ties and trims with
-   missing ratings or no exact match.
+   missing ratings or no exact match. Then give a trim that an EPA model names,
+   such as the SL600, to that ID only.
 5. **Link EV Compare directly.** Read the EPA ID from the FuelEconomy.gov
    sticker or range reference. Reject conflicting IDs. Require a BEV with
    matching year, make and drive, allowing EV Compare AWD for EPA 4WD.
@@ -100,6 +102,35 @@ from the EX and LX (40351). Some cases stay unresolved. The 2022 Hyundai
 Sonata SEL shares all three ratings with turbocharged trims (43975).
 The 2025 Kona N Line lacks MPG ratings in CarSheet, so it remains a
 candidate for both front-wheel-drive configurations (47952 and 47953).
+
+## Model aliases and repeated trim names
+
+In December 2026 we asked why only 26,404 of CarSheet's 65,310 rows were in the
+trims file. Many of the rest are heavy-duty pickups and vans, which EPA doesn't rate
+and which are out of scope. Three changes recovered 7,092 trims for 2,636 more vehicles
+without changing an existing trim.
+
+- **Aliases.** [model-aliases.csv](model-aliases.csv) pairs names such as CarSheet's
+  Silverado 1500 and EPA's Silverado C15. `epa_model` is an optional pattern for EPA's
+  `model`, and `body_style` an optional CarSheet body. An `alias` match needs all three
+  fuel economy ratings, and the year, fuel, drive, gearbox and cylinders. It never
+  replaces another match and is not used for plug-ins. Of the 536 aliased vehicles that
+  also have EPA listing prices, 90% fall inside EPA's interval. EPA often gives one
+  interval for a whole model, so CarSheet's is narrower.
+- **Named trims.** The 2011 SL600 and SL65 AMG share a rating, so each used to span both
+  prices. When one EPA model names a trim, the trim goes to that ID, and the ID takes only
+  the trims it names. An ID that would lose every trim keeps them. This narrowed the
+  bounds of 714 vehicles.
+- **Repeated names.** CarSheet gives every body, cab and wheelbase of a trim one name. Where
+  a name repeats, the label adds the body style, doors, model or wheelbase that differs,
+  such as "LX, Coupe". Copies with the same name and price become one trim. A vehicle
+  whose names still repeat is left out.
+
+**EPA's 2011 listings include delivery for many models.** They equal the prices in the
+[Car and Driver data](https://github.com/jhelvy/car-and-driver), which include delivery,
+for 156 of the 256 vehicles from 2011 priced only by EPA. Almost none do in other years.
+Those prices are unchanged for now. Fourteen that conflict with CarSheet are explained in
+[price-review.csv](price-review.csv).
 
 ## PHEV range matching
 

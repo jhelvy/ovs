@@ -70,8 +70,9 @@ trims |>
   select(ovs_id, id, year, make, model, trim, msrp_usd)
 ```
 
-A vehicle is listed when one source names every trim it links to that EPA ID
-without repeating a label. Manufacturer prices come first, then EV Compare,
+A vehicle is listed when one source gives every trim it links to that EPA ID a
+distinct name. A repeated name gains the body style, doors or wheelbase that differs,
+such as "LX, Coupe". Manufacturer prices come first, then EV Compare,
 then CarSheet. CarSheet must also match EPA's ratings exactly, and no other
 EPA ID can claim any of its trims. A second source adds values only when its
 trim name matches.

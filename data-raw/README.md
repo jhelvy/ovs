@@ -12,6 +12,7 @@ which gets the finished tables in `data/`.
 | [package-data.R](package-data.R) | Puts the tables and their help pages in the R package |
 | [release.R](release.R) | Checks and publishes a data release |
 | [quality-report.md](quality-report.md) | Report written by each build |
+| [model-aliases.csv](model-aliases.csv) | CarSheet and EPA names for the same model |
 | Other files | Saved sources, reviews and the trim ID registry |
 
 ## Rebuild and test
