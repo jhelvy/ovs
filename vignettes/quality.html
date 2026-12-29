@@ -79,7 +79,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="Coverage and match quality – Open Vehicle Specs">
-<meta property="og:description" content="Open data on US vehicle prices, electric range, fuel economy and other specifications for model years 1984 to 2026, as an R package and Parquet files.">
+<meta property="og:description" content="Open data on US vehicle prices, electric range, fuel economy and other specifications for model years 1984 to 2027, as an R package and Parquet files.">
 <meta property="og:image" content="https://jhelvy.github.io/ovs/man/figures/logo.png">
 <meta property="og:site_name" content="Open Vehicle Specs">
 <meta property="og:image:height" content="1200">
@@ -303,32 +303,33 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Battery electric</td>
-<td style="text-align: right;">1,107</td>
-<td style="text-align: right;">709</td>
-<td style="text-align: right;">334</td>
-<td style="text-align: right;">1,043</td>
-<td style="text-align: right;">64</td>
+<td style="text-align: right;">1,693</td>
+<td style="text-align: right;">932</td>
+<td style="text-align: right;">434</td>
+<td style="text-align: right;">1,366</td>
+<td style="text-align: right;">327</td>
 </tr>
 <tr class="even">
 <td>Plug-in hybrid</td>
-<td style="text-align: right;">404</td>
-<td style="text-align: right;">370</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">397</td>
-<td style="text-align: right;">7</td>
+<td style="text-align: right;">464</td>
+<td style="text-align: right;">388</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">416</td>
+<td style="text-align: right;">48</td>
 </tr>
 <tr class="odd">
 <td>Combined</td>
-<td style="text-align: right;">1,511</td>
-<td style="text-align: right;">1,079</td>
-<td style="text-align: right;">361</td>
-<td style="text-align: right;">1,440</td>
-<td style="text-align: right;">71</td>
+<td style="text-align: right;">2,157</td>
+<td style="text-align: right;">1,320</td>
+<td style="text-align: right;">462</td>
+<td style="text-align: right;">1,782</td>
+<td style="text-align: right;">375</td>
 </tr>
 </tbody>
 </table>
-<p>The initial build priced 666 plug-in configurations. The first source review added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on electric-only miles added the 2021 BMW 745e xDrive (ID 42647). The manufacturer reviews filled 50 gaps for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#rivian-variants">Rivian</a>, 21 for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#tesla-variants">Tesla</a>, nine for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ford-variants">Ford</a>, ten for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#bmw-variants">BMW</a>, 12 for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ferrari-variants">Ferrari</a>, eight for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#volvo-variants">Volvo</a>, nine for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#mercedes-benz-variants">Mercedes-Benz</a>, nine for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#porsche-variants">Porsche</a>, six for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#rolls-royce-variants">Rolls-Royce</a>, one for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#byd-variants">BYD</a> and seven for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#lucid-variants">Lucid</a>. <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#individual-price-sources">Individual sources</a> filled 33 more, and <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#add-driveclean-prices">saved DriveClean pages</a> another 43. Preferring CarSheet’s <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#matching-decisions">longer model names</a> filled two, and allowing for different AWD and 4WD labels filled three. We also withdrew four disputed BMW prices and one Volvo price announced before the US launch. Use <code>msrp_min_usd</code> and <code>msrp_max_usd</code> for observed price bounds. If those are missing, <code>listed_msrp_usd</code> may provide a starting price. Counting any price gives 95.3% coverage across plug-ins.</p>
-<p>All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs we can also identify the upper end of electric-only driving distance. Use <code>all_electric_range_mi</code> for that comparison. The other 17 are unknown. Every PHEV has at least a price or an electric-only range.</p>
+<p>Most of the gaps are recent. Through model year 2025, 1,443 of 1,526 plug-ins (95%) have a price. For 2026 it is 257 of 367, and for 2027 it is 82 of 264.</p>
+<p>The initial build priced 666 plug-in configurations. The first source review added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on electric-only miles added the 2021 BMW 745e xDrive (ID 42647). The manufacturer reviews filled 50 gaps for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#rivian-variants">Rivian</a>, 21 for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#tesla-variants">Tesla</a>, nine for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ford-variants">Ford</a>, ten for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#bmw-variants">BMW</a>, 12 for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ferrari-variants">Ferrari</a>, eight for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#volvo-variants">Volvo</a>, nine for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#mercedes-benz-variants">Mercedes-Benz</a>, nine for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#porsche-variants">Porsche</a>, six for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#rolls-royce-variants">Rolls-Royce</a>, one for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#byd-variants">BYD</a> and seven for <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#lucid-variants">Lucid</a>. <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#individual-price-sources">Individual sources</a> filled 33 more, and <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#add-driveclean-prices">saved DriveClean pages</a> another 43. Preferring CarSheet’s <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#matching-decisions">longer model names</a> filled two, and allowing for different AWD and 4WD labels filled three. The November 2026 EPA update added 646 plug-ins. EV Compare, <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#prices-for-2026-and-2027">carmakers’ announcements</a> and <a href="../vignettes/sources.html#archived-epa-listings">archived EPA listings</a> priced 243 of them, and <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#driveclean-pages-for-2026-and-2027">DriveClean pages for 2026 and 2027</a> another 100 so far. We also withdrew four disputed BMW prices and one Volvo price announced before the US launch. Use <code>msrp_min_usd</code> and <code>msrp_max_usd</code> for observed price bounds. If those are missing, <code>listed_msrp_usd</code> may provide a starting price.</p>
+<p>All 2,157 plug-ins have a positive EPA range figure. For 420 of 464 PHEVs we can also identify the upper end of electric-only driving distance. Use <code>all_electric_range_mi</code> for that comparison. The other 44 are unknown. Of those, 24 have no price either. All 24 are from 2025 or later.</p>
 </section>
 <section id="coverage-across-all-powertrains" class="level2">
 <h2 class="anchored" data-anchor-id="coverage-across-all-powertrains">Coverage across all powertrains</h2>
@@ -346,11 +347,11 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>CarSheet candidates under the model rule</td>
-<td style="text-align: right;">14,700</td>
+<td style="text-align: right;">14,696</td>
 </tr>
 <tr class="even">
 <td>CarSheet candidates under the base model and rating rule</td>
-<td style="text-align: right;">7,583</td>
+<td style="text-align: right;">7,587</td>
 </tr>
 <tr class="odd">
 <td>CarSheet candidates under the drive label rule</td>
@@ -358,7 +359,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>EV Compare candidates linked by EPA ID</td>
-<td style="text-align: right;">64</td>
+<td style="text-align: right;">132</td>
 </tr>
 <tr class="odd">
 <td>CarSheet candidates under the reviewed PHEV rule</td>
@@ -370,32 +371,32 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>At least one price or price interval excluding listed prices</td>
-<td style="text-align: right;">27,810</td>
+<td style="text-align: right;">28,453</td>
 </tr>
 <tr class="even">
 <td>Any price including listed prices</td>
-<td style="text-align: right;">28,171</td>
+<td style="text-align: right;">28,915</td>
 </tr>
 <tr class="odd">
 <td>One price</td>
-<td style="text-align: right;">12,458</td>
+<td style="text-align: right;">12,758</td>
 </tr>
 <tr class="even">
 <td>Different low and high prices</td>
-<td style="text-align: right;">15,352</td>
+<td style="text-align: right;">15,695</td>
 </tr>
 <tr class="odd">
 <td>EPA battery electric range</td>
-<td style="text-align: right;">1,107</td>
+<td style="text-align: right;">1,693</td>
 </tr>
 <tr class="even">
 <td>EPA plug-in hybrid charge-depleting range</td>
-<td style="text-align: right;">404</td>
+<td style="text-align: right;">464</td>
 </tr>
 </tbody>
 </table>
 <p>The five CarSheet categories are mutually exclusive. EV Compare can overlap any of them. Coverage measures how often a rule found candidates. It does not measure match accuracy. Counts give each configuration equal weight, regardless of sales.</p>
-<p>Of the 20,038 vehicles from model year 2010 onward, 18,467 (92%) have a price, up from 13,974 (70%) before we added <a href="../vignettes/sources.html#archived-epa-listings">archived EPA listings</a>. Those pages show no prices for older vehicles, where 9,704 of 28,633 (34%) have one.</p>
+<p>Of the 20,063 vehicles from model years 2010 to 2025, 18,561 (93%) have a price. So do 568 of 1,197 (47%) from 2026 and 82 of 851 (10%) from 2027. <a href="../vignettes/sources.html#archived-epa-listings">Archived EPA listings</a> supply many of these prices, but show none for older vehicles, where 9,704 of 28,633 (34%) have one.</p>
 </section>
 <section id="match-quality-and-conflicts" class="level2">
 <h2 class="anchored" data-anchor-id="match-quality-and-conflicts">Match quality and conflicts</h2>
@@ -441,7 +442,7 @@ ul.task-list li input[type="checkbox"] {
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Among 1,511 plug-ins</th>
+<th>Among 2,157 plug-ins</th>
 <th style="text-align: right;"><code>TRUE</code></th>
 <th style="text-align: right;"><code>FALSE</code></th>
 <th style="text-align: right;">Missing</th>
@@ -450,29 +451,29 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><code>msrp_conflict</code></td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">553</td>
-<td style="text-align: right;">941</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">640</td>
+<td style="text-align: right;">1,486</td>
 </tr>
 <tr class="even">
 <td><code>range_conflict</code></td>
 <td style="text-align: right;">16</td>
-<td style="text-align: right;">879</td>
-<td style="text-align: right;">616</td>
+<td style="text-align: right;">980</td>
+<td style="text-align: right;">1,161</td>
 </tr>
 <tr class="odd">
 <td><code>manually_reviewed</code></td>
-<td style="text-align: right;">669</td>
-<td style="text-align: right;">771</td>
-<td style="text-align: right;">71</td>
+<td style="text-align: right;">904</td>
+<td style="text-align: right;">878</td>
+<td style="text-align: right;">375</td>
 </tr>
 </tbody>
 </table>
-<p>Across all powertrains, 24,446 of 28,171 prices have an <code>exact</code> match, 174 are <code>reviewed</code>, 2,336 are <code>partial</code> and 1,215 are <code>unconfirmed</code>. No other powertrain has a second price source, so <code>msrp_conflict</code> is missing there. As a check, we compared 206 archived EPA prices with prices we already had. 199 overlapped. EPA listings often give one price or interval for the whole model, so it may not describe a particular engine or trim.</p>
+<p>Across all powertrains, 25,061 of 28,915 prices have an <code>exact</code> match, 303 are <code>reviewed</code>, 2,336 are <code>partial</code> and 1,215 are <code>unconfirmed</code>. Only 56 other vehicles have a second price source, and seven of those prices conflict. <code>msrp_conflict</code> is missing for the rest. As a check, we compared 206 archived EPA prices with prices we already had. 199 overlapped. EPA listings often give one price or interval for the whole model, so it may not describe a particular engine or trim.</p>
 </section>
 <section id="price-differences" class="level2">
 <h2 class="anchored" data-anchor-id="price-differences">Price differences</h2>
-<p>Prices disagree on 106 plug-ins. The <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv">price review</a> explains 89 of them, 19 as <code>destination</code> fees, 41 as <code>price_date</code>, 17 as <code>options</code> and 12 as <code>trim</code> coverage. Each entry records the lowest and highest observed price. The build stops if those prices change, so an old explanation cannot hide a new difference. The other 17 stay flagged. They range from $50 on the 2023 V60 T8 (46262) to $16,000 on the 2024 Model X (47915). A flag does not identify which source is wrong. The CarSheet common starting price is excluded because it ignores wheels and options by design.</p>
+<p>Prices disagree on 139 vehicles, all but seven of them plug-ins. The <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv">price review</a> explains 101 of them, 23 as <code>destination</code> fees, 43 as <code>price_date</code>, 21 as <code>options</code> and 14 as <code>trim</code> coverage. Each entry records the lowest and highest observed price. The build stops if those prices change, so an old explanation cannot hide a new difference. The other 38 stay flagged. They range from $5 on the 2025 Lyriq (48691) to $16,000 on the 2024 Model X (47915). Newer archived EPA listings added 16 of them, and we have not explained those yet. A flag does not identify which source is wrong. The CarSheet common starting price is excluded because it ignores wheels and options by design.</p>
 
 
 </section>

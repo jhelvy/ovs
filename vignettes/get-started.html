@@ -114,10 +114,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <meta property="og:title" content="Get started in R – Open Vehicle Specs">
-<meta property="og:description" content="Open data on US vehicle prices, electric range, fuel economy and other specifications for model years 1984 to 2026, as an R package and Parquet files.">
+<meta property="og:description" content="Open data on US vehicle prices, electric range, fuel economy and other specifications for model years 1984 to 2027, as an R package and Parquet files.">
 <meta property="og:image" content="https://jhelvy.github.io/ovs/vignettes/get-started_files/figure-html/unnamed-chunk-6-1.png">
 <meta property="og:site_name" content="Open Vehicle Specs">
-<meta property="og:image:alt" content="Median electric range by model year, 2012 to 2025. Other makes rise from 76 to about 290 miles. Tesla rises from 265 to 325 miles.">
+<meta property="og:image:alt" content="Median electric range by model year, 2012 to 2027. Other makes rise from 76 to about 308 miles. Tesla rises from 265 to 326 miles.">
 <meta property="og:image:height" content="960">
 <meta property="og:image:width" content="1536">
 </head>
@@ -560,7 +560,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>median_range <span class="sc">|&gt;</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2012</span>, <span class="dv">2016</span>, <span class="dv">2020</span>, <span class="dv">2025</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2012</span>, <span class="dv">2016</span>, <span class="dv">2020</span>, <span class="dv">2026</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -577,49 +577,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">Other makes</td>
 <td style="text-align: right;">2012</td>
 <td style="text-align: right;">7</td>
-<td style="text-align: right;">76.0</td>
+<td style="text-align: right;">76</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other makes</td>
 <td style="text-align: right;">2016</td>
 <td style="text-align: right;">13</td>
-<td style="text-align: right;">83.0</td>
+<td style="text-align: right;">83</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Other makes</td>
 <td style="text-align: right;">2020</td>
 <td style="text-align: right;">17</td>
-<td style="text-align: right;">203.0</td>
+<td style="text-align: right;">203</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other makes</td>
-<td style="text-align: right;">2025</td>
-<td style="text-align: right;">304</td>
-<td style="text-align: right;">288.5</td>
+<td style="text-align: right;">2026</td>
+<td style="text-align: right;">316</td>
+<td style="text-align: right;">294</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Tesla</td>
 <td style="text-align: right;">2012</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">265.0</td>
+<td style="text-align: right;">265</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Tesla</td>
 <td style="text-align: right;">2016</td>
 <td style="text-align: right;">18</td>
-<td style="text-align: right;">255.0</td>
+<td style="text-align: right;">255</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Tesla</td>
 <td style="text-align: right;">2020</td>
 <td style="text-align: right;">21</td>
-<td style="text-align: right;">315.0</td>
+<td style="text-align: right;">315</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Tesla</td>
-<td style="text-align: right;">2025</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">325.0</td>
+<td style="text-align: right;">2026</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">325</td>
 </tr>
 </tbody>
 </table>
@@ -644,7 +644,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">nudge_x =</span> <span class="fl">0.4</span></span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2012</span>, <span class="dv">2024</span>, <span class="dv">2</span>),</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2012</span>, <span class="dv">2026</span>, <span class="dv">2</span>),</span>
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="fl">0.02</span>, <span class="fl">0.2</span>))</span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">NA</span>)) <span class="sc">+</span></span>
@@ -665,12 +665,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="get-started_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" alt="Median electric range by model year, 2012 to 2025. Other makes rise from 76 to about 290 miles. Tesla rises from 265 to 325 miles." width="768"></p>
+<p><img src="get-started_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" alt="Median electric range by model year, 2012 to 2027. Other makes rise from 76 to about 308 miles. Tesla rises from 265 to 326 miles." width="768"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>The median for other makes rose from 76 miles in 2012 to about 290 in 2025, and the gap with Tesla shrank from 189 miles to about 37.</p>
+<p>The median for other makes rose from 76 miles in 2012 to 294 in 2026, and the gap with Tesla shrank from 189 miles to 31. Model year 2027 is still incomplete.</p>
 <ul>
 <li><strong>Check who is in each group.</strong> Tesla has 18 of the 31 electric vehicles in
 <ol start="2016" type="1">

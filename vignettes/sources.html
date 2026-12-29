@@ -79,7 +79,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="Sources – Open Vehicle Specs">
-<meta property="og:description" content="Open data on US vehicle prices, electric range, fuel economy and other specifications for model years 1984 to 2026, as an R package and Parquet files.">
+<meta property="og:description" content="Open data on US vehicle prices, electric range, fuel economy and other specifications for model years 1984 to 2027, as an R package and Parquet files.">
 <meta property="og:image" content="https://jhelvy.github.io/ovs/man/figures/logo.png">
 <meta property="og:site_name" content="Open Vehicle Specs">
 <meta property="og:image:height" content="1200">
@@ -293,7 +293,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><a href="https://www.fueleconomy.gov/feg/ws/">EPA and DOE Find a Car</a> · <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/vehicles.csv">CSV</a></td>
-<td>Archived August 2025</td>
+<td>November 20, 2026, from the <a href="https://web.archive.org/web/20261129155802/https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip">Wayback Machine</a></td>
 <td>All 84 source fields, including vehicle ID, model year, fuel, drive, efficiency, range and emissions. Determines the set and order of rows.</td>
 </tr>
 <tr class="even">
@@ -322,11 +322,11 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><a href="https://driveclean.ca.gov/search-vehicles">California DriveClean</a> · <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/driveclean.csv">extract</a></td>
-<td>396 listed prices for 2022–2025. Match the site’s EPA ID, year, make and model. For <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#add-driveclean-prices">saved Specs &amp; Trims pages</a>, which omit the ID, match the exact name, range and MPGe ratings. The URL points to the source page, which can contain multiple years.</td>
+<td>538 listed prices for 2022–2027. Match the site’s EPA ID, year, make and model. For <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#add-driveclean-prices">saved Specs &amp; Trims pages</a>, which omit the ID, match the exact name, range and MPGe ratings. The URL points to the source page, which can contain multiple years.</td>
 </tr>
 <tr class="even">
 <td>InsideEVs <a href="https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/">2023 R1S</a>, <a href="https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/">2023 R1T</a> and <a href="https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/">2024 custom orders</a> · <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/insideevs.csv">extract</a></td>
-<td>40 Rivian, five <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#tesla-variants">Tesla</a>, nine <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ford-variants">Ford</a>, 37 <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#bmw-variants">BMW</a>, eight <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#mercedes-benz-variants">Mercedes-Benz</a>, eight <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#porsche-variants">Porsche</a> and 33 <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#lucid-variants">Lucid</a> base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL.</td>
+<td>41 Rivian, five <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#tesla-variants">Tesla</a>, nine <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ford-variants">Ford</a>, 37 <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#bmw-variants">BMW</a>, eight <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#mercedes-benz-variants">Mercedes-Benz</a>, eight <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#porsche-variants">Porsche</a> and 33 <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#lucid-variants">Lucid</a> base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL.</td>
 </tr>
 <tr class="odd">
 <td><a href="https://www.cars.com/research/tesla-model_s-2015/trims/">Cars.com trim tables</a> and <a href="https://www.cars.com/research/ferrari-296_gts-2023/specs/">specifications</a> · <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/cars-com.csv">extract</a></td>
@@ -338,7 +338,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>DOE Alternative Fuels Data Center guides for <a href="https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles">2023</a>, <a href="https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles">2024</a> and <a href="https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles">2025</a> · <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/afdc.csv">extract</a></td>
-<td>68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances.</td>
+<td>68 configurations with a base MSRP and reported distances. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. The guides also give <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#battery-sizes-from-doe-guides">battery sizes</a> for 418 more electric vehicles.</td>
 </tr>
 <tr class="even">
 <td><a href="https://github.com/jhelvy/ovs/blob/main/data-raw/manual-values.csv">Individual observations</a></td>
@@ -346,23 +346,23 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td><a href="https://github.com/jhelvy/ovs/blob/main/data-raw/manufacturer.csv">Manufacturer pricing</a></td>
-<td>119 trim prices for 79 IDs from Ford, Honda, Hyundai, Kia, Lucid, Mazda, Mercedes-Benz, Porsche, Toyota and <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#volvo-variants">Volvo</a>. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia’s <a href="https://www.kiamedia.com/us/en/models/ev6/2025/specifications">EV6</a> and <a href="https://www.kiamedia.com/us/en/models/ev9/2025/specifications">EV9</a>, check range by drive and trim.</td>
+<td>276 trim prices for 208 IDs from 19 makes, <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#prices-for-2026-and-2027">including 2026 and 2027 models</a>. Most come from carmakers and the rest from news sites that quote them. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia’s <a href="https://www.kiamedia.com/us/en/models/ev6/2025/specifications">EV6</a> and <a href="https://www.kiamedia.com/us/en/models/ev9/2025/specifications">EV9</a>, check range by drive and trim.</td>
 </tr>
 <tr class="even">
 <td><a href="https://www.fueleconomy.gov/m/m.do?action=vehicles&amp;id=32484">FuelEconomy.gov individual listings</a> · <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings.csv">extract</a></td>
-<td>616 plug-ins with 558 prices or intervals and 387 electric-only range values. The same file holds the <a href="#archived-epa-listings">archived listings</a>. Replace <code>32484</code> in the link with the row’s EPA ID. See the <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-review.csv">review log</a> for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#collect-individual-epa-listings">collection instructions</a>.</td>
+<td>751 plug-ins with 675 prices or intervals and 420 electric-only range values. The same file holds the <a href="#archived-epa-listings">archived listings</a>. Replace <code>32484</code> in the link with the row’s EPA ID. See the <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-review.csv">review log</a> for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#collect-individual-epa-listings">collection instructions</a>.</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="archived-epa-listings" class="level2">
 <h2 class="anchored" data-anchor-id="archived-epa-listings">Archived EPA listings</h2>
-<p>FuelEconomy.gov shows an MSRP for many vehicles from model year 2010 onward. The site was offline in December 2026, so we read copies of its pages in the <a href="https://eotarchive.org/data/">End of Term Web Archive</a>, which saves US government websites. They supply the price of 4,493 gasoline, hybrid, diesel and flex-fuel vehicles that had none.</p>
-<p>The source of these prices is FuelEconomy.gov. The archive is where we read them. Most copies date from early 2025. The <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-archive.csv">page list</a> gives the address, date and archive location behind each price, and <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#archived-epa-listings-on-december-25-2026">Matching decisions</a> explains the checks.</p>
+<p>FuelEconomy.gov shows an MSRP for many vehicles from model year 2010 onward. The site was offline in December 2026, so we read copies of its pages in the <a href="https://eotarchive.org/data/">End of Term Web Archive</a>, which saves US government websites. The Internet Archive’s <a href="https://web.archive.org/">Wayback Machine</a> has newer copies, from August 2025 to December 2026. Together they are the only price for 4,902 gasoline, hybrid, diesel and flex-fuel vehicles.</p>
+<p>The source of these prices is FuelEconomy.gov. The archives are where we read them. Most copies date from early 2025. The <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-archive.csv">page list</a> gives the address, date and archive location behind each price, and <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#archived-epa-listings-on-december-25-2026">Matching decisions</a> explains the checks. CarSheet and AFDC have no 2026 or 2027 prices.</p>
 </section>
 <section id="gaps-and-unused-sources" class="level2">
 <h2 class="anchored" data-anchor-id="gaps-and-unused-sources">Gaps and unused sources</h2>
-<p>An EV Compare trim for a year missing from EPA stays in the input file until its EPA record arrives. CarSheet has only 565 rows for 2025. EPA listings now supply most recent gasoline and hybrid prices, but they do not name trims.</p>
+<p>An EV Compare trim for a year missing from EPA stays in the input file until its EPA record arrives. CarSheet is no longer updated and has only 565 rows for 2025. EPA listings now supply most recent gasoline and hybrid prices, but they do not name trims.</p>
 <p><a href="https://github.com/jhelvy/ovs/blob/main/data-raw/alternative-data-sources.md">Source research</a> lists other possibilities. Washington’s registration data describe vehicles on the road, which would change the unit of observation. The alternative-fuel catalog has limited trim pricing. Road-test ranges use other test procedures. These sources and paid feeds contribute no values to the data.</p>
 </section>
 <section id="license-and-data-reuse" class="level2">

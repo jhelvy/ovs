@@ -79,7 +79,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="License – Open Vehicle Specs">
-<meta property="og:description" content="Open data on US vehicle prices, electric range, fuel economy and other specifications for model years 1984 to 2026, as an R package and Parquet files.">
+<meta property="og:description" content="Open data on US vehicle prices, electric range, fuel economy and other specifications for model years 1984 to 2027, as an R package and Parquet files.">
 <meta property="og:image" content="https://jhelvy.github.io/ovs/man/figures/logo.png">
 <meta property="og:site_name" content="Open Vehicle Specs">
 <meta property="og:image:height" content="1200">
@@ -279,7 +279,7 @@ ul.task-list li input[type="checkbox"] {
 <p>The license applies to the work done here, such as selecting, matching and arranging the data. It does not change the status of what came from others. EPA vehicle records are in the public domain, and the source files in <a href="https://github.com/jhelvy/ovs/tree/main/data-raw/">data-raw/</a> keep their own terms.</p>
 <section id="terms-of-each-source" class="level2">
 <h2 class="anchored" data-anchor-id="terms-of-each-source">Terms of each source</h2>
-<p>This table records those terms as checked on December 24, 2026. It is not legal advice. The last column counts priced plug-ins that have no other price source. FuelEconomy.gov listings are also the only price for 4,493 other vehicles, read from the <a href="https://registry.opendata.aws/eot-web-archive/">End of Term Web Archive</a>, which puts no restrictions on its copies.</p>
+<p>This table records those terms as checked on December 24, 2026. It is not legal advice. The last column counts priced plug-ins that have no other price source. FuelEconomy.gov listings are also the only price for 4,902 other vehicles, read from the <a href="https://registry.opendata.aws/eot-web-archive/">End of Term Web Archive</a>, which puts no restrictions on its copies, and the Internet Archive’s Wayback Machine.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -306,11 +306,11 @@ ul.task-list li input[type="checkbox"] {
 <td>EV Compare</td>
 <td><a href="https://evcompare.org/terms/">CC0 1.0</a>, for any purpose.</td>
 <td>Allowed</td>
-<td style="text-align: right;">34</td>
+<td style="text-align: right;">50</td>
 </tr>
 <tr class="even">
 <td>CarSheet</td>
-<td>No terms, license or data source on its <a href="https://carsheet.io/">home page</a>. It supplies 26,412 of the 26,569 trims.</td>
+<td>No terms, license or data source on its <a href="https://carsheet.io/">home page</a>. It supplies 26,412 of the 26,787 trims.</td>
 <td>Unclear</td>
 <td style="text-align: right;">376</td>
 </tr>
@@ -318,19 +318,31 @@ ul.task-list li input[type="checkbox"] {
 <td>FuelEconomy.gov listing prices</td>
 <td>Published by EPA and DOE on a government site, which <a href="https://www.fueleconomy.gov/feg/Find.do?action=sbs&amp;id=35994">credits Edmunds for its MSRP data</a>, whose <a href="https://www.edmunds.com/about/copyright.html">copyright page</a> grants permission case by case.</td>
 <td>Unclear</td>
-<td style="text-align: right;">138</td>
+<td style="text-align: right;">187</td>
 </tr>
 <tr class="even">
 <td>Carmakers</td>
 <td><a href="https://newsroom.porsche.com/en/images-videos/porsche-newsroom-terms-and-conditions.html">Porsche</a> offers its newsroom to journalists and bars commercial use. The others are unread.</td>
 <td>Unclear</td>
-<td style="text-align: right;">21</td>
+<td style="text-align: right;">73</td>
 </tr>
 <tr class="odd">
-<td>Carscoops, Green Car Reports, Motor Authority, Electrek</td>
+<td>Carscoops, Drive Tesla, Green Car Reports, Motor Authority, Electrek</td>
 <td>Terms not read. They sit on other sites or were not found.</td>
 <td>Unclear</td>
-<td style="text-align: right;">13</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td>BMWBlog</td>
+<td>Its <a href="https://www.bmwblog.com/terms-of-use/">terms</a> bar putting its intellectual property in another site or service. They do not mention facts such as prices.</td>
+<td>Unclear</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>PR Newswire</td>
+<td>It carries press releases that Hyundai, Kia and Lucid wrote. Its <a href="https://www.prnewswire.com/terms-of-use/">terms</a> bar republishing them and automated access.</td>
+<td>Restricted</td>
+<td style="text-align: right;">18</td>
 </tr>
 <tr class="even">
 <td>New York City taxi rules</td>
@@ -342,13 +354,13 @@ ul.task-list li input[type="checkbox"] {
 <td>DriveClean</td>
 <td>The <a href="https://ww2.arb.ca.gov/privacy-conditions-use">CARB page</a> says “we ask you not to lift information from this site for placement on another website.”</td>
 <td>Asks not to</td>
-<td style="text-align: right;">153</td>
+<td style="text-align: right;">253</td>
 </tr>
 <tr class="even">
 <td>InsideEVs, Motor1</td>
 <td><a href="https://insideevs.com/info/terms-of-use/">Both</a> <a href="https://www.motor1.com/info/terms-of-use">say</a> no one may “copy or republish, in any form, any information found on this Site.”</td>
 <td>Restricted</td>
-<td style="text-align: right;">16</td>
+<td style="text-align: right;">18</td>
 </tr>
 <tr class="odd">
 <td>Cars.com</td>
@@ -370,7 +382,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>The four restricted rows, plus one Ferrari listed on two of these sites, are the only price for 46 plug-ins. A search on December 24, 2026 confirmed 23 of those prices elsewhere, all at the same amount. They are in <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/price-alternatives.csv">price-alternatives.csv</a>, which the build does not use. All current data is kept, including the 23 prices without a second source.</p>
+<p>InsideEVs, Motor1, Cars.com, CarGurus and Kelley Blue Book, plus one Ferrari listed on two of these sites, are the only price for 49 plug-ins. A search on December 24, 2026 confirmed 23 of those prices elsewhere, all at the same amount. They are in <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/price-alternatives.csv">price-alternatives.csv</a>, which the build does not use. All current data is kept, including the 26 prices without a second source.</p>
 <p>US copyright <a href="https://supreme.justia.com/cases/federal/us/499/340/">does not cover facts</a> such as a single price, though it can cover how a collection selects and arranges them. Website terms are a separate, contractual question.</p>
 
 
