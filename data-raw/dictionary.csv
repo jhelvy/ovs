@@ -7,7 +7,7 @@ vehicles,powertrain,character,,"gasoline, diesel, flex (flex fuel), cng (compres
 vehicles,msrp_usd,numeric,USD,"MSRP if the lowest and highest matched prices are equal. Nominal, as reported, with no adjustment for inflation, fees, taxes, options or incentives.",Selected
 vehicles,msrp_min_usd,numeric,USD,Lowest matched MSRP.,Selected
 vehicles,msrp_max_usd,numeric,USD,Highest matched MSRP.,Selected
-vehicles,msrp_source,character,,"Source of the price bounds: manufacturer, evcompare, carsheet or epa_listing, in that order of preference. Missing if there are no bounds.",Open Vehicle Specs
+vehicles,msrp_source,character,,"Source of the price bounds: manufacturer, evcompare, carsheet, epa_listing or car_and_driver, in that order of preference. Missing if there are no bounds.",Open Vehicle Specs
 vehicles,electric_range_mi,numeric,miles,Selected electric range. Can be charge-depleting miles for a plug-in hybrid. To compare vehicles use all_electric_range_mi.,EPA or CarSheet
 vehicles,electric_range_source,character,,"Origin of electric_range_mi: epa.range, epa.rangeA or carsheet.",Open Vehicle Specs
 vehicles,carsheet_n,integer,,Number of matching CarSheet trims. 0 if none.,Open Vehicle Specs
@@ -142,7 +142,10 @@ vehicles,listed_msrp_source,character,,"Source of listed_msrp_usd: driveclean, a
 vehicles,total_range_mi,numeric,miles,Total EPA range for electric vehicles and plug-in hybrids. Already includes miles on a charged battery.,"EPA, derived"
 vehicles,charge_depleting_range_mi,numeric,miles,EPA miles before a plug-in hybrid's battery is depleted. Can include some gasoline use.,"EPA, derived"
 vehicles,all_electric_range_mi,numeric,miles,"Electric-only range. The best field for comparing electric vehicles and plug-in hybrids. Plug-in hybrids use the FuelEconomy.gov listing, then rangeA if phevBlended is FALSE.",EPA or FuelEconomy.gov
-vehicles,match_method,character,,"How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label or trim.",Open Vehicle Specs
+vehicles,car_and_driver_min_usd,numeric,USD,Lowest Car and Driver price of the linked trims. Net of delivery where the fee is confirmed.,Car and Driver
+vehicles,car_and_driver_max_usd,numeric,USD,Highest Car and Driver price of the linked trims. Net of delivery where the fee is confirmed.,Car and Driver
+vehicles,msrp_includes_delivery,logical,,"TRUE if the selected price is known or likely to include the delivery fee, which is not part of MSRP. Missing if there is no price.",Open Vehicle Specs
+vehicles,match_method,character,,"How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label, alias or trim.",Open Vehicle Specs
 vehicles,match_quality,character,,"exact, reviewed, partial or unconfirmed, by how well the source agrees with EPA's ratings.",Open Vehicle Specs
 vehicles,msrp_type,character,,"trim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only).",Open Vehicle Specs
 vehicles,msrp_n_sources,integer,,Number of sources that give the selected price. They are not always independent.,Open Vehicle Specs
@@ -152,8 +155,10 @@ vehicles,manually_reviewed,logical,,TRUE if a saved record covers this vehicle. 
 trims,ovs_id,character,,Permanent ID of the trim. Unique in this table.,Open Vehicle Specs
 trims,id,integer,,EPA vehicle ID. Joins to the vehicles table.,EPA
 trims,trim,character,,Trim name from the first source listed. Manufacturer and EV Compare names drop a repeated model name or final drive label.,First source listed
-trims,msrp_usd,numeric,USD,"MSRP of the trim. Nominal, as reported. Never missing.",First source listed
-trims,horsepower,numeric,hp,Horsepower.,CarSheet
-trims,curb_weight_lbs,numeric,pounds,Curb weight.,CarSheet
+trims,msrp_usd,numeric,USD,"MSRP of the trim, nominal and never missing. Car and Driver prices are net of delivery where the fee is confirmed.",First source listed
+trims,horsepower,numeric,hp,Horsepower.,CarSheet or Car and Driver
+trims,curb_weight_lbs,numeric,pounds,Curb weight.,CarSheet or Car and Driver
 trims,battery_kwh,numeric,kWh,Usable battery energy.,EV Compare
-trims,sources,character,,"Sources for the row, separated by a vertical bar: manufacturer, evcompare, carsheet or epa_listing. The first supplies the name and price.",Open Vehicle Specs
+trims,sources,character,,"Sources for the row, separated by a vertical bar: manufacturer, evcompare, carsheet, epa_listing or car_and_driver. The first supplies the name and price.",Open Vehicle Specs
+trims,msrp_includes_delivery,logical,,"TRUE if the price is known or likely to include the delivery fee, which is not part of MSRP.",Open Vehicle Specs
+trims,shared,logical,,"TRUE if the source trim fits several EPA IDs equally well and is listed under each one.",Open Vehicle Specs

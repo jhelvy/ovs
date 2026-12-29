@@ -5,16 +5,18 @@
 \alias{trims}
 \title{Trims in the Open Vehicle Specs data}
 \format{
-A data frame with 35,113 rows and 8 columns.\tabular{llll}{
+A data frame with 50,886 rows and 10 columns.\tabular{llll}{
    Variable \tab Unit \tab Description \tab Source \cr
    \code{ovs_id} \tab  \tab Permanent ID of the trim. Unique in this table. \tab Open Vehicle Specs \cr
    \code{id} \tab  \tab EPA vehicle ID. Joins to the vehicles table. \tab EPA \cr
    \code{trim} \tab  \tab Trim name from the first source listed. Manufacturer and EV Compare names drop a repeated model name or final drive label. \tab First source listed \cr
-   \code{msrp_usd} \tab USD \tab MSRP of the trim. Nominal, as reported. Never missing. \tab First source listed \cr
-   \code{horsepower} \tab hp \tab Horsepower. \tab CarSheet \cr
-   \code{curb_weight_lbs} \tab pounds \tab Curb weight. \tab CarSheet \cr
+   \code{msrp_usd} \tab USD \tab MSRP of the trim, nominal and never missing. Car and Driver prices are net of delivery where the fee is confirmed. \tab First source listed \cr
+   \code{horsepower} \tab hp \tab Horsepower. \tab CarSheet or Car and Driver \cr
+   \code{curb_weight_lbs} \tab pounds \tab Curb weight. \tab CarSheet or Car and Driver \cr
    \code{battery_kwh} \tab kWh \tab Usable battery energy. \tab EV Compare \cr
-   \code{sources} \tab  \tab Sources for the row, separated by a vertical bar: manufacturer, evcompare, carsheet or epa_listing. The first supplies the name and price. \tab Open Vehicle Specs \cr
+   \code{sources} \tab  \tab Sources for the row, separated by a vertical bar: manufacturer, evcompare, carsheet, epa_listing or car_and_driver. The first supplies the name and price. \tab Open Vehicle Specs \cr
+   \code{msrp_includes_delivery} \tab  \tab TRUE if the price is known or likely to include the delivery fee, which is not part of MSRP. \tab Open Vehicle Specs \cr
+   \code{shared} \tab  \tab TRUE if the source trim fits several EPA IDs equally well and is listed under each one. \tab Open Vehicle Specs \cr
 }
 }
 \source{

@@ -18,7 +18,7 @@ vehicle records are in the public domain, and the source files in
 
 This table records those terms as checked on December 24, 2026. It is not legal advice.
 The last column counts priced plug-ins that have no other price source. FuelEconomy.gov
-listings are also the only price for 4,902 other vehicles, read from the
+listings are also the only price outside Car and Driver for 4,366 other vehicles, read from the
 [End of Term Web Archive](https://registry.opendata.aws/eot-web-archive/), which puts no
 restrictions on its copies, and the Internet Archive's Wayback Machine.
 
@@ -27,7 +27,8 @@ restrictions on its copies, and the Internet Archive's Wayback Machine.
 | EPA vehicle table | The [EPA license](https://edg.epa.gov/EPA_Data_License.htm) puts EPA data in the public domain. | Allowed | – |
 | AFDC | The [DOE policy](https://www.energy.gov/about-us/web-policies) lets public domain information be copied and asks for credit. AFDC's own page is silent. | Allowed | 1 |
 | EV Compare | [CC0 1.0](https://evcompare.org/terms/), for any purpose. | Allowed | 50 |
-| CarSheet | No terms, license or data source on its [home page](https://carsheet.io/). It supplies 33,504 of the 35,113 trims. | Unclear | 376 |
+| CarSheet | No terms, license or data source on its [home page](https://carsheet.io/). It supplies 42,668 of the 50,886 trims. | Unclear | 376 |
+| Car and Driver | Terms not read, because [Hearst's page](https://www.hearst.com/-/us-magazines-terms-of-use) refuses automated requests. An [earlier project](https://github.com/jhelvy/car-and-driver) collected the data. It supplies 6,609 of the trims and the only price for 240 vehicles, none of them plug-ins. | Unclear | 0 |
 | FuelEconomy.gov listing prices | Published by EPA and DOE on a government site, which [credits Edmunds for its MSRP data](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994), whose [copyright page](https://www.edmunds.com/about/copyright.html) grants permission case by case. They supply 1,234 of the trims. | Unclear | 187 |
 | Carmakers | [Porsche](https://newsroom.porsche.com/en/images-videos/porsche-newsroom-terms-and-conditions.html) offers its newsroom to journalists and bars commercial use. The others are unread. | Unclear | 73 |
 | Carscoops, Drive Tesla, Green Car Reports, Motor Authority, Electrek | Terms not read. They sit on other sites or were not found. | Unclear | 17 |

@@ -398,6 +398,30 @@ alias_keys <- function(keys, epa, aliases) {
            alias_body = NULL)
 }
 
+# The trim that an EPA model names, such as 330i for the 330i xDrive Sedan. The
+# make has to use the name for a trim. Drives, bodies and fuels are not trims.
+named_versions <- function(vehicles, trims) {
+  known <- trims |>
+    transmute(brand = name_key(make), key = name_key(trim), trim) |>
+    filter(!key %in% c("hybrid", "electric", "pluginhybrid", "plugin", "diesel", "quattro",
+                       "lwb", "spider")) |>
+    slice_head(n = 1, by = c(brand, key))
+  other <- regex(str_c("\\b(2WD|4WD|AWD|FWD|RWD|FFV|HEV|FF|Sedan|Gran Coupe|Coupe|Convertible|",
+                       "Cabriolet|Roadster|Hardtop|Sports? Wagon|Wagon|Gran Turismo|",
+                       "[2-5][- ]doors?)\\b"), ignore_case = TRUE)
+  names <- vehicles |>
+    transmute(
+      id, brand = name_key(make), whole = str_remove_all(model, other),
+      part = str_remove(whole, regex(str_c("\\b", str_escape(baseModel), "(?![a-z0-9])"),
+                                     ignore_case = TRUE))
+    )
+  # The Cooper S keeps its whole name because the trim is called that.
+  bind_rows(mutate(names, key = name_key(whole)), mutate(names, key = name_key(part))) |>
+    inner_join(known, join_by(brand, key), na_matches = "never") |>
+    slice_head(n = 1, by = id) |>
+    select(id, trim)
+}
+
 match_carsheet <- function(epa, cars, crosswalk, aliases = read_aliases()) {
   keys <- epa |>
     transmute(

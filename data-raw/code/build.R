@@ -6,13 +6,20 @@ source("data-raw/code/enrich.R")
 source("data-raw/code/quality.R")
 source("data-raw/code/report.R")
 source("data-raw/code/trims.R")
+source("data-raw/code/car-and-driver.R")
 epa <- read_epa("data-raw/vehicles.csv")
 cars <- arrow::read_parquet("data-raw/carsheet.parquet")
 ev <- read_evcompare()
 stopifnot(nrow(epa) > 0, nrow(cars) > 0, nrow(ev$models) == ev$count, ev$count > 0)
 
 vehicles <- epa |> add_listings() |> harmonize(cars, ev$models, read_crosswalk()) |>
-  enrich() |> add_quality()
+  enrich()
+cad <- arrow::read_parquet("data-raw/car-and-driver.parquet")
+cad_trims <- car_and_driver_trims(vehicles, cad, cars)
+vehicles <- vehicles |>
+  add_car_and_driver(cad_trims) |>
+  flag_delivery(cad, read_price_review()) |>
+  add_quality()
 dir.create("data-raw/output", showWarnings = FALSE)
 output <- "data-raw/output/vehicles.parquet"
 tmp <- tempfile(tmpdir = "data-raw/output")
@@ -24,7 +31,7 @@ stopifnot(
 )
 stopifnot(file.rename(tmp, output))
 
-found <- find_trims(vehicles, cars, ev$models, read_records("data-raw/manufacturer.csv"))
+found <- find_trims(vehicles, cars, ev$models, read_records("data-raw/manufacturer.csv"), cad_trims)
 registry <- read_registry()
 updated <- update_registry(found, registry)
 if (!identical(updated, registry)) {

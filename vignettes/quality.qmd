@@ -54,12 +54,13 @@ Of those, 24 have no price either. All 24 are from 2025 or later.
 | CarSheet candidates under the drive label rule | 639 |
 | CarSheet candidates under the model alias rule | 1,342 |
 | EV Compare candidates linked by EPA ID | 132 |
+| Vehicles priced only by Car and Driver | 240 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
 | CarSheet candidates under the reviewed BEV rule | 9 |
-| At least one price or price interval excluding listed prices | 29,259 |
-| Any price including listed prices | 29,721 |
-| One price | 13,771 |
-| Different low and high prices | 15,488 |
+| At least one price or price interval excluding listed prices | 29,499 |
+| Any price including listed prices | 29,961 |
+| One price | 13,914 |
+| Different low and high prices | 15,585 |
 | EPA battery electric range | 1,693 |
 | EPA plug-in hybrid charge-depleting range | 464 |
 
@@ -67,23 +68,24 @@ The six CarSheet categories are mutually exclusive. EV Compare can overlap any o
 Coverage measures how often a rule found candidates. It does not measure
 match accuracy. Counts give each configuration equal weight, regardless of sales.
 
-Of the 20,063 vehicles from model years 2010 to 2025, 18,618 (93%) have a price. So do
+Of the 20,063 vehicles from model years 2010 to 2025, 18,759 (94%) have a price. So do
 568 of 1,197 (47%) from 2026 and 82 of 851 (10%) from 2027. [Archived EPA
 listings](sources.qmd#archived-epa-listings) supply many of these prices, but show none for older
-vehicles, where 10,453 of 28,633 (37%) have one.
+vehicles, where 10,552 of 28,633 (37%) have one.
 
 ## Match quality and conflicts
 
-Seven fields describe the selected price and the evidence around it. They
+Eight fields describe the selected price and the evidence around it. They
 are missing when a row has no price, except for the two conflict fields.
 Those are missing whenever there was nothing to compare. Missing evidence
 never counts as agreement. The rules live in [quality.R](https://github.com/jhelvy/ovs/blob/main/data-raw/code/quality.R).
 
 | Field | Values |
 | --- | --- |
-| `match_method` | How the source of the selected price was linked. `epa_id` when the source names the EPA ID (DriveClean, EPA listings and EV Compare) or, on saved DriveClean pages, repeats its exact name, range and ratings. `curated` for rows assigned by hand in a saved extract. `crosswalk`, `model`, `base_rating`, `drive_label` and `alias` for CarSheet links. `trim` for a CarSheet starting price that ignores wheels or options. |
+| `match_method` | How the source of the selected price was linked. `epa_id` when the source names the EPA ID (DriveClean, EPA listings and EV Compare) or, on saved DriveClean pages, repeats its exact name, range and ratings. `curated` for rows assigned by hand in a saved extract. `crosswalk`, `model`, `base_rating`, `drive_label` and `alias` for CarSheet links. Car and Driver links are also `model`. `trim` for a CarSheet starting price that ignores wheels or options. |
 | `match_quality` | `exact` if the source names the EPA ID, or every candidate agrees on EPA's electric distance (plug-ins) or on city, highway and combined ratings. AFDC links also need both EPA distances. `reviewed` for other curated rows. `partial` if only some candidates or only the combined rating agree, or for a `trim` link. `unconfirmed` if no rating agrees, usually because CarSheet omits it. |
 | `msrp_type` | `trim` for one identified trim. `common` for one price shared by several trims or published without naming a trim. `interval` for different low and high prices. `starting` if only `listed_msrp_usd` is available. |
+| `msrp_includes_delivery` | `TRUE` if evidence shows that the price includes the delivery fee, or if Car and Driver is the source and we could not confirm the fee. |
 | `msrp_n_sources` | Number of sources with the same bounds or a starting price equal to the lower bound, including the selected source. Several publishers draw on the same data, so this does not count independent confirmations. |
 | `msrp_conflict` | `TRUE` for an unexplained disagreement among the prices for one configuration. Bounds disagree if they do not overlap and starting prices disagree if they differ at all. `FALSE` if prices agree or a [review](https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv) explains the difference. |
 | `range_conflict` | `TRUE` if an EPA listing reports more electric-only miles than charge-depleting miles. `FALSE` if another source's distance is consistent with EPA's. |
@@ -95,7 +97,7 @@ never counts as agreement. The rules live in [quality.R](https://github.com/jhel
 | `range_conflict` | 16 | 980 | 1,161 |
 | `manually_reviewed` | 904 | 878 | 375 |
 
-Across all powertrains, 25,899 of 29,721 prices have an `exact` match, 303
+Across all powertrains, 26,139 of 29,961 prices have an `exact` match, 303
 are `reviewed`, 2,300 are `partial` and 1,219 are `unconfirmed`.
 Only 592 other vehicles have a second price source, and 11 of those prices conflict.
 `msrp_conflict` is missing for the rest. As a check, we compared 206 archived EPA prices
@@ -114,3 +116,15 @@ range from $5 on the 2025 Lyriq (48691) to $16,000 on the 2024 Model X
 not explained those yet. A flag does not identify which source is wrong.
 The CarSheet common starting price is excluded because it ignores wheels
 and options by design.
+
+## Prices that include delivery
+
+MSRP leaves out the delivery fee, but some sources add it. `msrp_includes_delivery` is
+`TRUE` for 257 vehicles in the vehicle file and 2,304 trims.
+
+- **EPA listings from 2011.** 153 of them equal Car and Driver's prices, which include delivery.
+  The prices are unchanged until we confirm each fee.
+- **Car and Driver.** We subtract the fee when we can [confirm it](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#car-and-driver-trims).
+  Otherwise the price stays as published, usually about $1,000 too high. This covers 103 vehicles
+  and all of the flagged trims.
+- **Lucid Air Grand Touring** (48371). EV Compare's price adds the fee.

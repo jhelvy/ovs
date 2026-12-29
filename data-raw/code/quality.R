@@ -99,13 +99,16 @@ add_quality <- function(vehicles) {
         selected == "carsheet" & str_starts(carsheet_match, "reviewed") ~ "crosswalk",
         selected == "carsheet" ~ carsheet_match,
         selected == "carsheet_variant" ~ "trim",
+        selected == "car_and_driver" ~ "model",
         !is.na(selected) ~ "curated"
       ),
       match_quality = case_when(
         match_method == "epa_id" | selected == "afdc" ~ "exact",
         match_method == "curated" ~ "reviewed",
         match_method == "trim" ~ "partial",
-        selected == "carsheet" ~ carsheet_ratings
+        selected == "carsheet" ~ carsheet_ratings,
+        # City and highway ratings, engine size, drive and gearbox all agree.
+        selected == "car_and_driver" ~ "exact"
       ),
       msrp_type = case_when(
         is.na(selected) ~ NA,

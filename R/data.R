@@ -11,7 +11,7 @@
 #' version. Use [ovs_data()] to load a different one.
 #'
 #' @format
-#' A data frame with 50,744 rows and 150 columns.
+#' A data frame with 50,744 rows and 153 columns.
 #'
 #' Variable | Unit | Description | Source
 #' -------- | ---- | ----------- | ------
@@ -23,7 +23,7 @@
 #' `msrp_usd` | USD | MSRP if the lowest and highest matched prices are equal. Nominal, as reported, with no adjustment for inflation, fees, taxes, options or incentives. | Selected
 #' `msrp_min_usd` | USD | Lowest matched MSRP. | Selected
 #' `msrp_max_usd` | USD | Highest matched MSRP. | Selected
-#' `msrp_source` |  | Source of the price bounds: manufacturer, evcompare, carsheet or epa_listing, in that order of preference. Missing if there are no bounds. | Open Vehicle Specs
+#' `msrp_source` |  | Source of the price bounds: manufacturer, evcompare, carsheet, epa_listing or car_and_driver, in that order of preference. Missing if there are no bounds. | Open Vehicle Specs
 #' `electric_range_mi` | miles | Selected electric range. Can be charge-depleting miles for a plug-in hybrid. To compare vehicles use all_electric_range_mi. | EPA or CarSheet
 #' `electric_range_source` |  | Origin of electric_range_mi: epa.range, epa.rangeA or carsheet. | Open Vehicle Specs
 #' `carsheet_n` |  | Number of matching CarSheet trims. 0 if none. | Open Vehicle Specs
@@ -158,7 +158,10 @@
 #' `total_range_mi` | miles | Total EPA range for electric vehicles and plug-in hybrids. Already includes miles on a charged battery. | EPA, derived
 #' `charge_depleting_range_mi` | miles | EPA miles before a plug-in hybrid's battery is depleted. Can include some gasoline use. | EPA, derived
 #' `all_electric_range_mi` | miles | Electric-only range. The best field for comparing electric vehicles and plug-in hybrids. Plug-in hybrids use the FuelEconomy.gov listing, then rangeA if phevBlended is FALSE. | EPA or FuelEconomy.gov
-#' `match_method` |  | How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label or trim. | Open Vehicle Specs
+#' `car_and_driver_min_usd` | USD | Lowest Car and Driver price of the linked trims. Net of delivery where the fee is confirmed. | Car and Driver
+#' `car_and_driver_max_usd` | USD | Highest Car and Driver price of the linked trims. Net of delivery where the fee is confirmed. | Car and Driver
+#' `msrp_includes_delivery` |  | TRUE if the selected price is known or likely to include the delivery fee, which is not part of MSRP. Missing if there is no price. | Open Vehicle Specs
+#' `match_method` |  | How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label, alias or trim. | Open Vehicle Specs
 #' `match_quality` |  | exact, reviewed, partial or unconfirmed, by how well the source agrees with EPA's ratings. | Open Vehicle Specs
 #' `msrp_type` |  | trim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only). | Open Vehicle Specs
 #' `msrp_n_sources` |  | Number of sources that give the selected price. They are not always independent. | Open Vehicle Specs
@@ -191,18 +194,20 @@
 #' trims here is unresolved, not trimless.
 #'
 #' @format
-#' A data frame with 35,113 rows and 8 columns.
+#' A data frame with 50,886 rows and 10 columns.
 #'
 #' Variable | Unit | Description | Source
 #' -------- | ---- | ----------- | ------
 #' `ovs_id` |  | Permanent ID of the trim. Unique in this table. | Open Vehicle Specs
 #' `id` |  | EPA vehicle ID. Joins to the vehicles table. | EPA
 #' `trim` |  | Trim name from the first source listed. Manufacturer and EV Compare names drop a repeated model name or final drive label. | First source listed
-#' `msrp_usd` | USD | MSRP of the trim. Nominal, as reported. Never missing. | First source listed
-#' `horsepower` | hp | Horsepower. | CarSheet
-#' `curb_weight_lbs` | pounds | Curb weight. | CarSheet
+#' `msrp_usd` | USD | MSRP of the trim, nominal and never missing. Car and Driver prices are net of delivery where the fee is confirmed. | First source listed
+#' `horsepower` | hp | Horsepower. | CarSheet or Car and Driver
+#' `curb_weight_lbs` | pounds | Curb weight. | CarSheet or Car and Driver
 #' `battery_kwh` | kWh | Usable battery energy. | EV Compare
-#' `sources` |  | Sources for the row, separated by a vertical bar: manufacturer, evcompare, carsheet or epa_listing. The first supplies the name and price. | Open Vehicle Specs
+#' `sources` |  | Sources for the row, separated by a vertical bar: manufacturer, evcompare, carsheet, epa_listing or car_and_driver. The first supplies the name and price. | Open Vehicle Specs
+#' `msrp_includes_delivery` |  | TRUE if the price is known or likely to include the delivery fee, which is not part of MSRP. | Open Vehicle Specs
+#' `shared` |  | TRUE if the source trim fits several EPA IDs equally well and is listed under each one. | Open Vehicle Specs
 #'
 #' @section License:
 #' The data are licensed under

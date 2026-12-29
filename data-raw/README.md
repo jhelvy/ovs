@@ -12,6 +12,7 @@ which gets the finished tables in `data/`.
 | [package-data.R](package-data.R) | Puts the tables and their help pages in the R package |
 | [release.R](release.R) | Checks and publishes a data release |
 | [quality-report.md](quality-report.md) | Report written by each build |
+| [car-and-driver.parquet](car-and-driver.parquet) | Trims from the [Car and Driver project](https://github.com/jhelvy/car-and-driver) |
 | [model-aliases.csv](model-aliases.csv) | CarSheet and EPA names for the same model |
 | Other files | Saved sources, reviews and the trim ID registry |
 

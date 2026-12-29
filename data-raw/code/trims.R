@@ -26,7 +26,8 @@ label_repeats <- function(rows) {
   }
   # Copies with the same name and price are one trim.
   rows |>
-    summarise(source_id = first(source_id), eligible = all(eligible), trim = first(trim),
+    summarise(source_id = first(source_id), eligible = all(eligible), shared = any(shared),
+              trim = first(trim),
               horsepower = consensus(horsepower), curb_weight_lbs = consensus(curb_weight_lbs),
               .by = c(id, key, msrp))
 }
@@ -35,32 +36,16 @@ label_repeats <- function(rows) {
 # it. Accept the name only if the make uses it for a trim in another source, and
 # spell it that way. Many of EPA's 2011 prices include delivery.
 listed_trims <- function(vehicles, cars, manufacturer) {
-  known <- bind_rows(cars[c("make", "trim")], manufacturer[c("make", "trim")]) |>
-    transmute(brand = name_key(make), key = name_key(trim), trim) |>
-    filter(!key %in% c("hybrid", "electric", "pluginhybrid", "plugin", "diesel", "quattro",
-                       "lwb", "spider")) |>
-    slice_head(n = 1, by = c(brand, key))
-  # Drives and bodies have their own fields.
-  other <- regex(str_c("\\b(2WD|4WD|AWD|FWD|RWD|FFV|HEV|FF|Sedan|Gran Coupe|Coupe|Convertible|",
-                       "Cabriolet|Roadster|Hardtop|Sports? Wagon|Wagon|Gran Turismo|",
-                       "[2-5][- ]doors?)\\b"), ignore_case = TRUE)
-  names <- vehicles |>
+  vehicles |>
     filter(msrp_source %in% "epa_listing", !is.na(msrp_usd), year != 2011) |>
-    transmute(
-      id, brand = name_key(make), msrp = msrp_usd, whole = str_remove_all(model, other),
-      part = str_remove(whole, regex(str_c("\\b", str_escape(baseModel), "(?![a-z0-9])"),
-                                     ignore_case = TRUE))
-    )
-  # The Cooper S keeps its whole name because the trim is called that.
-  bind_rows(mutate(names, key = name_key(whole)), mutate(names, key = name_key(part))) |>
-    inner_join(known, join_by(brand, key), na_matches = "never") |>
-    slice_head(n = 1, by = id) |>
-    select(id, trim, msrp)
+    named_versions(bind_rows(cars[c("make", "trim")], manufacturer[c("make", "trim")])) |>
+    inner_join(select(vehicles, id, msrp = msrp_usd), join_by(id))
 }
 
 # One source must name every trim it links to the EPA ID without repeating a
-# label. CarSheet must also match all ratings, and no other ID can claim a trim.
-find_trims <- function(vehicles, cars, evs, manufacturer) {
+# label. CarSheet must also match all ratings. `shared` marks a trim that other
+# IDs fit equally well. `cad` has the trims from Car and Driver.
+find_trims <- function(vehicles, cars, evs, manufacturer, cad) {
   unpack <- function(column) {
     linked <- filter(vehicles, !is.na(.data[[column]]), !is.na(msrp_min_usd))
     source_ids <- str_split(linked[[column]], fixed("|"))
@@ -73,7 +58,7 @@ find_trims <- function(vehicles, cars, evs, manufacturer) {
     inner_join(select(cars, carsheet_id, trim, msrp, horsepower, curb_weight_lbs, model,
                       body_style, num_doors, wheelbase_in),
                join_by(source_id == carsheet_id)) |>
-    mutate(eligible = all(exact & !shared), .by = id) |>
+    mutate(eligible = all(exact), .by = id) |>
     mutate(key = name_key(trim)) |>
     label_repeats()
   models <- select(vehicles, id, baseModel)
@@ -88,10 +73,13 @@ find_trims <- function(vehicles, cars, evs, manufacturer) {
       mutate(trim = trim_label(trim, baseModel), eligible = TRUE),
     evcompare = evcompare, carsheet = carsheet,
     epa_listing = listed_trims(vehicles, cars, manufacturer) |> mutate(eligible = TRUE),
-    .id = "source"
+    car_and_driver = mutate(cad, eligible = TRUE), .id = "source"
   ) |>
     mutate(key = name_key(trim),
-           rank = match(source, c("manufacturer", "evcompare", "carsheet", "epa_listing")))
+           shared = coalesce(shared, FALSE),
+           msrp_includes_delivery = coalesce(msrp_includes_delivery, FALSE),
+           rank = match(source, c("manufacturer", "evcompare", "carsheet", "epa_listing",
+                                  "car_and_driver")))
 
   # The preferred source defines the trims. Others can only describe them.
   defining <- evidence |>
@@ -100,13 +88,14 @@ find_trims <- function(vehicles, cars, evs, manufacturer) {
     select(id, key, trim, defined = rank)
   evidence |>
     inner_join(defining, join_by(id, key), suffix = c(".source", "")) |>
-    filter(rank == defined | n() == 1, .by = c(id, key, source)) |>
+    filter(rank == defined | (n() == 1 & source != "car_and_driver"), .by = c(id, key, source)) |>
     arrange(id, defined, rank) |>
     summarise(
       trim = first(trim), msrp_usd = as.numeric(first(msrp)),
       horsepower = first(horsepower, na_rm = TRUE),
       curb_weight_lbs = first(curb_weight_lbs, na_rm = TRUE),
       battery_kwh = first(usableKwh, na_rm = TRUE),
+      msrp_includes_delivery = first(msrp_includes_delivery), shared = first(shared),
       sources = str_c(source, collapse = "|"), .by = c(id, key)
     ) |>
     arrange(id, msrp_usd, key) |>
@@ -156,5 +145,6 @@ add_ovs_ids <- function(trims, registry) {
   trims |>
     mutate(key = name_key(trim)) |>
     left_join(ids, join_by(id, key), relationship = "one-to-one", unmatched = "drop") |>
-    select(ovs_id, id, trim, msrp_usd, horsepower, curb_weight_lbs, battery_kwh, sources)
+    select(ovs_id, id, trim, msrp_usd, horsepower, curb_weight_lbs, battery_kwh, sources,
+           msrp_includes_delivery, shared)
 }

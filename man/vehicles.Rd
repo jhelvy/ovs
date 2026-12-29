@@ -5,7 +5,7 @@
 \alias{vehicles}
 \title{Vehicles in the Open Vehicle Specs data}
 \format{
-A data frame with 50,744 rows and 150 columns.\tabular{llll}{
+A data frame with 50,744 rows and 153 columns.\tabular{llll}{
    Variable \tab Unit \tab Description \tab Source \cr
    \code{id} \tab  \tab EPA vehicle ID. Unique in this table. \tab EPA \cr
    \code{year} \tab  \tab Model year. \tab EPA \cr
@@ -15,7 +15,7 @@ A data frame with 50,744 rows and 150 columns.\tabular{llll}{
    \code{msrp_usd} \tab USD \tab MSRP if the lowest and highest matched prices are equal. Nominal, as reported, with no adjustment for inflation, fees, taxes, options or incentives. \tab Selected \cr
    \code{msrp_min_usd} \tab USD \tab Lowest matched MSRP. \tab Selected \cr
    \code{msrp_max_usd} \tab USD \tab Highest matched MSRP. \tab Selected \cr
-   \code{msrp_source} \tab  \tab Source of the price bounds: manufacturer, evcompare, carsheet or epa_listing, in that order of preference. Missing if there are no bounds. \tab Open Vehicle Specs \cr
+   \code{msrp_source} \tab  \tab Source of the price bounds: manufacturer, evcompare, carsheet, epa_listing or car_and_driver, in that order of preference. Missing if there are no bounds. \tab Open Vehicle Specs \cr
    \code{electric_range_mi} \tab miles \tab Selected electric range. Can be charge-depleting miles for a plug-in hybrid. To compare vehicles use all_electric_range_mi. \tab EPA or CarSheet \cr
    \code{electric_range_source} \tab  \tab Origin of electric_range_mi: epa.range, epa.rangeA or carsheet. \tab Open Vehicle Specs \cr
    \code{carsheet_n} \tab  \tab Number of matching CarSheet trims. 0 if none. \tab Open Vehicle Specs \cr
@@ -150,7 +150,10 @@ A data frame with 50,744 rows and 150 columns.\tabular{llll}{
    \code{total_range_mi} \tab miles \tab Total EPA range for electric vehicles and plug-in hybrids. Already includes miles on a charged battery. \tab EPA, derived \cr
    \code{charge_depleting_range_mi} \tab miles \tab EPA miles before a plug-in hybrid's battery is depleted. Can include some gasoline use. \tab EPA, derived \cr
    \code{all_electric_range_mi} \tab miles \tab Electric-only range. The best field for comparing electric vehicles and plug-in hybrids. Plug-in hybrids use the FuelEconomy.gov listing, then rangeA if phevBlended is FALSE. \tab EPA or FuelEconomy.gov \cr
-   \code{match_method} \tab  \tab How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label or trim. \tab Open Vehicle Specs \cr
+   \code{car_and_driver_min_usd} \tab USD \tab Lowest Car and Driver price of the linked trims. Net of delivery where the fee is confirmed. \tab Car and Driver \cr
+   \code{car_and_driver_max_usd} \tab USD \tab Highest Car and Driver price of the linked trims. Net of delivery where the fee is confirmed. \tab Car and Driver \cr
+   \code{msrp_includes_delivery} \tab  \tab TRUE if the selected price is known or likely to include the delivery fee, which is not part of MSRP. Missing if there is no price. \tab Open Vehicle Specs \cr
+   \code{match_method} \tab  \tab How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label, alias or trim. \tab Open Vehicle Specs \cr
    \code{match_quality} \tab  \tab exact, reviewed, partial or unconfirmed, by how well the source agrees with EPA's ratings. \tab Open Vehicle Specs \cr
    \code{msrp_type} \tab  \tab trim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only). \tab Open Vehicle Specs \cr
    \code{msrp_n_sources} \tab  \tab Number of sources that give the selected price. They are not always independent. \tab Open Vehicle Specs \cr

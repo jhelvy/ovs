@@ -2,6 +2,7 @@ library(testthat)
 source("data-raw/code/sources.R")
 source("data-raw/code/enrich.R")
 source("data-raw/code/quality.R")
+source("data-raw/code/car-and-driver.R")
 
 test_that("a listing belongs to one verified EPA configuration", {
   original <- tibble(id = 1:2, year = 2025, make = "A", model = "B")
@@ -503,7 +504,12 @@ test_that("the offline build reproduces the saved data", {
   cars <- arrow::read_parquet("data-raw/carsheet.parquet")
   ev <- read_evcompare()
   rebuilt <- raw |> add_listings() |> harmonize(cars, ev$models, read_crosswalk()) |>
-    enrich() |> add_quality()
+    enrich()
+  cad <- arrow::read_parquet("data-raw/car-and-driver.parquet")
+  rebuilt <- rebuilt |>
+    add_car_and_driver(car_and_driver_trims(rebuilt, cad, cars)) |>
+    flag_delivery(cad, read_price_review()) |>
+    add_quality()
   saved <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   expect_identical(names(rebuilt), names(saved))
   expect_true(all(vapply(names(saved), function(k) identical(saved[[k]], rebuilt[[k]]), logical(1))))

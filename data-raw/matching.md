@@ -125,7 +125,6 @@ without changing an existing trim.
   a name repeats, the label adds the body style, doors, model or wheelbase that differs,
   such as "LX, Coupe". Copies with the same name and price become one trim. A vehicle
   whose names still repeat is left out.
-
 - **Trims named by EPA.** EPA's listing for the 2025 330i Sedan has one price, $45,500, and its
   name is the trim. When a vehicle is priced only by such a listing, take the name without the
   base model, body and drive if the make uses it for a trim in CarSheet or the carmaker prices.
@@ -134,9 +133,36 @@ without changing an existing trim.
 
 **EPA's 2011 listings include delivery for many models.** They equal the prices in the
 [Car and Driver data](https://github.com/jhelvy/car-and-driver), which include delivery,
-for 156 of the 256 vehicles from 2011 priced only by EPA. Almost none do in other years.
-Those prices are unchanged for now. Fourteen that conflict with CarSheet are explained in
+for 153 of the 256 vehicles from 2011 priced only by EPA. Almost none do in other years.
+Those prices are unchanged for now, and `msrp_includes_delivery` is `TRUE`. Fourteen that conflict with CarSheet are explained in
 [price-review.csv](price-review.csv).
+
+### Shared trims
+
+CarSheet does not say whether a 4Runner has part-time or full-time 4WD, so its trims fit two EPA
+IDs with the same ratings. Until December 29, 2026 we left such vehicles out of the trims file. They now
+list the trims under every ID that fits, with `shared` set to `TRUE`. This added 8,549 rows. Of the 234
+that can be compared with EPA's price interval, 99% fall inside it.
+
+### Car and Driver trims
+
+The [Car and Driver data](https://github.com/jhelvy/car-and-driver) name trims for 2007 to 2023, with a
+few from other years. [read-car-and-driver.R](code/read-car-and-driver.R) keeps the fields we use, and
+[car-and-driver.R](code/car-and-driver.R) links them. They rank last, so they supply trims only where no
+other source does.
+
+- **Link.** The model, year, engine size, fuel, drive, gearbox, and city and highway ratings must match. So
+  must the combined rating, cylinders and body when both sources give them. Plug-ins are left out.
+- **Delivery.** Car and Driver adds the fee to its prices without stating it. Compare them with CarSheet
+  trims of the same model, year, horsepower and ratings, and with EPA's listed prices. A fee is confirmed
+  when at least 80% of a model's prices share one gap, and either three prices or a second model has it.
+  If every confirmed model of a make has the same fee that year, use it for the rest. Subtract a confirmed
+  fee. Otherwise keep the price and set `msrp_includes_delivery` to `TRUE`.
+- **Check.** Before the next rule, 88% to 93% of prices net of delivery fell inside EPA's interval,
+  against 95% for CarSheet. The misses were often another version, such as a Sport with a larger engine.
+  So a trim more than 10% outside EPA's interval is dropped, except in 2011.
+
+Car and Driver gives 6,609 trims and the only price for 240 vehicles.
 
 ## PHEV range matching
 

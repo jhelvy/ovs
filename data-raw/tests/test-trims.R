@@ -1,29 +1,36 @@
 source("data-raw/code/enrich.R")
 source("data-raw/code/quality.R")
 source("data-raw/code/trims.R")
+source("data-raw/code/car-and-driver.R")
 
 saved <- arrow::read_parquet("data-raw/output/vehicles.parquet")
 public <- arrow::read_parquet("data-raw/output/trims.parquet")
 carsheet <- arrow::read_parquet("data-raw/carsheet.parquet")
 feed <- read_evcompare()$models
 prices <- read_records("data-raw/manufacturer.csv")
+cad <- arrow::read_parquet("data-raw/car-and-driver.parquet")
+cad_trims <- car_and_driver_trims(saved, cad, carsheet)
+no_cad <- cad_trims[0, ]
 
 test_that("the saved trims rebuild from the inputs and registry without new IDs", {
   registry <- read_registry()
-  found <- find_trims(saved, carsheet, feed, prices)
+  found <- find_trims(saved, carsheet, feed, prices, cad_trims)
   expect_identical(update_registry(found, registry), registry)
   expect_identical(add_ovs_ids(found, registry), public)
 })
 
 test_that("trims hold only their own values and join to one vehicle", {
   expect_named(public, c("ovs_id", "id", "trim", "msrp_usd", "horsepower", "curb_weight_lbs",
-                         "battery_kwh", "sources"))
+                         "battery_kwh", "sources", "msrp_includes_delivery", "shared"))
+  expect_false(anyNA(public[c("msrp_includes_delivery", "shared")]))
   expect_false(anyNA(public$ovs_id) || anyDuplicated(public$ovs_id) > 0)
   expect_false(anyDuplicated(transmute(public, id, key = name_key(trim))) > 0)
   expect_true(all(public$id %in% saved$id))
   expect_true(all(public$msrp_usd > 0))
-  # The trim prices reproduce the bounds in the vehicle file.
+  # The trim prices reproduce the bounds in the vehicle file, unless the list
+  # comes from Car and Driver and the bounds from another source.
   bounds <- public |>
+    filter(!any(str_detect(sources, "car_and_driver")), .by = id) |>
     summarise(low = min(msrp_usd), high = max(msrp_usd), .by = id) |>
     inner_join(saved, join_by(id))
   expect_equal(bounds$low, bounds$msrp_min_usd)
@@ -36,8 +43,10 @@ test_that("identified trims are listed and unresolved ones are left out", {
   expect_equal(kia$msrp_usd, c(34490, 40790))
   # One known trim is useful in its own file.
   expect_equal(filter(public, id == 47809)$msrp_usd, 64500)
-  # Two AMG GTs share the Base coupe, so neither ID can claim it.
-  expect_false(any(c(43518, 43521) %in% public$id))
+  # Two AMG GTs share the Base coupe, so both list it.
+  amg <- filter(public, id %in% c(43518, 43521))
+  expect_equal(amg$trim, c("Base", "Base, Coupe", "Base, Convertible"))
+  expect_equal(amg$shared, c(TRUE, TRUE, FALSE))
   # EV Compare's EX30 Single Motor was not sold in the US for 2025.
   expect_false(any(c(48449, 48450) %in% public$id))
 })
@@ -55,7 +64,7 @@ test_that("two sources for one trim share a row and siblings keep their own valu
   cars <- carsheet[1:2, ] |>
     mutate(carsheet_id = c("a", "b"), trim = c("ex", "Other"), msrp = c(1, 2),
            horsepower = c(180, 200), curb_weight_lbs = c(3500, 3600))
-  found <- find_trims(vehicle, cars, feed, prices)
+  found <- find_trims(vehicle, cars, feed, prices, no_cad)
   expect_equal(found$trim, c("EX", "SX Touring"))
   expect_equal(found$sources, c("manufacturer|carsheet", "manufacturer"))
   expect_equal(found$msrp_usd, c(34490, 40790))
@@ -129,7 +138,8 @@ test_that("the package holds the built tables and documents every column", {
 test_that("repeated names gain the detail that differs and true copies merge", {
   rows <- tibble(
     id = 1L, key = c("xl", "xl", "xl", "lt", "lt", "s", "s"), trim = c("XL", "XL", "XL", "LT", "LT", "S", "S"),
-    msrp = c(1, 2, 3, 4, 4, 5, 6), source_id = letters[1:7], eligible = TRUE,
+    msrp = c(1, 2, 3, 4, 4, 5, 6), source_id = letters[1:7],
+    eligible = TRUE, shared = c(TRUE, rep(FALSE, 6)),
     horsepower = c(1, 1, 1, 200, 210, 1, 1), curb_weight_lbs = 1, model = "F-150",
     body_style = "Truck", num_doors = c(2L, 4L, 4L, 4L, 4L, 4L, 4L),
     wheelbase_in = c(126, 145, 157.1, 145, 145, NA, 145)
@@ -137,6 +147,7 @@ test_that("repeated names gain the detail that differs and true copies merge", {
   found <- label_repeats(rows)
   expect_equal(found$trim, c("XL, 2-door", "XL, 4-door, 145-in. wheelbase",
                              "XL, 4-door, 157.1-in. wheelbase", "LT", "S", "S"))
+  expect_equal(found$shared, c(TRUE, rep(FALSE, 5)))
   # The copies disagree on horsepower, so it stays missing.
   expect_equal(found$horsepower[4], NA_real_)
   mustang <- filter(public, id == 9754)
