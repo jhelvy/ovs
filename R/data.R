@@ -191,7 +191,7 @@
 #' trims here is unresolved, not trimless.
 #'
 #' @format
-#' A data frame with 26,788 rows and 8 columns.
+#' A data frame with 26,787 rows and 8 columns.
 #'
 #' Variable | Unit | Description | Source
 #' -------- | ---- | ----------- | ------

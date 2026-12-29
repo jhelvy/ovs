@@ -27,7 +27,7 @@ restrictions on its copies, and the Internet Archive's Wayback Machine.
 | EPA vehicle table | The [EPA license](https://edg.epa.gov/EPA_Data_License.htm) puts EPA data in the public domain. | Allowed | – |
 | AFDC | The [DOE policy](https://www.energy.gov/about-us/web-policies) lets public domain information be copied and asks for credit. AFDC's own page is silent. | Allowed | 1 |
 | EV Compare | [CC0 1.0](https://evcompare.org/terms/), for any purpose. | Allowed | 50 |
-| CarSheet | No terms, license or data source on its [home page](https://carsheet.io/). It supplies 26,412 of the 26,788 trims. | Unclear | 376 |
+| CarSheet | No terms, license or data source on its [home page](https://carsheet.io/). It supplies 26,412 of the 26,787 trims. | Unclear | 376 |
 | FuelEconomy.gov listing prices | Published by EPA and DOE on a government site, which [credits Edmunds for its MSRP data](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994), whose [copyright page](https://www.edmunds.com/about/copyright.html) grants permission case by case. | Unclear | 187 |
 | Carmakers | [Porsche](https://newsroom.porsche.com/en/images-videos/porsche-newsroom-terms-and-conditions.html) offers its newsroom to journalists and bars commercial use. The others are unread. | Unclear | 73 |
 | Carscoops, Drive Tesla, Green Car Reports, Motor Authority, Electrek | Terms not read. They sit on other sites or were not found. | Unclear | 17 |
@@ -35,7 +35,7 @@ restrictions on its copies, and the Internet Archive's Wayback Machine.
 | PR Newswire | It carries press releases that Hyundai, Kia and Lucid wrote. Its [terms](https://www.prnewswire.com/terms-of-use/) bar republishing them and automated access. | Restricted | 18 |
 | New York City taxi rules | Terms not read. | Unclear | 1 |
 | DriveClean | The [CARB page](https://ww2.arb.ca.gov/privacy-conditions-use) says "we ask you not to lift information from this site for placement on another website." | Asks not to | 253 |
-| InsideEVs, Motor1 | [Both](https://insideevs.com/info/terms-of-use/) [say](https://www.motor1.com/info/terms-of-use) no one may "copy or republish, in any form, any information found on this Site." | Restricted | 19 |
+| InsideEVs, Motor1 | [Both](https://insideevs.com/info/terms-of-use/) [say](https://www.motor1.com/info/terms-of-use) no one may "copy or republish, in any form, any information found on this Site." | Restricted | 18 |
 | Cars.com | An undated copy of its [terms](https://live.cars.com/legal/terms/) allows one personal copy and bars republishing. | Restricted | 24 |
 | CarGurus | Its [terms](https://www.cargurus.com/about/terms-of-use) bar systematic extraction by automated tools. | Restricted | 3 |
 | Kelley Blue Book | Its [terms](https://www.kbb.com/company/terms-of-service) allow personal use only and bar automated extraction. | Restricted | 2 |

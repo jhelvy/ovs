@@ -572,5 +572,6 @@ test_that("carmakers' 2026 and 2027 prices go to one version and leave out deliv
   expect_true(is.na(one(50682)$msrp_min_usd))
   # Prices the owner chose to keep from InsideEVs and Motor1.
   expect_equal(one(49707)$insideevs_base_msrp_usd, 77990)
-  expect_equal(filter(out, id %in% c(50669, 50672, 50684))$msrp_usd, c(83990, 90990, 86990))
+  expect_equal(filter(out, id %in% c(50673, 50684))$msrp_usd, c(90990, 86990))
+  expect_true(all(is.na(filter(out, id %in% c(50669, 50672))$msrp_min_usd)))
 })
