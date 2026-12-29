@@ -322,7 +322,9 @@ test_that("Porsche prices follow the battery, badge and body in the EPA label", 
   expect_equal(one(47470)$listed_msrp_usd, 90900)
   plus <- out |> filter(make == "Porsche", battery_pack == "Performance Battery Plus")
   expect_true(all(plus$carsheet_n == 0L))
-  expect_true(all(is.na(plus$msrp_min_usd[plus$id != 42590])))
+  unpriced <- plus |> filter(is.na(manufacturer_min_usd), id != 42590)
+  expect_true(all(is.na(unpriced$msrp_min_usd)))
+  expect_equal(c(one(50235)$msrp_usd, one(50237)$msrp_usd), c(115990, 131780))
   expect_equal(one(48413)$wheel_size_in, 19L)
   expect_equal(one(48735)$wheel_size_in, 21L)
   expect_true(is.na(one(48735)$msrp_usd))
@@ -368,7 +370,7 @@ test_that("BYD fleet pricing and battery evidence stay with their model years", 
 
 test_that("Lucid prices follow the trim and wheels in the EPA label", {
   out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
-  lucid <- filter(out, make == "Lucid")
+  lucid <- filter(out, make == "Lucid", year <= 2025)
   one <- function(key) filter(lucid, id == key)
   expect_equal(nrow(lucid), 39)
   expect_true(all(!is.na(lucid$msrp_min_usd) | !is.na(lucid$listed_msrp_usd)))
@@ -528,4 +530,48 @@ test_that("every second source still matches the price it backs up", {
   expect_equal(anyDuplicated(alternatives$id), 0)
   expect_equal(current$listed_msrp_usd, alternatives$alternative_usd)
   expect_equal(current$listed_msrp_source, alternatives$current_source)
+})
+
+test_that("carmakers' 2026 and 2027 prices go to one version and leave out delivery", {
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
+  one <- function(key) filter(out, id == key)
+  bounds <- function(key) unlist(one(key)[c("msrp_min_usd", "msrp_max_usd")], use.names = FALSE)
+  # EV Compare adds the delivery charge to these three.
+  delivered <- out |> filter(id %in% c(49983, 49986, 50372)) |> arrange(id)
+  expect_equal(delivered$msrp_min_usd, c(34900, 45300, 27600))
+  expect_equal(delivered$evcompare_msrp_min_usd - delivered$msrp_min_usd, c(1450, 1450, 1395))
+  expect_false(any(delivered$msrp_conflict))
+  expect_equal(bounds(50372), c(27600, 31600))
+  # Tesla's 2026 cars came with a $10,000 increase.
+  expect_equal(c(one(49741)$msrp_usd, one(49742)$msrp_usd), c(94990, 109990))
+  # Its price for the Gravity Touring is $1,625 higher, which matches no known fee.
+  expect_equal(one(50221)$msrp_usd, 79900)
+  expect_true(one(50221)$msrp_conflict)
+  # Subaru puts 20-inch wheels on the Limited and Touring.
+  expect_equal(one(49982)$msrp_usd, 38495)
+  expect_equal(bounds(49981), c(41395, 45555))
+  expect_equal(bounds(50450), c(47500, 55900))
+  # Where wheel sizes share a price list, the other sizes stay open.
+  expect_true(all(is.na(filter(out, id %in% c(50451, 50697, 50873, 51012))$msrp_min_usd)))
+  # DriveClean's 2026 Lyriq prices include delivery, so use Cadillac's.
+  expect_equal(c(one(49631)$msrp_usd, one(49633)$msrp_usd), c(59200, 78595))
+  expect_true(all(is.na(filter(out, id %in% c(49631:49635, 49948))$driveclean_msrp_usd)))
+  # DriveClean lists the gasoline Charger's price for the electric one.
+  expect_equal(bounds(49648), c(59995, 61995))
+  # Range Setup is a free option on the electric Cayenne. The Turbo comes with all-season tires.
+  expect_equal(filter(out, id %in% 51103:51104)$msrp_usd, c(109000, 109000))
+  expect_equal(one(51112)$msrp_usd, 163000)
+  expect_true(all(is.na(filter(out, id %in% 51110:51111)$msrp_min_usd)))
+  # Rivian's 2026 starting prices are for 22-inch wheels. DriveClean prices the others.
+  expect_equal(c(one(49694)$msrp_usd, one(49719)$msrp_usd), c(84990, 90990))
+  expect_equal(filter(out, id %in% c(49693, 49708, 49718))$listed_msrp_usd, c(88940, 81940, 94690))
+  # DriveClean repeats the Dual Max price on the Tri Max, so the reported one stays.
+  expect_equal(one(49730)$msrp_usd, 106990)
+  # Rivian prices the 2027 R1S Premium with 22-inch wheels and the R1T with 20-inch.
+  expect_equal(c(one(50670)$msrp_usd, one(50681)$msrp_usd), c(83990, 79990))
+  expect_true(is.na(one(50682)$msrp_min_usd))
+  # Prices the owner chose to keep from InsideEVs and Motor1.
+  expect_equal(one(49707)$insideevs_base_msrp_usd, 77990)
+  expect_equal(filter(out, id %in% c(50673, 50684))$msrp_usd, c(90990, 86990))
+  expect_true(all(is.na(filter(out, id %in% c(50669, 50672))$msrp_min_usd)))
 })

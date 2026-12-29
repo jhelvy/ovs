@@ -11,7 +11,7 @@
 #' version. Use [ovs_data()] to load a different one.
 #'
 #' @format
-#' A data frame with 48,671 rows and 150 columns.
+#' A data frame with 50,744 rows and 150 columns.
 #'
 #' Variable | Unit | Description | Source
 #' -------- | ---- | ----------- | ------
@@ -137,7 +137,7 @@
 #' `afdc_page` |  | Page of the PDF guide. | AFDC
 #' `afdc_electric_mi` | miles | Electric range in the guide. Can include blended use. | AFDC
 #' `afdc_total_mi` | miles | Total range in the guide. | AFDC
-#' `afdc_battery_kwh` | kWh | Battery capacity in the guide. Can differ from usable energy. | AFDC
+#' `afdc_battery_kwh` | kWh | Battery capacity in the guide. Usually total capacity. Can exceed usable energy. | AFDC
 #' `afdc_base_msrp_usd` | USD | Base MSRP in the guide. | AFDC
 #' `insideevs_label` |  | Model label in the article. | InsideEVs
 #' `insideevs_base_msrp_usd` | USD | Base MSRP for the wheel configuration. | InsideEVs
@@ -191,7 +191,7 @@
 #' trims here is unresolved, not trimless.
 #'
 #' @format
-#' A data frame with 26,569 rows and 8 columns.
+#' A data frame with 26,787 rows and 8 columns.
 #'
 #' Variable | Unit | Description | Source
 #' -------- | ---- | ----------- | ------

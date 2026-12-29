@@ -634,7 +634,8 @@ epa_id <- function(url) {
 match_evcompare <- function(epa, evs) {
   evs |>
     transmute(
-      ev_id = id, year = modelYear, brand = name_key(make), trim, msrp,
+      ev_id = id, year = modelYear, trim, msrp,
+      brand = name_key(if_else(make == "Mercedes-Maybach", "Mercedes-Benz", make)),
       usableKwh, maxDcKw, epaMiles, drivetrain,
       sticker = epa_id(epaWindowSticker), reference = epa_id(source),
       id = coalesce(sticker, reference)
@@ -662,7 +663,14 @@ match_evcompare <- function(epa, evs) {
     )
 }
 
-harmonize <- function(epa, cars, evs, crosswalk) {
+# CarSheet keeps the rating it copied, so compare it with EPA's rating of that time.
+read_former_ratings <- function(path = "data-raw/epa-former-ratings.csv") {
+  rows <- readr::read_csv(path, col_types = "iddd")
+  readr::stop_for_problems(rows)
+  rows
+}
+
+harmonize <- function(epa, cars, evs, crosswalk, former = read_former_ratings()) {
   stopifnot(
     !anyNA(epa$id), !anyDuplicated(epa$id),
     !anyNA(cars$carsheet_id), !anyDuplicated(cars$carsheet_id),
@@ -683,7 +691,10 @@ harmonize <- function(epa, cars, evs, crosswalk) {
                      spectre_specs(base), lucid_specs(base))
   base <- base |> left_join(specs, join_by(id), relationship = "one-to-one")
   result <- base |>
-    left_join(match_carsheet(base, cars, crosswalk), join_by(id), relationship = "one-to-one") |>
+    left_join(
+      match_carsheet(rows_update(base, former, by = "id", unmatched = "ignore"), cars, crosswalk),
+      join_by(id), relationship = "one-to-one"
+    ) |>
     left_join(match_evcompare(base, evs), join_by(id), relationship = "one-to-one") |>
     mutate(
       across(c(carsheet_n, evcompare_n), ~ coalesce(.x, 0L)),

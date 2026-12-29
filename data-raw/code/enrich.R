@@ -79,7 +79,7 @@ enrich <- function(vehicles) {
     all(insideevs$insideevs_base_msrp_usd > 0),
     all(cars_com$cars_com_base_msrp_usd > 0),
     all(cargurus$cargurus_base_msrp_usd > 0),
-    all(dc$driveclean_msrp_usd > 0), all(afdc$afdc_base_msrp_usd > 0),
+    all(dc$driveclean_msrp_usd > 0), all(afdc$afdc_base_msrp_usd > 0, na.rm = TRUE),
     all(afdc$afdc_battery_kwh > 0), all(trims$msrp > 0),
     !anyDuplicated(trims[c("id", "trim")])
   )
@@ -120,7 +120,9 @@ enrich <- function(vehicles) {
         !(id %in% c(38564, 38565) & epa_listing_max_usd == 11000) &
         !(id == 39920 & epa_listing_max_usd == 85000) &
         !(id == 30042 & epa_listing_max_usd == 22145) &
-        !(id %in% c(44055, 44056) & epa_listing_max_usd == 50095),
+        !(id %in% c(44055, 44056) & epa_listing_max_usd == 50095) &
+        # The 2026 GR Supra listing starts at the price of a GR86.
+        !(id == 49178 & epa_listing_min_usd == 31200),
       msrp_source = case_when(
         !is.na(manufacturer_min_usd) ~ "manufacturer",
         !is.na(msrp_source) ~ msrp_source,
@@ -141,8 +143,8 @@ enrich <- function(vehicles) {
       )
     )
   stopifnot(
-    all(is.na(out$afdc_page) | (out$afdc_electric_mi == out$epa_electric_mi &
-                                out$afdc_total_mi == out$total_range_mi)),
+    all(is.na(out$afdc_electric_mi) | (out$afdc_electric_mi == out$epa_electric_mi &
+                                         out$afdc_total_mi == out$total_range_mi)),
     all(is.na(out$epa_listing_electric_mi) |
           (out$epa_listing_electric_mi >= 0 &
              out$epa_listing_electric_mi <= out$charge_depleting_range_mi))

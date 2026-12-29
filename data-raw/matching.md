@@ -746,6 +746,120 @@ and the [30 kWh version](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=3
 both show $29,010–$36,790 despite different ranges of 84 and 107 miles.
 The listings alone cannot assign either price to a battery pack.
 
+## EPA data from November 2026
+
+FuelEconomy.gov is still offline, so the EPA records come from the Wayback Machine's
+[November 29, 2026 copy](https://web.archive.org/web/20261129155802/https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip)
+of EPA's file, dated November 20. It has the same 84 columns as the August 2025 copy.
+
+- **Added.** 2,074 vehicles: 36 for 2025, 1,187 for 2026 and 851 for 2027. Of these, 586 are
+  BEVs and 60 are PHEVs.
+- **Removed.** One 2025 Porsche 911 Carrera GTS Cabriolet (49036). It had no price or trim here, and
+  the same car is still listed as 49035.
+- **Fuel costs.** `fuelCost08`, `fuelCostA08` and `youSaveSpend` changed on nearly every record,
+  because EPA recalculates them with current fuel prices. The quality report counts
+  these apart from other revisions.
+- **Nissan ratings.** EPA changed city or highway MPG on 43 Nissans from 2017–2025, and combined MPG fell by 1 on 14 of
+  them. CarSheet
+  has the old ratings, so matching on the new ones would have dropped 79 trims and two prices.
+  Match these on [EPA's former ratings](epa-former-ratings.csv). Every price and
+  trim stayed the same. `vehicles.parquet` has the new ratings.
+- **Names.** Six Toyota Corolla Hybrids gained "(Sport/Normal/Eco Modes)". Two are in the
+  saved listings, which now use the new name.
+
+EV Compare lists the Mercedes-Maybach EQS 680 under its own make, which EPA calls
+Mercedes-Benz. It cites the EPA ID, so accept the match.
+
+## Battery sizes from DOE guides
+
+DOE's guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles),
+[2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and
+[2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) have 321 rows for electric
+vehicles with a battery capacity. Earlier guides give amp-hours, which EPA already reports.
+
+- Match a row on year, make, drive and base model. EPA's combined MPGe and range must be within the
+  row's figures, which can span several wheel sizes.
+- Leave out a vehicle if its rows give different batteries.
+- **Check the size.** EPA's range × 33.7 ÷ MPGe is the energy drawn from the wall for a full charge.
+  Usable capacity in EV Compare is mostly 83–97% of it, because charging loses energy. Accept
+  80–100%, since the guides mostly list total capacity.
+
+The size check left out 172 vehicles, and 13 more had ambiguous rows. Some rows give the wrong version's battery or an impossible size.
+The 2023 iX xDrive50 has 76 kWh for a 324-mile range, and one Taycan row gives both of its packs
+109 kWh. The check cannot find a wrong size that is close to the right one.
+
+This added 418 battery sizes, for 427 of the 736 electric vehicles from 2023–2025. On 35 that EV Compare
+also covers, the guides are 0–8% higher for 29. The largest gap is 17%, on the 2024 Acura ZDX Type S.
+
+## Prices for 2026 and 2027
+
+CarSheet is no longer updated, so prices come from EV Compare, carmakers' announcements,
+archived EPA listings and [saved DriveClean pages](#driveclean-pages-for-2026-and-2027). Each price in the
+[manufacturer extract](manufacturer.csv) links to the page we read. It leaves out delivery
+and goes to one EPA version. When several wheel sizes share a price list, it goes to the
+size the source calls standard, and the others stay open.
+
+| Make | How prices match EPA's versions |
+| --- | --- |
+| BMW | The 2027 i3's price is for 19-inch wheels, since [20-inch wheels cost extra](https://www.bmwblog.com/2026/10/06/2027-bmw-i3-pricing-guide-options/). The 2026 i7 eDrive50 takes the 19-inch version, as EV Compare does for the xDrive60. BMW's page does not say whether the 2027 iX5 comes with all-season or summer tires, so leave it open. |
+| Cadillac | [Cadillac's site](https://www.cadillac.com/electric/lyriq) gives starting prices without delivery for the Lyriq, Optiq and Vistiq, with 2026 on [separate](https://www.cadillac.com/electric/preceding-year/lyriq) [pages](https://www.cadillac.com/electric/preceding-year/optiq). Use them for the versions with the 11 kW charger. The other AWD versions stay open. |
+| Chevrolet | GM's prices include delivery. Its [Bolt announcement](https://news.gm.com/home.detail.html/Pages/news/us/en/2025/oct/1009-2027-Chevrolet-Bolt.html) states the $1,395 fee, so use $27,600 for the LT. Other GM pages do not state the fee, so do not use them. |
+| Dodge | [Dodge](https://www.dodge.com/news/2026-charger-rt-sixpack.html) prices the 2026 electric Scat Pack with two and four doors. Use both for the 305/35ZR20 version. The 325/35ZR20 tires come with the Track Pack, which costs extra. |
+| Hyundai, Kia | Match drive, battery and trim. Kia says all seven [2027 EV6 prices](https://www.prnewswire.com/news-releases/kia-announces-pricing-for-2027-ev6-302918552.html) match 2026, so use them for both years. The GT-Line AWD has 20-inch wheels, as in 2025. |
+| Lexus | The ES price tables [include a $1,395 fee](https://pressroom.lexus.com/2026-lexus-es-launches-with-battery-electric-models-new-hybrid-coming-soon/), so subtract it. The results match the base prices in the text. Use the standard 19-inch wheels. |
+| Lucid | The third row and 22/23-inch wheels are [options](https://www.prnewswire.com/news-releases/lucid-reveals-2027-gravity-lineup-with-expanded-standard-features-302733144.html) on the 2027 Gravity Grand Touring, so use the two-row version with 20/21-inch wheels. |
+| Mercedes-Benz | Use the [2026](https://media.mbusa.com/download-media/11092) and [2027](https://media.mbusa.com/download-media/51418) guides. The GLC 400's "up to 350 miles" is 50856. The 2027 GLB 250+ and AMG GT stay open: one has two wheel versions and the other has no price yet. |
+| Nissan | EV Compare gives the LEAF S+ steel wheels and the SV+ 18-inch alloys. That leaves the 19-inch version for the [Platinum+](https://usa.nissannews.com/en-US/releases/2026-nissan-leaf-pricing). |
+| Porsche | The January 2026 [Taycan](https://newsroom.porsche.com/dam/jcr:d4c6c8d5-14cc-46be-9707-3dae22d89e60/20260106_TaycanTechSpecs.pdf) and [Macan](https://newsroom.porsche.com/dam/jcr:82fd2b33-f0be-47f8-a4cf-d88d64b3e30e/260105%20Macan%20Electric%20Specs.pdf) tables price each battery. All 15 Taycan ranges match EPA's. The Macan and Macan 4 come with 20-inch wheels. For the 2026 [electric Cayenne](https://configurator.porsche.com/en-US/mode/model/2026/X1AAA1), Porsche lists Range Setup as a $0 option and 21-inch all-season tires as standard. The Turbos without all-season tires stay open. |
+| Rivian | [Drive Tesla](https://driveteslacanada.ca/news/rivian-announces-2026-r1t-and-r1s-pricing-in-the-u-s/) lists 2026 starting prices without wheels. DriveClean ties them to versions: Dual Standard starts on 20-inch wheels and the others on 22-inch. [InsideEVs](https://insideevs.com/news/762663/2026-rivian-r1t-r1s-price/) gives the same R1T Dual Large price as DriveClean's 22-inch version. For 2027, Rivian's [R1S](https://rivian.com/r1s/premium) and [R1T](https://rivian.com/r1t/premium) pages name the wheels included. [Motor1](https://www.motor1.com/news/804834/2027-rivian-r1s-rit-trims-pricing-updates/) supplies the Premium Long Range prices without naming the wheels. Use the size Rivian includes on the Premium, 22-inch for the R1S and 20-inch for the R1T. The R1S on 20-inch wheels stays open. |
+| Subaru | Limited and higher trims have 20-inch wheels on the [Solterra](https://media.subaru.com/newsrelease.do?id=2370) and [Trailseeker](https://media.subaru.com/newsrelease.do?id=2397). On the [Uncharted](https://media.subaru.com/newsrelease.do?id=2403) only the GT does. |
+| Tesla | Tesla raised the 2026 Model S and X by [$10,000](https://www.notateslaapp.com/news/3027/tesla-introduces-luxe-package-for-model-s-and-model-x-raises-price-by-10k) in August 2025. EPA's archived pages show the new prices, so use them for 49741, 49742 and 49745. |
+| Toyota | [Carscoops](https://www.carscoops.com/2025/08/toyota-slashed-thousands-off-new-base-bz-but-raised-it-for-everyone-else/) lists all five 2026 bZ prices. [The Drive](https://www.thedrive.com/news/2026-toyota-bz-ev-now-costs-36350) ties each to its range. |
+| Volvo | Volvo gives a range for each [2026 EX30](https://news.cision.com/volvo-car-usa/r/volvo-car-usa-announces-major-upgrades-and-new-models-as-part-of-its-electric-2026-lineup,c4252194). The EX60's 22-inch versions stay open. |
+
+EV Compare's prices include delivery for some 2026 and 2027 cars. The
+[price review](price-review.csv) confirms this for the bZ (49983, 49986). For the Bolt
+(50372), EPA lists $27,600 to $31,600, which is $1,395 below both of EV Compare's prices. Its $81,525 for the Gravity Touring (50221) is $1,625 above Lucid's price, but
+Carscoops reports a [$1,650 fee](https://www.carscoops.com/2025/11/lucids-new-gravity-loses-268-hp-but-will-save-you-15000/), so the flag stays.
+
+### DriveClean pages for 2026 and 2027
+
+On December 28, 2026 the owner saved 30 more pages. We accepted 142 prices that match one EPA
+ID on name, range and all ratings, and 100 vehicles got their first price. DriveClean gives
+a price for each wheel size, so they are listed prices and do not replace a carmaker's.
+
+- Accept the iX xDrive60 on 22-inch wheels (49625) although DriveClean shows 290 miles and EPA
+  327. The name and ratings match no other version.
+- Leave out the Polestar 3 Performance Pack (50231). Its range differs, and the
+  22-inch version has the same ratings and another price.
+
+These 30 prices contradict another source or the rest of the page, so the reader rejects them.
+
+| ID | Vehicle | DriveClean | Why |
+| --- | --- | ---: | --- |
+| 49730, 49731 | 2026 R1S Tri Max | $90,990, $94,690 | Same as the Dual Max. [Drive Tesla](https://driveteslacanada.ca/news/rivian-announces-2026-r1t-and-r1s-pricing-in-the-u-s/) reports $106,990. |
+| 49701, 49702, 49704, 49726 | 2026 R1 Performance Dual Large Plus | $91,990–$98,490 | $12,000 to $14,500 above the version without the upgrade, which costs $5,000. |
+| 49700 | 2026 R1T All-Terrain Dual Large Plus | $92,440 | $8,500 above the same truck on 20-inch wheels. Every other All-Terrain version costs the same. |
+| 49951, 49952 | 2026 Optiq AWD | $68,795, $70,040 | The first is [Cadillac's $67,300](https://www.cadillac.com/electric/preceding-year/optiq) for the Optiq-V plus a $1,495 delivery fee. |
+| 49631–49635, 49948 | 2026 Lyriq | $60,695–$81,570 | Four match [Cadillac Society's prices with delivery](https://cadillacsociety.com/2025/08/05/2026-cadillac-lyriq-pricing-slightly-higher-than-2025-model/). The AWD (49948) repeats the Lyriq-V's price. |
+| 49648–49650, 49957–49959 | 2026 Charger Daytona | $51,490–$60,690 | The Scat Pack's $54,995 is [the gasoline two-door's price](https://www.dodge.com/news/2026-charger-rt-sixpack.html). Dodge [postponed the electric R/T](https://www.carscoops.com/2025/05/you-arent-buying-it-so-dodge-might-kill-the-electric-charger-daytona-r-t/), so its prices may be gasoline ones too. |
+| 50254–50259 | 2026 EX90 | $78,090–$87,190 | The Twin Motor is EV Compare's $79,995 plus Volvo's $1,395 delivery fee. |
+| 49945–49947 | 2026 i7 xDrive60 | $132,950–$134,250 | [BMWBlog](https://www.bmwblog.com/2025/12/08/2026-bmw-i7-no-price-hike-before-refresh/) and EV Compare give $124,200. |
+
+The Silverado EV page names versions by battery module, which EPA does not, so none match. Its
+prices also seem to include delivery, as may EV Compare's $54,895 for the 2026 Work Truck
+(49642). Chevrolet's site starts that truck at $52,800 but does not state the model year. EPA's
+$54,990 lower price for the Track Pack Charger (49650) also looks like a gasoline price. We
+have not changed either one.
+
+The 2026 Ariya and Spectre pages show no prices. On December 28, 2026 DriveClean had no details
+for 14 models from 2027: the R1S, R1T, i5, i7, iX3, iX4, iX5, Taycan, Macan, Cayenne, Ioniq 5,
+EX90, Gravity and GV60.
+
+The [price review](price-review.csv) explains eight new differences. Four stay flagged: the i4
+eDrive40 on 18-inch wheels (50188), the M5 Sedan (49757), the Taycan 4 with Performance Battery
+Plus (50235) and the three-row Gravity Grand Touring (50029).
+
 ## Archived EPA listings on December 25, 2026
 
 FuelEconomy.gov was still offline, so we looked for its listing pages in the
@@ -781,6 +895,23 @@ We searched the new prices for outliers and kept six out of `msrp_min_usd` and
 
 The search compared engines and model names. It cannot find every listing that
 gives a model's starting price for a more expensive version.
+
+### Newer listings on December 26, 2026
+
+The Wayback Machine holds newer copies of the same pages. We [collected](code/collect-wayback-listings.R)
+those saved since August 2025 for vehicles from 2025 onward, plus older ones from 2010 on
+with no price. Of 4,050 vehicles without a listing, 1,163 had a page and 1,132 could be
+read. The other 31 failed the checks above. The pages gave 576 prices and 33 electric-only
+ranges, and 457 vehicles got their first price.
+
+- Pages can compare up to four vehicles. Read only the column whose year, make, model and
+  ratings match the EPA record.
+- Plug-ins are included. EPA range must match too.
+- EPA often gives one interval for a whole model. The Bolt, LEAF and bZ show the same prices
+  on every version, so carmaker and EV Compare prices come first.
+- The 2026 GR Supra (49178) starts at $31,200, the price of a GR86, so keep it out of `msrp_min_usd`.
+- New listings disagree with 16 prices. Some may be increases during the model year, but
+  we have not found a source for each one, so the flags stay.
 
 ## Individual price sources
 

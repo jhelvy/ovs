@@ -16,7 +16,8 @@ Reserve individual web lookups for the gaps left at the end.
 
 The December 22, 2026 review used the August 13, 2025 EPA archive. It has
 48,671 configurations and 126 output columns. Only 10 configurations are
-from model year 2026. Recalculate these counts after refreshing the archive.
+from model year 2026. The [quality page](vignettes/quality.qmd) has the counts after the
+November 20, 2026 EPA update, which brought the file to 50,744 configurations.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | No price |
 | --- | ---: | ---: | ---: | ---: |
@@ -84,7 +85,9 @@ maintenance page for listings, the CSV download and web services. Retry
 
 On December 25, 2026 we read [archived copies](data-raw/matching.md#archived-epa-listings-on-december-25-2026)
 of the listings instead. They filled 4,493 prices for other powertrains, so 92% of
-vehicles from 2010 onward now have one. What remains is the live check and the
+vehicles from 2010 onward then had one. On December 26 we added
+[newer copies](data-raw/matching.md#newer-listings-on-december-26-2026) from the Wayback Machine, which
+priced 457 more vehicles, mostly from 2026. What remains is the live check and the
 listings that had no archived page or price.
 
 First check for a bulk source or documented endpoint with MSRP bounds and
@@ -362,8 +365,18 @@ and 1,422 plug-ins (94.1%) have a price.
 - [x] Compare the 41 remaining conflicts with [dated prices](data-raw/matching.md#price-dates-on-december-25-2026).
   Eleven came from different dates or model years.
 - [x] Search for the other 30 conflicts again. This [explained 13](data-raw/matching.md#price-dates-on-december-26-2026).
-- [ ] Review the remaining 17 flagged conflicts and 71 gaps as evidence appears.
-  Of the gaps, 49 predate 2022 and many were leased or sold only to fleets.
+- [x] Update the EPA records from August 13, 2025 to November 20, 2026. This added 2,074
+  vehicles, including 646 plug-ins, and removed one ID that EPA dropped.
+- [x] Add battery sizes from DOE's 2023 to 2025 guides. AFDC now supplies 486, up from 68.
+- [x] Price the new plug-ins from [carmakers' announcements](data-raw/matching.md#prices-for-2026-and-2027) and
+  archived EPA listings. Of the 646, 243 got a price.
+- [x] Read 30 [DriveClean pages for 2026 and 2027](data-raw/matching.md#driveclean-pages-for-2026-and-2027).
+  They priced 100 more, for 342 of the 646.
+- [ ] Review the 38 flagged conflicts and 375 plug-in gaps as evidence appears. Through model
+  year 2025 there are 83 gaps, and many of those cars were leased or sold only to fleets.
+  The other 292 are from 2026 and 2027.
+- [ ] Check DriveClean again for the 14 models from 2027 that had no details yet. CarSheet is no
+  longer being updated, so it will not fill these years.
 
 The BYD review started [manual-values.csv](data-raw/manual-values.csv)
 with two observations. The build currently accepts a single configuration-wide

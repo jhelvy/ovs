@@ -1,8 +1,9 @@
 # Update one source at a time so an EV Compare outage cannot block EPA updates.
 source("data-raw/code/sources.R")
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 1L || !args %in% c("epa", "evcompare")) {
-  stop("Use Rscript data-raw/code/refresh.R epa or Rscript data-raw/code/refresh.R evcompare")
+if (!identical(args, "epa") && !identical(args, "evcompare") &&
+      !(length(args) == 2L && args[1] == "epa")) {
+  stop("Use Rscript data-raw/code/refresh.R epa [saved CSV] or Rscript data-raw/code/refresh.R evcompare")
 }
 
 fetch <- function(url) {
@@ -12,11 +13,15 @@ fetch <- function(url) {
     httr2::req_perform()
 }
 
-if (args == "epa") {
+if (args[1] == "epa") {
   dest <- "data-raw/vehicles.csv"
-  response <- fetch("https://www.fueleconomy.gov/feg/epadata/vehicles.csv")
   tmp <- tempfile(tmpdir = "data-raw", fileext = ".csv")
-  writeBin(httr2::resp_body_raw(response), tmp)
+  if (length(args) == 2L) {
+    stopifnot(file.copy(args[2], tmp))
+  } else {
+    response <- fetch("https://www.fueleconomy.gov/feg/epadata/vehicles.csv")
+    writeBin(httr2::resp_body_raw(response), tmp)
+  }
   latest <- read_epa(tmp)
   old <- read_epa(dest)
   if (nrow(latest) < nrow(old) || max(latest$year) < max(old$year)) {

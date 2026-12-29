@@ -1,6 +1,6 @@
 # Alternative US Vehicle Data Sources
 
-`carsheet.io` appears to be unmaintained: as of **2026-12-22**, it still contains **65,310 rows** ending at a partial 2025 model year (**565 rows / 30 makes** in 2025 vs. **2,670 rows / 41 makes** in 2024), identical to the Jan 7, 2026 scrape.
+`carsheet.io` is no longer being updated. As of **2026-12-22**, it still contains **65,310 rows** ending at a partial 2025 model year (**565 rows / 30 makes** in 2025 vs. **2,670 rows / 41 makes** in 2024), identical to the Jan 7, 2026 scrape.
 
 Below are actively maintained alternatives for building an up-to-date US-market vehicle dataset — with a focus on **make, model, year, trim, MSRP, and driving range for EVs**.
 

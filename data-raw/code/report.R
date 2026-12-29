@@ -70,12 +70,17 @@ field_changes <- function(old, new, fields) {
     bind_rows(empty)
 }
 
+# EPA recalculates these for every vehicle when fuel prices change.
+cost_fields <- c("fuelCost08", "fuelCostA08", "youSaveSpend")
+
 compare_releases <- function(old, new, epa_fields) {
   shared <- filter(new, id %in% old$id)
-  epa <- field_changes(old, shared, intersect(epa_fields, names(old)))
+  epa <- field_changes(old, shared, setdiff(intersect(epa_fields, names(old)), cost_fields))
+  costs <- field_changes(old, shared, intersect(cost_fields, names(old)))
   derived <- field_changes(old, shared, setdiff(intersect(names(new), names(old)), epa_fields))
   list(
     added = filter(new, !id %in% old$id), removed = filter(old, !id %in% new$id), epa = epa,
+    costs = n_distinct(setdiff(costs$id, epa$id)),
     # The same EPA record can only change through new evidence or matching rules.
     rules = filter(derived, !id %in% epa$id), revised = filter(derived, id %in% epa$id),
     new_fields = setdiff(names(new), names(old)), dropped_fields = setdiff(names(old), names(new))
@@ -112,7 +117,8 @@ change_section <- function(changes, vehicles) {
     "### EPA population", "",
     str_c("- New EPA IDs: ", nrow(changes$added)),
     str_c("- Removed EPA IDs: ", nrow(changes$removed)),
-    str_c("- IDs with revised EPA fields: ", n_distinct(changes$epa$id)), "",
+    str_c("- IDs with revised EPA fields: ", n_distinct(changes$epa$id)),
+    str_c("- IDs with only new fuel costs or savings: ", changes$costs), "",
     "### Evidence and matching rules", "",
     str_c("Values added to EPA records that did not change. New fields: ",
           names_of(changes$new_fields), ". Dropped fields: ", names_of(changes$dropped_fields), "."), "",
@@ -174,8 +180,8 @@ quality_report <- function(vehicles, trims, previous, previous_trims, epa_fields
     "## Changes since the previous release", "", change_section(changes, vehicles), "",
     "### Trims", "", trim_changes(trims, previous_trims), "",
     "## New EPA IDs awaiting matches", "",
-    str_c(nrow(waiting), " new records have no price."), "",
-    md_table(select(vehicle_label(waiting), -id)), "",
+    str_c(nrow(waiting), " new records have no price. The plug-ins are listed here."), "",
+    md_table(select(vehicle_label(filter(waiting, powertrain %in% c("bev", "phev"))), -id)), "",
     "## Coverage by powertrain", "", md_table(rename(coverage(vehicles, "powertrain"), Powertrain = 1)), "",
     "## Coverage by model year", "",
     md_table(coverage(mutate(vehicles, `Model year` = as.character(year)), "Model year")), "",

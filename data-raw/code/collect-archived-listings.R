@@ -14,12 +14,4 @@ pages <- collect_archived(targets, captures)
 found <- filter(pages, !is.na(epa_listing_min_usd))
 message(nrow(targets), " vehicles without a price, ", sum(targets$id %in% captures$id), " archived, ",
         nrow(pages), " read, ", nrow(found), " with a price")
-
-write_listings(rows_insert(saved, select(found, all_of(names(saved))), by = "id"), path)
-log <- if (file.exists(log_path)) readr::read_csv(log_path, col_types = "icccdd")
-found |>
-  select(id, captured, url, file, offset, length) |>
-  bind_rows(log) |>
-  arrange(id) |>
-  mutate(across(c(offset, length), \(x) format(x, scientific = FALSE, trim = TRUE))) |>
-  readr::write_csv(log_path)
+save_archived(found, saved, path, log_path)

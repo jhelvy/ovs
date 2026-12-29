@@ -64,7 +64,18 @@ Rscript data-raw/tests/test.R
 The EPA step downloads the [uncompressed CSV](https://www.fueleconomy.gov/feg/epadata/vehicles.csv).
 It stops if the download lacks required fields, duplicates IDs, has fewer rows
 or ends earlier than the saved copy. Review legitimate deletions manually.
-If the service returns a maintenance page, keep the previous snapshot.
+If the service returns a maintenance page, use a saved copy. The Wayback Machine
+keeps EPA's [zipped CSV](https://web.archive.org/web/2026*/https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip).
+Unzip it and give its path. The same checks apply:
+
+```sh
+Rscript data-raw/code/refresh.R epa path/to/vehicles.csv
+```
+
+EPA sometimes revises the MPG of older vehicles. CarSheet keeps the ratings it copied,
+so its trims stop matching. Add the old ratings of those IDs to
+[epa-former-ratings.csv](epa-former-ratings.csv), which is used only to match CarSheet.
+The quality report lists the prices and trims that a refresh loses.
 The EV Compare step selects fields from the feed's `models` array.
 To replace CarSheet, copy the scraper's `data-raw/data.parquet` and
 `data-raw/columns.csv` to [carsheet.parquet](carsheet.parquet) and
@@ -138,6 +149,19 @@ The first live run also checks IDs collected from indexed pages.
 Check the extract before running the offline build and tests. The collector
 does not modify the public Parquet file.
 
+### DOE battery sizes
+
+DOE publishes a [guide](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles)
+to each year's electric vehicles, with the battery capacity in kWh from 2023 on.
+
+```sh
+Rscript data-raw/code/read-afdc-guides.R
+```
+
+The [reader](code/read-afdc-guides.R) adds battery sizes to [afdc.csv](afdc.csv) and never changes
+an existing row. Add the year when DOE publishes the 2026 guide. It applies the
+[checks](matching.md#battery-sizes-from-doe-guides) against EPA's range and MPGe.
+
 ### Archived listings
 
 When the site is down, copies of its pages are in the
@@ -152,6 +176,18 @@ It takes about two minutes and adds rows to [epa-listings.csv](epa-listings.csv)
 [epa-listings-archive.csv](epa-listings-archive.csv), which records the page behind each
 price. It never changes an existing row. Look for implausible prices, then build and test.
 See the [review](matching.md#archived-epa-listings-on-december-25-2026).
+
+The Internet Archive's [Wayback Machine](https://web.archive.org/) has newer pages. This
+reads listings saved since a date you give, for vehicles from 2025 onward and for older
+ones that still have no price:
+
+```sh
+Rscript data-raw/code/collect-wayback-listings.R 20250801
+```
+
+It asks for one page at a time, so it can take over an hour. Pages are kept in
+`.cache/wayback`, which Git ignores, and a stopped run picks up where it left off. Delete
+that folder to look for newer pages.
 
 ## Add DriveClean prices
 
@@ -177,7 +213,8 @@ the others for review.
   in [driveclean.R](code/driveclean.R).
 
 Plug-in hybrids show gasoline MPG and charge-depleting miles, so compare those
-instead. The December 24, 2026 review covered 31 pages and accepted 101 new prices.
+instead. The December 24, 2026 review covered 31 pages and accepted 101 new prices. The [December 28
+review](matching.md#driveclean-pages-for-2026-and-2027) covered 30 pages and accepted 142.
 
 - **Ranges that differ.** Accept the 2024 Hummer EV Pickup (46951) and SUV with MT
   tires (46954), 2025 bZ4X Limited AWD (49129), 2024 S60 (47503), 2025 Urus

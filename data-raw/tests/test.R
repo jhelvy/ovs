@@ -51,6 +51,28 @@ stopifnot(
 epa$rangeA[3] <- NA_character_
 stopifnot(harmonize(epa, cars, evs, none)$electric_range_source[3] == "carsheet")
 
+test_that("EV Compare's Mercedes-Maybach is EPA's Mercedes-Benz", {
+  benz <- mutate(epa, make = if_else(id == 5L, "Mercedes-Benz", make))
+  maybach <- mutate(evs, make = "Mercedes-Maybach")
+  expect_equal(harmonize(benz, cars, maybach, none)$evcompare_n[5], 2)
+  expect_equal(harmonize(epa, cars, maybach, none)$evcompare_n[5], 0)
+})
+
+test_that("CarSheet matches the rating it copied before EPA revised it", {
+  revised <- mutate(epa, comb08 = if_else(id == 2L, 34, comb08))
+  former <- tibble(id = 2L, city08 = 30, highway08 = 41, comb08 = 35)
+  expect_true(is.na(harmonize(revised, cars, evs, none, former[0, ])$carsheet_ids[2]))
+  matched <- harmonize(revised, cars, evs, none, former)
+  expect_equal(matched$carsheet_ids[2], "c")
+  expect_equal(matched$comb08[2], 34)
+  rows <- read_former_ratings()
+  now <- read_epa("data-raw/vehicles.csv")
+  expect_false(anyDuplicated(rows$id) > 0)
+  expect_equal(nrow(semi_join(rows, now, join_by(id))), nrow(rows))
+  # A row that repeats the current rating has no purpose.
+  expect_equal(nrow(semi_join(rows, now, join_by(id, city08, highway08, comb08))), 0)
+})
+
 review <- tibble(
   epa_id = 3L, source = "carsheet", source_id = "d", decision = "include",
   reason = "The trim identifies the plug-in.", reference_url = str_c(link, 3),
@@ -465,6 +487,7 @@ stopifnot(
 )
 message("Passed matching and Parquet checks.")
 source("data-raw/tests/test-driveclean.R")
+source("data-raw/tests/test-afdc.R")
 source("data-raw/tests/test-enrichment.R")
 source("data-raw/tests/test-listings.R")
 source("data-raw/tests/test-archive.R")
