@@ -16,7 +16,8 @@ epa <- tibble(
   fuelType1 = if_else(id == 5, "Electricity", "Regular Gasoline"),
   fuelType2 = c(NA, NA, "Electricity", "E85", NA, NA),
   range = c(0, 0, 500, 400, 250, 0), rangeA = c(NA, NA, "32", "280", NA, NA),
-  epa_listing_electric_mi = NA_real_
+  epa_listing_electric_mi = NA_real_, epa_listing_min_usd = NA_real_, epa_listing_max_usd = NA_real_,
+  UCity = 38, UHighway = 58
 )
 cars <- tibble(
   carsheet_id = letters[1:6], year = c(rep(2024L, 5), 2023L), make = "EXAMPLE",
@@ -71,6 +72,65 @@ test_that("CarSheet matches the rating it copied before EPA revised it", {
   expect_equal(nrow(semi_join(rows, now, join_by(id))), nrow(rows))
   # A row that repeats the current rating has no purpose.
   expect_equal(nrow(semi_join(rows, now, join_by(id, city08, highway08, comb08))), 0)
+})
+
+test_that("2011-2016 vehicles match on the rating of their window sticker", {
+  # These laboratory values gave 29/42/34 until 2016 and give 29/40/33 now.
+  old <- epa |>
+    filter(id == 5L) |>
+    mutate(year = 2014L, atvType = NA, fuelType1 = "Regular Gasoline", cylinders = 4,
+           UCity = 38, UHighway = 60, city08 = 29, highway08 = 40, comb08 = 33)
+  found <- sticker_ratings(mutate(old, powertrain = "gasoline"))
+  expect_equal(unlist(found[-1]), c(sticker_city = 29, sticker_highway = 42, sticker_comb = 34))
+  # EPA didn't use its formula here, so the old rating is unknown.
+  expect_equal(nrow(sticker_ratings(mutate(old, powertrain = "gasoline", city08 = 28))), 0)
+  expect_equal(nrow(sticker_ratings(mutate(old, powertrain = "gasoline", year = 2017L))), 0)
+  sheet <- cars[5, ] |>
+    mutate(year = 2014L, fuel_type = "Gasoline", powertrain = "cv", electric_range_mi = NA,
+           city_fuel_economy_mpg = 29, highway_fuel_economy_mpg = 42,
+           combined_fuel_economy_mpg = 34)
+  matched <- harmonize(old, sheet, evs, none)
+  expect_equal(matched$carsheet_ratings, "exact")
+  expect_equal(matched$highway08, 40)
+  # The current rating still counts.
+  current <- mutate(sheet, highway_fuel_economy_mpg = 40, combined_fuel_economy_mpg = 33)
+  expect_equal(harmonize(old, current, evs, none)$carsheet_ratings, "exact")
+})
+
+test_that("a blank powertrain matches a hybrid or gasoline car with equal ratings", {
+  mild <- epa[6, ] |> mutate(year = 2023L, atvType = "Hybrid")
+  blank <- mutate(cars[6, ], fuel_type = NA, powertrain = NA)
+  expect_equal(harmonize(mild, blank, evs, none)$carsheet_ids, "f")
+  expect_equal(harmonize(mutate(mild, atvType = NA), blank, evs, none)$carsheet_ids, "f")
+  expect_true(is.na(harmonize(mutate(mild, city08 = 29), blank, evs, none)$carsheet_ids))
+  expect_true(is.na(harmonize(mutate(mild, atvType = "EV"), blank, evs, none)$carsheet_ids))
+  both <- bind_rows(mild, mutate(mild, id = 7L, atvType = NA))
+  expect_equal(harmonize(both, blank, evs, none)$carsheet_ids, c("f", NA))
+})
+
+test_that("bodies, fuels and engine badges allow only known differences", {
+  expect_true(all(same_body(c("coupe", "coupe", "wagon", "wagon", NA),
+                            c("M6 Gran Coupe", "AMG GLE63 S Coupe", "Freestar Wagon", "Impreza Wagon", "One"),
+                            c("Sedan", "SUV", "Passenger Minivan", "Hatchback", "SUV"),
+                            c("M6 Gran Coupe", "GLE-Class Coupe", "Freestar", "Impreza WRX", "One"))))
+  expect_false(any(same_body(c("coupe", "convertible"), "One", c("Sedan", "Coupe"), "One")))
+  van <- mutate(epa[6, ], model = "Five Wagon LWB FWD")
+  sizes <- mutate(cars[c(6, 6), ], carsheet_id = c("s", "l"), year = 2024L, body_style = "Wagon",
+                  trim = c("XL SWB", "XL LWB"))
+  expect_equal(harmonize(van, sizes, evs, none)$carsheet_ids, "l")
+  # E85 labels differ between sources. The ratings have to agree.
+  flex <- mutate(cars[6, ], year = 2024L, fuel_type = "Flex Fuel")
+  expect_equal(harmonize(epa, flex, evs, none)$carsheet_match[6], "fuel_label")
+  off <- mutate(flex, highway_fuel_economy_mpg = 40)
+  expect_true(is.na(harmonize(epa, off, evs, none)$carsheet_match[6]))
+  far <- mutate(epa, epa_listing_min_usd = 40000, epa_listing_max_usd = 50000)
+  expect_true(is.na(harmonize(far, flex, evs, none)$carsheet_match[6]))
+  # A P300 is not a P400, and an S-Class is not a Maybach.
+  rover <- mutate(epa[6, ], make = "Land Rover", model = "Five P300")
+  trims <- mutate(cars[c(6, 6), ], carsheet_id = c("p3", "p4"), year = 2024L, make = "Land Rover",
+                  trim = c("P300 S", "P400 S"))
+  expect_equal(harmonize(rover, trims, evs, none)$carsheet_ids, "p3")
+  expect_true(is.na(harmonize(mutate(rover, model = "Five Maybach"), trims, evs, none)$carsheet_ids))
 })
 
 review <- tibble(

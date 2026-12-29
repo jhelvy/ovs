@@ -106,7 +106,7 @@ A data frame with 50,744 rows and 153 columns.\tabular{llll}{
    \code{motor_count} \tab  \tab Number of electric motors. Filled for a few makes. \tab Model name \cr
    \code{wheel_size_in} \tab inches \tab Wheel diameter. Missing if EPA groups several sizes. \tab Model name \cr
    \code{performance_variant} \tab  \tab TRUE if the vehicle is a performance version. Filled for a few makes. \tab Model name \cr
-   \code{carsheet_match} \tab  \tab Rule that linked the CarSheet trims: model, base_rating, drive_label, alias, reviewed or reviewed_phev. Missing if none matched. \tab Open Vehicle Specs \cr
+   \code{carsheet_match} \tab  \tab Rule that linked the CarSheet trims: model, base_rating, drive_label, alias, fuel_label, reviewed or reviewed_phev. Missing if none matched. \tab Open Vehicle Specs \cr
    \code{carsheet_ids} \tab  \tab CarSheet IDs, separated by a vertical bar. Look them up in carsheet_id in the source file. \tab CarSheet \cr
    \code{carsheet_trim} \tab  \tab CarSheet trim, if the matches agree. \tab CarSheet \cr
    \code{carsheet_msrp_min_usd} \tab USD \tab Lowest CarSheet MSRP. \tab CarSheet \cr
@@ -153,7 +153,7 @@ A data frame with 50,744 rows and 153 columns.\tabular{llll}{
    \code{car_and_driver_min_usd} \tab USD \tab Lowest Car and Driver price of the linked trims. Net of delivery where the fee is confirmed. \tab Car and Driver \cr
    \code{car_and_driver_max_usd} \tab USD \tab Highest Car and Driver price of the linked trims. Net of delivery where the fee is confirmed. \tab Car and Driver \cr
    \code{msrp_includes_delivery} \tab  \tab TRUE if the selected price is known or likely to include the delivery fee, which is not part of MSRP. Missing if there is no price. \tab Open Vehicle Specs \cr
-   \code{match_method} \tab  \tab How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label, alias or trim. \tab Open Vehicle Specs \cr
+   \code{match_method} \tab  \tab How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label, alias, fuel_label or trim. \tab Open Vehicle Specs \cr
    \code{match_quality} \tab  \tab exact, reviewed, partial or unconfirmed, by how well the source agrees with EPA's ratings. \tab Open Vehicle Specs \cr
    \code{msrp_type} \tab  \tab trim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only). \tab Open Vehicle Specs \cr
    \code{msrp_n_sources} \tab  \tab Number of sources that give the selected price. They are not always independent. \tab Open Vehicle Specs \cr

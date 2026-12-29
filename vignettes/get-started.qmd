@@ -71,7 +71,7 @@ trims |>
 ```
 
 A vehicle is listed when one source gives every trim it links to that EPA ID a
-distinct name. A repeated name gains the body style, doors or wheelbase that differs,
+distinct name. A repeated name gains the body style, doors, wheelbase or rear legroom that differs,
 such as "LX, Coupe". Manufacturer prices come first, then EV Compare,
 then CarSheet, which must also match EPA's ratings exactly. Next, EPA's own listing supplies a trim
 when it has one price and the model name includes the trim, such as the 330i Sedan. Car and Driver comes

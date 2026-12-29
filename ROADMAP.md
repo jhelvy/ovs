@@ -376,11 +376,14 @@ and 1,422 plug-ins (94.1%) have a price.
   distinct labels](data-raw/matching.md#model-aliases-and-repeated-trim-names). EPA listings that name one
   version supply 1,234 more. That gave 35,113 trims on 17,951 vehicles.
 - [x] List trims that fit several EPA IDs under each one, marked `shared`, and add trims from the
-  [Car and Driver data](data-raw/matching.md#car-and-driver-trims). There are now 50,886 trims on 23,386
-  vehicles, and 240 more vehicles have a price.
+  [Car and Driver data](data-raw/matching.md#car-and-driver-trims). That gave 50,886 trims on 23,386
+  vehicles.
+- [x] Match CarSheet and Car and Driver on the [window sticker ratings of 2011 to
+  2016](data-raw/matching.md#window-sticker-ratings-for-2011-to-2016) and add [150 more model
+  aliases](data-raw/matching.md#remaining-carsheet-rows). There are now 57,792 trims on 26,149 vehicles.
 - [ ] Confirm the delivery fees behind the prices flagged by `msrp_includes_delivery` and remove them.
-  There are 153 EPA prices from 2011 and 2,304 Car and Driver trims.
-- [ ] Review the 42 flagged conflicts and 375 plug-in gaps as evidence appears. Through model
+  There are 120 EPA prices from 2011 and 1,381 Car and Driver trims.
+- [ ] Review the 70 flagged conflicts and 375 plug-in gaps as evidence appears. Through model
   year 2025 there are 83 gaps, and many of those cars were leased or sold only to fleets.
   The other 292 are from 2026 and 2027.
 - [ ] Check DriveClean again for the 14 models from 2027 that had no details yet. CarSheet is no

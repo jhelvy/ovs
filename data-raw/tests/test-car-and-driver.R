@@ -21,7 +21,7 @@ cars <- tibble(
   baseModel = c("One", "One", "Two"), powertrain = "gasoline", drivetrain = "FWD",
   trany = c("Automatic 6-spd", "Automatic (S6)", "Automatic 6-spd"), displ = 2,
   city08 = 25, highway08 = 35, comb08 = 29, cylinders = 4,
-  epa_listing_min_usd = NA_real_, epa_listing_max_usd = NA_real_
+  epa_listing_min_usd = NA_real_, epa_listing_max_usd = NA_real_, UCity = 0, UHighway = 0
 )
 aliases <- read_aliases()[0, ]
 

@@ -361,7 +361,8 @@ porsche_trim_matches <- function(label, trim, body_style) {
 # name and is longer than the EPA base model.
 longer_models <- function(epa, cars) {
   epa |>
-    transmute(id, year, brand = name_key(make), label = str_to_lower(model),
+    transmute(id, year, brand = name_key(make),
+              label = str_remove(str_to_lower(model), "^new (?=range rover)"),
               base = str_length(name_key(baseModel))) |>
     inner_join(
       cars |> distinct(year, brand = name_key(make), start = str_to_lower(model)),
@@ -391,11 +392,21 @@ alias_keys <- function(keys, epa, aliases) {
                join_by(brand, epa_base_model), relationship = "many-to-many") |>
     filter(str_detect(model, coalesce(epa_model, "."))) |>
     transmute(id, alias = name_key(carsheet_model), alias_body = str_to_lower(body_style)) |>
-    inner_join(filter(keys, rule == "model", !powertrain %in% c("bev", "phev", "fcev")),
+    inner_join(filter(keys, rule == "model"),
                join_by(id), relationship = "many-to-many") |>
     filter(alias != name, alias != base_name) |>
-    mutate(name = alias, body = alias_body, rule = "alias", tier = 5L, alias = NULL,
+    mutate(name = alias, body = coalesce(alias_body, body), rule = "alias", tier = 5L, alias = NULL,
            alias_body = NULL)
+}
+
+# EPA and CarSheet name some bodies differently. EPA's Gran Coupe is a sedan,
+# its wagon can be a minivan or hatchback, and its coupe can be an SUV with that name.
+same_body <- function(body, epa_model, body_style, model) {
+  style <- str_to_lower(body_style)
+  is.na(body) | body == style |
+    (body == "coupe" & style == "sedan" & str_detect(epa_model, "Gran Coupe")) |
+    (body == "coupe" & style == "suv" & str_ends(model, "Coupe")) |
+    (body == "wagon" & style %in% c("passenger minivan", "hatchback"))
 }
 
 # The trim that an EPA model names, such as 330i for the 330i xDrive Sedan. The
@@ -420,6 +431,24 @@ named_versions <- function(vehicles, trims) {
     inner_join(known, join_by(brand, key), na_matches = "never") |>
     slice_head(n = 1, by = id) |>
     select(id, trim)
+}
+
+# In 2017 EPA changed its formula and restated the ratings of 2011-2016. Other
+# sources still have the window sticker's. Work it out from the laboratory values
+# wherever the new formula gives EPA's current rating.
+sticker_ratings <- function(epa) {
+  rating <- function(tested, a, b) 1 / (a + b / tested)
+  whole <- function(x) floor(x + 0.5)
+  epa |>
+    filter(year %in% 2011:2016, UCity > 0, UHighway > 0,
+           !powertrain %in% c("bev", "phev", "fcev"),
+           city08 == whole(rating(UCity, 0.004091, 1.1601)),
+           highway08 == whole(rating(UHighway, 0.003191, 1.2945))) |>
+    transmute(id, city = rating(UCity, 0.003259, 1.1805),
+              highway = rating(UHighway, 0.001376, 1.3466),
+              sticker_city = whole(city), sticker_highway = whole(highway),
+              sticker_comb = whole(1 / (0.55 / city + 0.45 / highway))) |>
+    select(-city, -highway)
 }
 
 match_carsheet <- function(epa, cars, crosswalk, aliases = read_aliases()) {
@@ -496,8 +525,10 @@ match_carsheet <- function(epa, cars, crosswalk, aliases = read_aliases()) {
         .default = name_key(baseModel)
       ),
       city08, highway08, comb08, epa_electric_mi,
-      epa_listing_electric_mi, displ, tCharger, sCharger, epa_model = model
-    )
+      epa_listing_electric_mi, displ, tCharger, sCharger, epa_model = model,
+      listed_low = epa_listing_min_usd, listed_high = epa_listing_max_usd
+    ) |>
+    left_join(sticker_ratings(epa), join_by(id), relationship = "one-to-one")
 
   # EPA groups both 2022 Cayenne bodies under one rating per engine.
   grouped <- keys |>
@@ -535,13 +566,21 @@ match_carsheet <- function(epa, cars, crosswalk, aliases = read_aliases()) {
              rule = "drive_label", tier = tier + 2L)
   )
   keys <- bind_rows(keys, alias_keys(keys, epa, aliases))
+  # The sources also disagree on whether some cars can use E85.
+  keys <- bind_rows(
+    keys,
+    keys |>
+      filter(rule %in% c("model", "alias"), powertrain %in% c("gasoline", "flex")) |>
+      mutate(powertrain = if_else(powertrain == "flex", "gasoline", "flex"),
+             rule = "fuel_label", tier = 6L)
+  )
 
   trims <- cars |>
     transmute(
       carsheet_id, year, drivetrain, trim, msrp, horsepower, curb_weight_lbs,
       city_fuel_economy_mpg, highway_fuel_economy_mpg, combined_fuel_economy_mpg,
       engine_aspiration, body_style, num_doors,
-      brand = name_key(make), name = name_key(model), gearbox = transmission,
+      brand = name_key(make), name = name_key(model), model, gearbox = transmission,
       powertrain = case_when(
         fuel_type == "Flex Fuel" ~ "flex",
         fuel_type == "Gasoline" ~ "gasoline",
@@ -574,24 +613,42 @@ match_carsheet <- function(epa, cars, crosswalk, aliases = read_aliases()) {
     filter(powertrain == powertrain.epa | (is.na(powertrain) & powertrain.epa == "phev")) |>
     mutate(powertrain = powertrain.epa, reviewed = TRUE)
 
+  # CarSheet leaves the powertrain of mild hybrids blank. EPA calls them hybrids
+  # or gasoline cars. All three ratings have to agree.
+  blank <- trims |> filter(is.na(powertrain))
   pairs <- trims |>
+    filter(!is.na(powertrain)) |>
+    bind_rows(mutate(blank, powertrain = "hev"), mutate(blank, powertrain = "gasoline")) |>
+    mutate(blank = carsheet_id %in% blank$carsheet_id) |>
     inner_join(
       keys, join_by(year, brand, name, powertrain, drivetrain, gearbox, cyl),
       na_matches = "never", relationship = "many-to-many"
     ) |>
     anti_join(links, join_by(id, carsheet_id)) |>
     mutate(reviewed = FALSE) |>
-    bind_rows(reviewed) |>
+    bind_rows(mutate(reviewed, blank = FALSE)) |>
     filter(
       !r1 | (name == base_name & drivetrain == "AWD" & trim == variant),
       !(tesla | bmw | lucid) | (name == base_name & trim == variant),
       !porsche | (name == base_name & porsche_trim_matches(variant, trim, body_style)),
-      is.na(body) | body == str_to_lower(body_style),
-      !rule %in% c("drive_label", "alias") | coalesce(badge == str_extract(trim, badge_number), TRUE),
+      same_body(body, epa_model, body_style, model),
+      !rule %in% c("drive_label", "alias", "fuel_label") |
+        coalesce(badge == str_extract(trim, badge_number), TRUE),
       coalesce(gm_series == str_extract(trim, "\\b[1-3]500\\b"), TRUE),
+      # A Defender P300 is not a P400.
+      brand != "landrover" | coalesce(str_extract(epa_model, "\\bP[0-9]{3}") ==
+                                        str_extract(trim, "\\bP[0-9]{3}"), TRUE),
+      # A short van is not a long one.
+      coalesce(str_extract(epa_model, "\\b[LS]WB\\b") == str_extract(trim, "\\b[LS]WB\\b"), TRUE),
+      !str_detect(epa_model, "Maybach") | str_detect(str_c(model, trim), "Maybach"),
       !bmw | base_name == "i3" | wheel_size_in %in% 18:22
     ) |>
     mutate(
+      sticker = coalesce(sticker_city == city_fuel_economy_mpg &
+        sticker_highway == highway_fuel_economy_mpg & sticker_comb == combined_fuel_economy_mpg, FALSE),
+      city08 = if_else(sticker, sticker_city, city08),
+      highway08 = if_else(sticker, sticker_highway, highway08),
+      comb08 = if_else(sticker, sticker_comb, comb08),
       range_match = electric_range_mi == epa_electric_mi |
         (powertrain == "phev" & electric_range_mi == epa_listing_electric_mi),
       mpge_match = city08 > 0 & highway08 > 0 & comb08 > 0 &
@@ -614,7 +671,7 @@ match_carsheet <- function(epa, cars, crosswalk, aliases = read_aliases()) {
   # evidence separate from the configuration match and its specifications.
   variants <- pairs |>
     filter(
-      msrp > 0, !rule %in% c("drive_label", "alias"),
+      msrp > 0, !rule %in% c("drive_label", "alias", "fuel_label"),
       (r1 & (year == 2025 | wheel_size_in != 21)) |
         bmw_listed | lucid_listed | taycan_plus |
         (wheel_only & trim %in% c("Performance", "Plaid")) |
@@ -652,11 +709,18 @@ match_carsheet <- function(epa, cars, crosswalk, aliases = read_aliases()) {
         comb08 > 0 & combined_fuel_economy_mpg == comb08
       ),
       rule != "drive_label" | (mpge_match & (!powertrain %in% c("bev", "phev") | range_match)),
-      rule != "alias" | mpge_match
+      !rule %in% c("alias", "fuel_label") |
+        (mpge_match & (!powertrain %in% c("bev", "phev") | range_match)),
+      # A price far from EPA's belongs to another version, as with Car and Driver.
+      rule != "fuel_label" | is.na(listed_low) |
+        (msrp >= 0.9 * listed_low & msrp <= 1.1 * listed_high),
+      !blank | mpge_match
     ) |>
     filter(tier == min(tier), .by = id) |>
     filter(rule != "drive_label" | !any(rule != "drive_label"), .by = carsheet_id) |>
     filter(rule != "alias" | !any(rule != "alias"), .by = carsheet_id) |>
+    filter(rule != "fuel_label" | !any(rule != "fuel_label"), .by = carsheet_id) |>
+    filter(!blank | powertrain == "hev" | !any(powertrain == "hev"), .by = carsheet_id) |>
     separate_engines() |>
     separate_names()
   missing <- anti_join(included, candidates, join_by(id, carsheet_id))

@@ -114,7 +114,7 @@
 #' `motor_count` |  | Number of electric motors. Filled for a few makes. | Model name
 #' `wheel_size_in` | inches | Wheel diameter. Missing if EPA groups several sizes. | Model name
 #' `performance_variant` |  | TRUE if the vehicle is a performance version. Filled for a few makes. | Model name
-#' `carsheet_match` |  | Rule that linked the CarSheet trims: model, base_rating, drive_label, alias, reviewed or reviewed_phev. Missing if none matched. | Open Vehicle Specs
+#' `carsheet_match` |  | Rule that linked the CarSheet trims: model, base_rating, drive_label, alias, fuel_label, reviewed or reviewed_phev. Missing if none matched. | Open Vehicle Specs
 #' `carsheet_ids` |  | CarSheet IDs, separated by a vertical bar. Look them up in carsheet_id in the source file. | CarSheet
 #' `carsheet_trim` |  | CarSheet trim, if the matches agree. | CarSheet
 #' `carsheet_msrp_min_usd` | USD | Lowest CarSheet MSRP. | CarSheet
@@ -161,7 +161,7 @@
 #' `car_and_driver_min_usd` | USD | Lowest Car and Driver price of the linked trims. Net of delivery where the fee is confirmed. | Car and Driver
 #' `car_and_driver_max_usd` | USD | Highest Car and Driver price of the linked trims. Net of delivery where the fee is confirmed. | Car and Driver
 #' `msrp_includes_delivery` |  | TRUE if the selected price is known or likely to include the delivery fee, which is not part of MSRP. Missing if there is no price. | Open Vehicle Specs
-#' `match_method` |  | How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label, alias or trim. | Open Vehicle Specs
+#' `match_method` |  | How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label, alias, fuel_label or trim. | Open Vehicle Specs
 #' `match_quality` |  | exact, reviewed, partial or unconfirmed, by how well the source agrees with EPA's ratings. | Open Vehicle Specs
 #' `msrp_type` |  | trim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only). | Open Vehicle Specs
 #' `msrp_n_sources` |  | Number of sources that give the selected price. They are not always independent. | Open Vehicle Specs
@@ -194,7 +194,7 @@
 #' trims here is unresolved, not trimless.
 #'
 #' @format
-#' A data frame with 50,886 rows and 10 columns.
+#' A data frame with 57,792 rows and 10 columns.
 #'
 #' Variable | Unit | Description | Source
 #' -------- | ---- | ----------- | ------

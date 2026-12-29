@@ -110,6 +110,11 @@ match_car_and_driver <- function(vehicles, cad, cars, aliases = read_aliases()) 
     ) |>
     left_join(named_versions(vehicles, cars), join_by(id)) |>
     mutate(version = name_key(trim), trim = NULL)
+  # Pages from 2011 to 2016 have the ratings of the time.
+  sticker <- keys |>
+    select(-city, -highway, -comb08) |>
+    inner_join(sticker_ratings(vehicles), join_by(id)) |>
+    rename(city = sticker_city, highway = sticker_highway, comb08 = sticker_comb)
   names <- bind_rows(
     transmute(keys, id, name, tier = 1L), transmute(keys, id, name = base, tier = 1L),
     vehicles |>
@@ -140,7 +145,8 @@ match_car_and_driver <- function(vehicles, cad, cars, aliases = read_aliases()) 
   rows |>
     select(-model, -style) |>
     inner_join(row_names, join_by(url), relationship = "many-to-many") |>
-    inner_join(inner_join(keys, rename(names, alias = name), join_by(id)),
+    inner_join(inner_join(distinct(bind_rows(keys, sticker)), rename(names, alias = name), join_by(id),
+                          relationship = "many-to-many"),
                join_by(year, brand, name == alias, drive, gearbox, fuel, liters, city, highway),
                relationship = "many-to-many", na_matches = "never") |>
     filter(coalesce(comb08 == combined_mpg, TRUE), coalesce(cyl == cylinders, TRUE),

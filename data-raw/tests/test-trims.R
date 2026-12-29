@@ -142,7 +142,7 @@ test_that("repeated names gain the detail that differs and true copies merge", {
     eligible = TRUE, shared = c(TRUE, rep(FALSE, 6)),
     horsepower = c(1, 1, 1, 200, 210, 1, 1), curb_weight_lbs = 1, model = "F-150",
     body_style = "Truck", num_doors = c(2L, 4L, 4L, 4L, 4L, 4L, 4L),
-    wheelbase_in = c(126, 145, 157.1, 145, 145, NA, 145)
+    wheelbase_in = c(126, 145, 157.1, 145, 145, NA, 145), rear_legroom_in = NA_real_
   )
   found <- label_repeats(rows)
   expect_equal(found$trim, c("XL, 2-door", "XL, 4-door, 145-in. wheelbase",
@@ -150,6 +150,10 @@ test_that("repeated names gain the detail that differs and true copies merge", {
   expect_equal(found$shared, c(TRUE, rep(FALSE, 5)))
   # The copies disagree on horsepower, so it stays missing.
   expect_equal(found$horsepower[4], NA_real_)
+  # Rear legroom tells the cabs apart unless Car and Driver names them.
+  cabs <- rows[2:3, ] |> mutate(wheelbase_in = 145, rear_legroom_in = c(33.3, 43.5))
+  expect_equal(label_repeats(cabs)$trim, c("XL, 33.3-in. rear legroom", "XL, 43.5-in. rear legroom"))
+  expect_equal(label_repeats(cabs, named = 1L)$trim, c("XL", "XL"))
   mustang <- filter(public, id == 9754)
   expect_equal(mustang$trim, c("LX, Coupe", "LX, Hatchback", "LX, Convertible"))
   expect_equal(mustang$msrp_usd, c(13926, 13926, 20293))

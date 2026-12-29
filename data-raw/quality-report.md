@@ -20,25 +20,27 @@ Values added to EPA records that did not change. New fields: `car_and_driver_min
 
 | Field | Gained | Lost | Changed |
 | --- | ---: | ---: | ---: |
-| msrp_usd | 1,180 | 24 | 15 |
-| msrp_min_usd | 1,046 | 0 | 540 |
-| msrp_max_usd | 1,046 | 0 | 652 |
-| msrp_source | 1,046 | 0 | 536 |
-| carsheet_n | 0 | 0 | 2,162 |
-| carsheet_match | 1,342 | 0 | 0 |
-| carsheet_ids | 1,342 | 0 | 820 |
-| carsheet_trim | 1,413 | 0 | 0 |
-| carsheet_msrp_min_usd | 1,342 | 0 | 332 |
-| carsheet_msrp_max_usd | 1,342 | 0 | 454 |
-| carsheet_horsepower | 1,678 | 0 | 0 |
-| carsheet_curb_weight_lbs | 1,141 | 0 | 0 |
-| carsheet_range_mi | 1,243 | 0 | 0 |
-| match_method | 1,046 | 0 | 536 |
-| match_quality | 1,046 | 0 | 36 |
-| msrp_type | 1,046 | 0 | 849 |
-| msrp_n_sources | 1,046 | 0 | 232 |
-| msrp_conflict | 536 | 0 | 0 |
-| manually_reviewed | 1,046 | 0 | 17 |
+| msrp_usd | 1,837 | 84 | 61 |
+| msrp_min_usd | 1,583 | 0 | 1,035 |
+| msrp_max_usd | 1,583 | 0 | 1,205 |
+| msrp_source | 1,583 | 0 | 1,449 |
+| carsheet_n | 0 | 0 | 4,193 |
+| carsheet_match | 2,818 | 0 | 8 |
+| carsheet_ids | 2,818 | 0 | 1,398 |
+| carsheet_trim | 2,530 | 16 | 15 |
+| carsheet_msrp_min_usd | 2,818 | 0 | 656 |
+| carsheet_msrp_max_usd | 2,818 | 0 | 783 |
+| carsheet_horsepower | 3,497 | 9 | 8 |
+| carsheet_curb_weight_lbs | 2,448 | 31 | 26 |
+| carsheet_electric_mi | 15 | 0 | 0 |
+| carsheet_range_mi | 2,593 | 15 | 26 |
+| match_method | 1,580 | 0 | 1,460 |
+| match_quality | 1,580 | 0 | 1,606 |
+| msrp_type | 1,580 | 0 | 1,611 |
+| msrp_n_sources | 1,580 | 0 | 843 |
+| msrp_conflict | 1,450 | 0 | 0 |
+| range_conflict | 13 | 0 | 0 |
+| manually_reviewed | 1,580 | 0 | 46 |
 
 ### Values on revised EPA records
 
@@ -49,6 +51,15 @@ None.
 | ID | Vehicle | Field | Before | After |
 | --- | --- | --- | --- | --- |
 | 6491 | 1990 Dodge Colt | msrp_max_usd | 11941 | 9316 |
+| 6915 | 1990 Dodge Colt Wagon | msrp_min_usd | 9316 | 7909 |
+| 6917 | 1990 Ford Escort Wagon | msrp_max_usd | 7806 | 9844 |
+| 6919 | 1990 Honda Civic Wagon | msrp_min_usd | 10325 | 8695 |
+| 6928 | 1990 Plymouth Colt Wagon | msrp_min_usd | 9316 | 7909 |
+| 6936 | 1990 Subaru Loyale Wagon 4WD Turbo | msrp_min_usd | 13479 | 9599 |
+| 7422 | 1990 Subaru Loyale Wagon 4WD | msrp_min_usd | 13479 | 9599 |
+| 7423 | 1990 Subaru Loyale Wagon 4WD | msrp_min_usd | 10999 | 9599 |
+| 8047 | 1991 Ford Escort Wagon | msrp_min_usd | 9680 | 7976 |
+| 8051 | 1991 Honda Civic Wagon | msrp_min_usd | 10325 | 8745 |
 | 8992 | 1992 BMW 735i | msrp_max_usd | 56950 | 52990 |
 | 8993 | 1992 BMW 735il | msrp_min_usd | 52990 | 56950 |
 | 10015 | 1993 BMW 740i | msrp_max_usd | 58000 | 54000 |
@@ -110,6 +121,7 @@ None.
 | 18723 | 2003 BMW 745i | msrp_max_usd | 72500 | 68500 |
 | 18724 | 2003 BMW 745li | msrp_min_usd | 68500 | 72500 |
 | 18771 | 2003 Mercedes-Benz C240 4matic (Wagon) | msrp_max_usd | 39825 | 34525 |
+| 18773 | 2003 Mercedes-Benz C320 (Wagon) | msrp_min_usd | 36700 | 27300 |
 | 18774 | 2003 Mercedes-Benz C320 4matic (Wagon) | msrp_min_usd | 34525 | 39825 |
 | 18785 | 2003 Suzuki Aerio SX | msrp_min_usd | 13499 | 14999 |
 | 18786 | 2003 Suzuki Aerio SX 4WD | msrp_min_usd | 16699 | 16999 |
@@ -133,6 +145,7 @@ None.
 | 19895 | 2004 Suzuki Aerio SX | msrp_min_usd | 13499 | 15499 |
 | 19896 | 2004 Suzuki Aerio SX AWD | msrp_max_usd | 18099 | 17299 |
 | 19896 | 2004 Suzuki Aerio SX AWD | msrp_min_usd | 16999 | 17299 |
+| 19920 | 2004 Mazda 6 Sport Wagon | msrp_max_usd | 22525 | 23195 |
 | 20158 | 2004 Chevrolet Tracker 2WD Hardtop | msrp_max_usd | 21615 | 19865 |
 | 20159 | 2004 Chevrolet Tracker LT 2WD | msrp_min_usd | 19865 | 21615 |
 | 20253 | 2004 BMW X5 | msrp_max_usd | 69800 | 52100 |
@@ -159,6 +172,7 @@ None.
 | 21025 | 2005 Suzuki Aerio SX | msrp_min_usd | 13449 | 15449 |
 | 21026 | 2005 Suzuki Aerio SX AWD | msrp_max_usd | 17849 | 17349 |
 | 21026 | 2005 Suzuki Aerio SX AWD | msrp_min_usd | 17049 | 17349 |
+| 21048 | 2005 Ford Focus Station Wagon | msrp_min_usd | 17310 | 13465 |
 | 21361 | 2005 BMW X5 | msrp_max_usd | 70100 | 52800 |
 | 21362 | 2005 BMW X5 4.8is | msrp_min_usd | 52800 | 70100 |
 | 21439 | 2005 Mercedes-Benz G500 | msrp_max_usd | 104500 | 78900 |
@@ -188,6 +202,7 @@ None.
 | 22119 | 2006 Suzuki Aerio SX | msrp_min_usd | 14099 | 14599 |
 | 22120 | 2006 Suzuki Aerio SX AWD | msrp_max_usd | 17099 | 16599 |
 | 22120 | 2006 Suzuki Aerio SX AWD | msrp_min_usd | 16099 | 16599 |
+| 22139 | 2006 Ford Focus Station Wagon | msrp_min_usd | 16735 | 13450 |
 | 22467 | 2006 BMW X5 | msrp_max_usd | 71100 | 53600 |
 | 22468 | 2006 BMW X5 4.8is | msrp_min_usd | 53600 | 71100 |
 | 22574 | 2006 Porsche Cayenne S | msrp_max_usd | 111600 | 57200 |
@@ -203,8 +218,10 @@ None.
 | 22786 | 2007 BMW 525xi | msrp_max_usd | 52100 | 45700 |
 | 22788 | 2007 BMW 530i | msrp_min_usd | 43500 | 47500 |
 | 22791 | 2007 BMW 530xi | msrp_min_usd | 45700 | 49700 |
+| 22872 | 2007 Ford Focus Station Wagon | msrp_min_usd | 16790 | 13715 |
 | 23084 | 2007 Porsche Boxster | msrp_max_usd | 55500 | 45600 |
 | 23089 | 2007 Porsche Cayman | msrp_max_usd | 58900 | 49400 |
+| 23332 | 2007 Mazda 6 Sport Wagon | msrp_min_usd | 24190 | 24040 |
 | 23458 | 2006 Mercedes-Benz G500 | msrp_max_usd | 104500 | 80900 |
 | 23459 | 2006 Mercedes-Benz G55 AMG | msrp_min_usd | 80900 | 104500 |
 | 23461 | 2007 BMW Z4 3.0i | msrp_max_usd | 42400 | 36400 |
@@ -257,10 +274,6 @@ None.
 | 28714 | 2010 GMC Sierra C15 2WD | msrp_max_usd | 43285 | 25395 |
 | 28715 | 2010 Chevrolet Silverado K15 4WD | msrp_max_usd | 41775 | 24390 |
 | 28716 | 2010 Dodge Ram 1500 Pickup 4WD | msrp_min_usd | 25065 | 40495 |
-| 28815 | 2010 Subaru Outback Wagon AWD | msrp_max_usd | 30995 | 24295 |
-| 28816 | 2010 Subaru Outback Wagon AWD | msrp_min_usd | 22995 | 27995 |
-| 28817 | 2010 Subaru Outback Wagon AWD | msrp_max_usd | 30995 | 27995 |
-| 28817 | 2010 Subaru Outback Wagon AWD | msrp_min_usd | 22995 | 23995 |
 | 29237 | 2005 Porsche Boxster | msrp_max_usd | 53100 | 43800 |
 | 29260 | 2010 Porsche 911 Carrera | msrp_max_usd | 99800 | 88800 |
 | 29274 | 2010 Porsche 911 Carrera Cabriolet | msrp_max_usd | 99800 | 88800 |
@@ -278,6 +291,7 @@ None.
 | 29653 | 2010 Dodge Ram 1500 Pickup 4WD | msrp_max_usd | 42650 | 34240 |
 | 29684 | 2010 Lotus Elise/Exige | msrp_max_usd | 65690 | 47250 |
 | 29685 | 2010 Lotus Elise/Exige | msrp_min_usd | 47250 | 54990 |
+| 29712 | 2010 Honda Civic Hybrid | msrp_max_usd | 23800 | 27000 |
 | 29722 | 2010 Lexus LS 460 | msrp_max_usd | 70925 | 65380 |
 | 29723 | 2010 Lexus LS 460 AWD | msrp_max_usd | 74450 | 68905 |
 | 29724 | 2010 Lexus LS 460 L | msrp_min_usd | 65380 | 70925 |
@@ -313,11 +327,21 @@ None.
 | 29912 | 2010 Suzuki Kizashi S | msrp_max_usd | 25599 | 20599 |
 | 29913 | 2010 Suzuki Kizashi | msrp_min_usd | 20599 | 21599 |
 | 29919 | 2010 Buick Lacrosse/Allure | msrp_max_usd | 33015 | 26245 |
+| 29920 | 2010 Infiniti G37 | msrp_max_usd | 43350 | 37000 |
+| 29920 | 2010 Infiniti G37 | msrp_min_usd | 33250 | 37000 |
 | 29928 | 2010 Maybach 57 Zeppelin | msrp_min_usd | 366000 | 455500 |
 | 30009 | 2011 BMW 128i | msrp_max_usd | 40650 | 34500 |
 | 30013 | 2011 BMW 135i Convertible | msrp_min_usd | 34500 | 40650 |
+| 30021 | 2011 BMW 335ci | msrp_min_usd | 34600 | 42050 |
+| 30025 | 2011 BMW 335ci xDrive | msrp_max_usd | 46875 | 46000 |
+| 30025 | 2011 BMW 335ci xDrive | msrp_min_usd | 46875 | 44050 |
 | 30052 | 2011 BMW 328i | msrp_max_usd | 52650 | 37650 |
 | 30057 | 2011 BMW 335i | msrp_min_usd | 34600 | 42050 |
+| 30059 | 2011 BMW 335i xDrive | msrp_max_usd | 44945 | 46000 |
+| 30059 | 2011 BMW 335i xDrive | msrp_min_usd | 44945 | 44050 |
+| 30066 | 2011 Subaru Impreza AWD | msrp_max_usd | 37345 | 19995 |
+| 30083 | 2011 Subaru Legacy AWD | msrp_max_usd | 31395 | 20995 |
+| 30084 | 2011 Subaru Legacy AWD | msrp_min_usd | 19995 | 31395 |
 | 30090 | 2011 BMW 740i | msrp_max_usd | 75050 | 70650 |
 | 30091 | 2011 BMW 740Li | msrp_min_usd | 70650 | 75050 |
 | 30092 | 2011 BMW 750i | msrp_max_usd | 86400 | 82500 |
@@ -325,6 +349,16 @@ None.
 | 30094 | 2011 BMW 750Li xDrive | msrp_min_usd | 85500 | 89400 |
 | 30096 | 2011 BMW Alpina B7 LWB xDrive | msrp_min_usd | 125000 | 128900 |
 | 30097 | 2011 BMW Alpina B7 SWB xDrive | msrp_max_usd | 128900 | 125000 |
+| 30100 | 2011 Ford Taurus FWD | msrp_max_usd | 32155 | 25555 |
+| 30101 | 2011 Ford Taurus FWD | msrp_min_usd | 25555 | 27755 |
+| 30102 | 2011 Hyundai Azera | msrp_max_usd | 30095 | 25495 |
+| 30103 | 2011 Hyundai Azera | msrp_min_usd | 25495 | 30095 |
+| 30109 | 2011 Lincoln MKS AWD | msrp_min_usd | 43390 | 48390 |
+| 30110 | 2011 Lincoln MKS AWD | msrp_max_usd | 48390 | 43390 |
+| 30143 | 2011 Chevrolet Colorado 4WD | msrp_max_usd | 29075 | 28235 |
+| 30143 | 2011 Chevrolet Colorado 4WD | msrp_min_usd | 27555 | 28235 |
+| 30150 | 2011 GMC Canyon 4WD | msrp_max_usd | 30005 | 28950 |
+| 30150 | 2011 GMC Canyon 4WD | msrp_min_usd | 27700 | 28950 |
 | 30155 | 2011 Chevrolet Silverado C15 2WD | msrp_max_usd | 40005 | 25780 |
 | 30155 | 2011 Chevrolet Silverado C15 2WD | msrp_min_usd | 22230 | 21235 |
 | 30156 | 2011 Chevrolet Silverado C15 2WD | msrp_max_usd | 27820 | 39010 |
@@ -337,14 +371,27 @@ None.
 | 30161 | 2011 GMC Sierra C15 2WD | msrp_max_usd | 27225 | 32220 |
 | 30162 | 2011 GMC Sierra C15 XFE 2WD | msrp_max_usd | 34975 | 33980 |
 | 30162 | 2011 GMC Sierra C15 XFE 2WD | msrp_min_usd | 34975 | 33980 |
+| 30163 | 2011 Chevrolet Silverado K15 4WD | msrp_max_usd | 43155 | 24775 |
+| 30163 | 2011 Chevrolet Silverado K15 4WD | msrp_min_usd | 25470 | 24475 |
 | 30164 | 2011 Chevrolet Silverado K15 4WD | msrp_max_usd | 30970 | 42160 |
 | 30165 | 2011 Chevrolet Silverado K15 4WD | msrp_max_usd | 29860 | 35000 |
+| 30166 | 2011 GMC Sierra K15 4WD | msrp_max_usd | 43655 | 24775 |
+| 30166 | 2011 GMC Sierra K15 4WD | msrp_min_usd | 25470 | 24475 |
 | 30167 | 2011 GMC Sierra K15 4WD | msrp_max_usd | 30970 | 42660 |
 | 30168 | 2011 GMC Sierra K15 4WD | msrp_max_usd | 29860 | 35410 |
 | 30171 | 2011 Chevrolet Express 2500 2WD Passenger | msrp_max_usd | 30325 | 29345 |
 | 30171 | 2011 Chevrolet Express 2500 2WD Passenger | msrp_min_usd | 30325 | 29345 |
+| 30197 | 2011 BMW X5 xDriveM | msrp_max_usd | 86575 | 85700 |
+| 30197 | 2011 BMW X5 xDriveM | msrp_min_usd | 86575 | 85700 |
+| 30200 | 2011 BMW X6 xDriveM | msrp_max_usd | 90075 | 89200 |
+| 30200 | 2011 BMW X6 xDriveM | msrp_min_usd | 90075 | 89200 |
+| 30213 | 2011 Kia Sorento 4WD | msrp_max_usd | 34690 | 26495 |
+| 30213 | 2011 Kia Sorento 4WD | msrp_min_usd | 24890 | 24095 |
 | 30220 | 2011 Audi TT Roadster quattro | msrp_max_usd | 42175 | 41300 |
 | 30220 | 2011 Audi TT Roadster quattro | msrp_min_usd | 42175 | 41300 |
+| 30227 | 2011 Chevrolet Corvette | msrp_min_usd | 49045 | 74375 |
+| 30228 | 2011 Chevrolet Corvette | msrp_min_usd | 49045 | 110300 |
+| 30229 | 2011 Chevrolet Corvette | msrp_max_usd | 110300 | 59045 |
 | 30239 | 2011 Porsche Boxster | msrp_max_usd | 61800 | 48100 |
 | 30241 | 2011 Porsche Cayman | msrp_max_usd | 62100 | 51900 |
 | 30243 | 2011 Porsche Boxster S | msrp_max_usd | 61800 | 58600 |
@@ -352,17 +399,50 @@ None.
 | 30245 | 2011 Porsche Cayman S | msrp_min_usd | 51900 | 62100 |
 | 30247 | 2011 Porsche Boxster Spyder | msrp_min_usd | 48100 | 61800 |
 | 30249 | 2011 Porsche 911 GT3 | msrp_max_usd | 135500 | 115700 |
+| 30251 | 2011 Mazda MX-5 | msrp_max_usd | 32320 | 23110 |
+| 30251 | 2011 Mazda MX-5 | msrp_min_usd | 23905 | 23110 |
+| 30252 | 2011 Mazda MX-5 | msrp_max_usd | 32320 | 30925 |
+| 30252 | 2011 Mazda MX-5 | msrp_min_usd | 23905 | 25450 |
+| 30253 | 2011 Mazda MX-5 | msrp_max_usd | 32320 | 31525 |
+| 30253 | 2011 Mazda MX-5 | msrp_min_usd | 23905 | 25370 |
+| 30254 | 2011 Porsche 911 Carrera | msrp_max_usd | 103100 | 77800 |
+| 30256 | 2011 Porsche 911 Carrera Cabriolet | msrp_max_usd | 103100 | 88800 |
+| 30258 | 2011 Porsche 911 Carrera S | msrp_max_usd | 91450 | 90500 |
+| 30258 | 2011 Porsche 911 Carrera S | msrp_min_usd | 91450 | 77800 |
 | 30260 | 2011 Porsche 911 Carrera S Cabriolet | msrp_max_usd | 112900 | 101500 |
 | 30264 | 2011 Porsche 911 Carrera 4 Cabriolet | msrp_max_usd | 96800 | 95100 |
 | 30264 | 2011 Porsche 911 Carrera 4 Cabriolet | msrp_min_usd | 92100 | 95100 |
 | 30266 | 2011 Porsche 911 Carrera 4S | msrp_min_usd | 92100 | 96800 |
 | 30270 | 2011 Porsche 911 Carrera 4 Targa | msrp_max_usd | 96800 | 95100 |
 | 30270 | 2011 Porsche 911 Carrera 4 Targa | msrp_min_usd | 92100 | 95100 |
+| 30275 | 2011 Porsche 911 Turbo Cabriolet | msrp_min_usd | 160700 | 172100 |
+| 30277 | 2011 Porsche 911 Turbo S Cabriolet | msrp_min_usd | 160700 | 172100 |
+| 30293 | 2011 Chevrolet Aveo 5 | msrp_max_usd | 16125 | 15365 |
+| 30293 | 2011 Chevrolet Aveo 5 | msrp_min_usd | 12875 | 11965 |
+| 30309 | 2011 Subaru Impreza AWD | msrp_min_usd | 17495 | 33995 |
+| 30310 | 2011 Subaru Impreza AWD | msrp_max_usd | 37345 | 28995 |
+| 30327 | 2011 Mitsubishi Lancer | msrp_max_usd | 19495 | 16695 |
+| 30329 | 2011 Mitsubishi Lancer | msrp_min_usd | 15295 | 19495 |
+| 30338 | 2011 Mazda 3 | msrp_max_usd | 23010 | 18100 |
+| 30339 | 2011 Mazda 3 | msrp_max_usd | 23810 | 18950 |
+| 30340 | 2011 Mazda 3 | msrp_min_usd | 15800 | 19545 |
+| 30341 | 2011 Mazda 3 | msrp_min_usd | 17555 | 20345 |
 | 30362 | 2011 Ford Fusion FWD | msrp_min_usd | 19850 | 21850 |
+| 30383 | 2011 Cadillac CTS | msrp_max_usd | 48675 | 62360 |
+| 30383 | 2011 Cadillac CTS | msrp_min_usd | 36220 | 62360 |
+| 30390 | 2011 Cadillac CTS AWD | msrp_max_usd | 49700 | 41845 |
+| 30397 | 2011 Nissan Versa | msrp_min_usd | 12420 | 17410 |
+| 30398 | 2011 Nissan Versa | msrp_max_usd | 17410 | 16650 |
+| 30398 | 2011 Nissan Versa | msrp_min_usd | 12420 | 15100 |
+| 30399 | 2011 Nissan Versa | msrp_min_usd | 9990 | 14100 |
+| 30400 | 2011 Nissan Versa | msrp_max_usd | 17410 | 12420 |
+| 30401 | 2011 Nissan Versa | msrp_max_usd | 14380 | 11420 |
 | 30402 | 2011 Mazda Speed 3 | msrp_max_usd | 24495 | 23700 |
 | 30402 | 2011 Mazda Speed 3 | msrp_min_usd | 24495 | 23700 |
 | 30422 | 2011 Rolls-Royce Phantom | msrp_max_usd | 450000 | 380000 |
 | 30423 | 2011 Rolls-Royce Phantom EWB | msrp_min_usd | 380000 | 450000 |
+| 30435 | 2011 Mitsubishi Lancer Sportback | msrp_max_usd | 19895 | 17095 |
+| 30436 | 2011 Mitsubishi Lancer Sportback | msrp_min_usd | 17095 | 19895 |
 | 30458 | 2011 Chevrolet Silverado 15 Hybrid 2WD | msrp_max_usd | 38725 | 45055 |
 | 30459 | 2011 GMC Sierra 15 Hybrid 2WD | msrp_max_usd | 39095 | 45425 |
 | 30466 | 2011 Chevrolet Silverado 15 Hybrid 4WD | msrp_max_usd | 41875 | 48205 |
@@ -380,11 +460,50 @@ None.
 | 30492 | 2011 Chevrolet Express 1500 AWD Passenger | msrp_min_usd | 33370 | 32390 |
 | 30493 | 2011 GMC Savana 1500 AWD (Passenger) | msrp_max_usd | 33370 | 32390 |
 | 30493 | 2011 GMC Savana 1500 AWD (Passenger) | msrp_min_usd | 33370 | 32390 |
+| 30498 | 2011 Ford Edge FWD | msrp_max_usd | 34650 | 27640 |
+| 30499 | 2011 Ford Edge FWD | msrp_max_usd | 36925 | 34650 |
+| 30499 | 2011 Ford Edge FWD | msrp_min_usd | 27640 | 30650 |
+| 30500 | 2011 Ford Edge FWD | msrp_min_usd | 30650 | 36925 |
 | 30513 | 2011 GMC Yukon 1500 Hybrid 2WD | msrp_max_usd | 51610 | 58925 |
+| 30524 | 2011 GMC Yukon XL 2500 2WD | msrp_max_usd | 49260 | 48310 |
+| 30524 | 2011 GMC Yukon XL 2500 2WD | msrp_min_usd | 45135 | 44185 |
+| 30525 | 2011 Hyundai Tucson 2WD | msrp_min_usd | 19895 | 21995 |
+| 30527 | 2011 Hyundai Tucson 2WD | msrp_max_usd | 24845 | 19895 |
+| 30529 | 2011 Kia Sportage 2WD | msrp_max_usd | 25795 | 23295 |
+| 30531 | 2011 Mercedes-Benz ML350 | msrp_max_usd | 47365 | 46490 |
+| 30531 | 2011 Mercedes-Benz ML350 | msrp_min_usd | 47365 | 46490 |
+| 30553 | 2011 Cadillac SRX AWD | msrp_max_usd | 52360 | 48855 |
+| 30554 | 2011 Cadillac SRX AWD | msrp_min_usd | 41540 | 49915 |
+| 30566 | 2011 GMC Yukon XL 2500 4WD | msrp_max_usd | 52105 | 51155 |
+| 30566 | 2011 GMC Yukon XL 2500 4WD | msrp_min_usd | 47975 | 47025 |
+| 30570 | 2011 Kia Sportage 4WD | msrp_max_usd | 21795 | 24795 |
+| 30587 | 2011 Honda CR-Z | msrp_max_usd | 19345 | 22705 |
+| 30588 | 2011 Honda CR-Z | msrp_max_usd | 19345 | 23355 |
+| 30588 | 2011 Honda CR-Z | msrp_min_usd | 19345 | 19995 |
+| 30594 | 2011 MINI Cooper Convertible | msrp_max_usd | 27850 | 24850 |
+| 30594 | 2011 MINI Cooper Convertible | msrp_min_usd | 27850 | 24850 |
+| 30617 | 2011 MINI Clubman | msrp_max_usd | 21800 | 21100 |
+| 30617 | 2011 MINI Clubman | msrp_min_usd | 21800 | 21100 |
+| 30619 | 2011 MINI Cooper S Clubman | msrp_max_usd | 25500 | 24800 |
+| 30619 | 2011 MINI Cooper S Clubman | msrp_min_usd | 25500 | 24800 |
+| 30620 | 2011 MINI John Cooper Works Clubman | msrp_max_usd | 32000 | 31300 |
+| 30620 | 2011 MINI John Cooper Works Clubman | msrp_min_usd | 32000 | 31300 |
+| 30625 | 2011 Chevrolet Cruze | msrp_max_usd | 18425 | 16525 |
+| 30633 | 2011 Mercedes-Benz C300 | msrp_max_usd | 34865 | 33990 |
+| 30633 | 2011 Mercedes-Benz C300 | msrp_min_usd | 34865 | 33990 |
+| 30645 | 2011 Suzuki SX4 Sport/Anniversary Edition | msrp_min_usd | 13499 | 16479 |
+| 30646 | 2011 Suzuki SX4 Sport/Anniversary Edition | msrp_max_usd | 17864 | 18999 |
+| 30646 | 2011 Suzuki SX4 Sport/Anniversary Edition | msrp_min_usd | 17864 | 17099 |
 | 30647 | 2011 Suzuki Kizashi S | msrp_max_usd | 25949 | 21049 |
 | 30648 | 2011 Suzuki Kizashi | msrp_min_usd | 21049 | 22049 |
-| 30651 | 2011 Suzuki Kizashi S AWD | msrp_max_usd | 27299 | 22099 |
+| 30649 | 2011 Suzuki Kizashi S | msrp_max_usd | 24849 | 18999 |
+| 30649 | 2011 Suzuki Kizashi S | msrp_min_usd | 23049 | 18999 |
+| 30650 | 2011 Suzuki Kizashi | msrp_min_usd | 18999 | 23049 |
 | 30652 | 2011 Suzuki Kizashi AWD | msrp_min_usd | 22099 | 23399 |
+| 30670 | 2011 Nissan Sentra | msrp_max_usd | 20120 | 19390 |
+| 30671 | 2011 Nissan Sentra | msrp_max_usd | 20620 | 16060 |
+| 30672 | 2011 Nissan Sentra | msrp_min_usd | 17240 | 20120 |
+| 30673 | 2011 Nissan Sentra | msrp_min_usd | 16060 | 20620 |
 | 30675 | 2011 BMW 535i Gran Turismo | msrp_max_usd | 57375 | 56500 |
 | 30675 | 2011 BMW 535i Gran Turismo | msrp_min_usd | 57375 | 56500 |
 | 30677 | 2011 BMW 550i Gran Turismo | msrp_max_usd | 65275 | 64400 |
@@ -392,37 +511,116 @@ None.
 | 30679 | 2011 BMW 750Li | msrp_min_usd | 82500 | 86400 |
 | 30680 | 2011 BMW Alpina B7 SWB | msrp_max_usd | 125900 | 122000 |
 | 30681 | 2011 BMW Alpina B7 LWB | msrp_min_usd | 122000 | 125900 |
+| 30686 | 2011 Honda Accord | msrp_max_usd | 31930 | 31830 |
+| 30693 | 2011 Cadillac CTS Wagon | msrp_min_usd | 38465 | 43565 |
+| 30695 | 2011 Cadillac CTS Wagon | msrp_max_usd | 49265 | 41765 |
+| 30697 | 2011 Mitsubishi Lancer Sportback | msrp_max_usd | 20895 | 17995 |
+| 30698 | 2011 Mitsubishi Lancer Sportback | msrp_min_usd | 17995 | 20895 |
+| 30701 | 2011 Suzuki SX4 | msrp_min_usd | 13499 | 16599 |
+| 30715 | 2011 Toyota Tundra 2WD | msrp_max_usd | 39895 | 29745 |
+| 30716 | 2011 Toyota Tundra 2WD | msrp_min_usd | 25635 | 26910 |
+| 30728 | 2011 Ford E150 Van FFV | msrp_max_usd | 26175 | 27385 |
+| 30770 | 2011 Toyota Sequoia 2WD | msrp_max_usd | 58080 | 40930 |
+| 30771 | 2011 Toyota Sequoia 2WD | msrp_min_usd | 40930 | 41555 |
+| 30786 | 2011 Land Rover LR2 | msrp_max_usd | 36550 | 35700 |
+| 30786 | 2011 Land Rover LR2 | msrp_min_usd | 36550 | 35700 |
+| 30804 | 2011 Mercedes-Benz GL550 4matic | msrp_max_usd | 85325 | 84450 |
+| 30804 | 2011 Mercedes-Benz GL550 4matic | msrp_min_usd | 85325 | 84450 |
+| 30811 | 2011 Mitsubishi Outlander 4WD | msrp_max_usd | 28605 | 27795 |
+| 30811 | 2011 Mitsubishi Outlander 4WD | msrp_min_usd | 25305 | 27795 |
+| 30819 | 2011 Subaru Forester AWD | msrp_max_usd | 29995 | 27995 |
+| 30820 | 2011 Subaru Forester AWD | msrp_min_usd | 21695 | 26995 |
+| 30823 | 2011 Toyota RAV4 4WD | msrp_max_usd | 29595 | 26855 |
+| 30823 | 2011 Toyota RAV4 4WD | msrp_min_usd | 24685 | 23875 |
+| 30825 | 2011 Toyota RAV4 4WD | msrp_max_usd | 29595 | 28785 |
+| 30825 | 2011 Toyota RAV4 4WD | msrp_min_usd | 24685 | 25910 |
 | 30836 | 2011 Infiniti G37 Coupe | msrp_max_usd | 51695 | 48900 |
 | 30836 | 2011 Infiniti G37 Coupe | msrp_min_usd | 36695 | 43350 |
+| 30837 | 2011 Infiniti G37 Coupe | msrp_max_usd | 51695 | 50800 |
+| 30837 | 2011 Infiniti G37 Coupe | msrp_min_usd | 36695 | 37150 |
 | 30838 | 2011 Infiniti G37x Coupe | msrp_max_usd | 45645 | 40250 |
 | 30838 | 2011 Infiniti G37x Coupe | msrp_min_usd | 38295 | 40250 |
+| 30843 | 2011 Honda Insight | msrp_max_usd | 18200 | 23265 |
+| 30844 | 2011 Honda Insight | msrp_max_usd | 18200 | 23265 |
 | 30851 | 2011 Infiniti G25 | msrp_max_usd | 30995 | 33400 |
 | 30851 | 2011 Infiniti G25 | msrp_min_usd | 30995 | 32000 |
 | 30852 | 2011 Infiniti G25x | msrp_max_usd | 35895 | 35000 |
 | 30852 | 2011 Infiniti G25x | msrp_min_usd | 35895 | 35000 |
+| 30853 | 2011 Kia Optima | msrp_max_usd | 25995 | 22495 |
 | 30856 | 2011 Lexus LS 460 | msrp_max_usd | 71775 | 67130 |
 | 30857 | 2011 Lexus LS 460 AWD | msrp_max_usd | 74080 | 68535 |
 | 30858 | 2011 Lexus LS 460 L | msrp_min_usd | 67130 | 71775 |
 | 30859 | 2011 Lexus LS 460 L AWD | msrp_min_usd | 68535 | 74080 |
+| 30866 | 2011 Dodge Caliber | msrp_max_usd | 20585 | 18585 |
+| 30870 | 2011 Toyota Matrix | msrp_max_usd | 20755 | 19685 |
+| 30874 | 2011 Toyota Matrix | msrp_min_usd | 19685 | 20755 |
+| 30883 | 2011 Honda Odyssey | msrp_min_usd | 28075 | 41030 |
+| 30884 | 2011 Honda Odyssey | msrp_max_usd | 43525 | 36725 |
+| 30887 | 2011 Infiniti FX35 RWD | msrp_max_usd | 43495 | 42600 |
+| 30887 | 2011 Infiniti FX35 RWD | msrp_min_usd | 43495 | 42600 |
+| 30894 | 2011 Mazda CX-7 2WD | msrp_min_usd | 21990 | 26255 |
+| 30895 | 2011 Mazda CX-7 2WD | msrp_max_usd | 31640 | 26390 |
+| 30904 | 2011 Infiniti FX35 AWD | msrp_max_usd | 44945 | 44050 |
+| 30904 | 2011 Infiniti FX35 AWD | msrp_min_usd | 44945 | 44050 |
+| 30905 | 2011 Infiniti FX50 AWD | msrp_max_usd | 58495 | 57600 |
+| 30905 | 2011 Infiniti FX50 AWD | msrp_min_usd | 58495 | 57600 |
+| 30932 | 2011 Porsche 911 GTS | msrp_max_usd | 104050 | 103100 |
+| 30932 | 2011 Porsche 911 GTS | msrp_min_usd | 104050 | 103100 |
 | 30934 | 2011 Porsche 911 GTS Cabriolet | msrp_min_usd | 88800 | 112900 |
+| 30937 | 2011 Kia Forte | msrp_max_usd | 18395 | 16895 |
+| 30938 | 2011 Kia Forte | msrp_max_usd | 19395 | 17895 |
+| 30940 | 2011 Kia Optima | msrp_min_usd | 20495 | 24495 |
+| 30944 | 2011 Dodge Caliber | msrp_min_usd | 17380 | 20585 |
 | 30945 | 2011 Infiniti EX35 | msrp_max_usd | 38295 | 37400 |
 | 30945 | 2011 Infiniti EX35 | msrp_min_usd | 36095 | 35200 |
+| 30946 | 2011 Infiniti EX35 AWD | msrp_max_usd | 39695 | 38800 |
+| 30946 | 2011 Infiniti EX35 AWD | msrp_min_usd | 37495 | 36600 |
+| 30981 | 2011 Nissan 370Z | msrp_max_usd | 43500 | 37450 |
+| 30983 | 2011 Nissan 370Z Roadster | msrp_max_usd | 44260 | 43500 |
+| 30983 | 2011 Nissan 370Z Roadster | msrp_min_usd | 38960 | 39500 |
 | 30985 | 2011 Infiniti G37 Convertible | msrp_max_usd | 58895 | 58000 |
 | 30985 | 2011 Infiniti G37 Convertible | msrp_min_usd | 46645 | 45750 |
 | 30986 | 2011 Infiniti G37 Convertible | msrp_max_usd | 58895 | 50200 |
 | 30986 | 2011 Infiniti G37 Convertible | msrp_min_usd | 46645 | 50200 |
+| 30989 | 2011 Chevrolet Cruze Eco | msrp_max_usd | 19175 | 18425 |
+| 30989 | 2011 Chevrolet Cruze Eco | msrp_min_usd | 19175 | 18425 |
+| 30998 | 2011 Kia Forte Koup | msrp_max_usd | 20090 | 17995 |
+| 30998 | 2011 Kia Forte Koup | msrp_min_usd | 17690 | 17995 |
+| 30999 | 2011 Kia Forte Koup | msrp_max_usd | 20090 | 16995 |
+| 30999 | 2011 Kia Forte Koup | msrp_min_usd | 17690 | 16995 |
+| 31000 | 2011 Kia Forte Koup | msrp_min_usd | 18895 | 19395 |
+| 31010 | 2011 Chrysler 200 | msrp_max_usd | 28545 | 19245 |
+| 31011 | 2011 Chrysler 200 | msrp_max_usd | 28545 | 23945 |
+| 31011 | 2011 Chrysler 200 | msrp_min_usd | 19245 | 21245 |
+| 31024 | 2011 Mercedes-Benz S400 Hybrid | msrp_max_usd | 91875 | 91000 |
+| 31024 | 2011 Mercedes-Benz S400 Hybrid | msrp_min_usd | 91875 | 91000 |
+| 31025 | 2011 Cadillac CTS Wagon | msrp_max_usd | 50140 | 62360 |
+| 31025 | 2011 Cadillac CTS Wagon | msrp_min_usd | 39340 | 62360 |
 | 31067 | 2011 Mercedes-Benz CL600 | msrp_max_usd | 209300 | 157000 |
 | 31069 | 2011 Mercedes-Benz CL65 AMG | msrp_min_usd | 157000 | 209300 |
 | 31071 | 2011 Mercedes-Benz S600 | msrp_max_usd | 209000 | 158050 |
+| 31072 | 2011 Mercedes-Benz S63 AMG | msrp_max_usd | 93000 | 138000 |
+| 31072 | 2011 Mercedes-Benz S63 AMG | msrp_min_usd | 93000 | 138000 |
 | 31073 | 2011 Mercedes-Benz S65 AMG | msrp_min_usd | 158050 | 209000 |
+| 31077 | 2011 Kia Forte | msrp_min_usd | 15995 | 18895 |
+| 31078 | 2011 Kia Forte | msrp_min_usd | 14995 | 18395 |
+| 31094 | 2012 Porsche Boxster S | msrp_max_usd | 65200 | 58600 |
 | 31096 | 2012 Porsche Boxster Spyder | msrp_max_usd | 65200 | 61800 |
 | 31096 | 2012 Porsche Boxster Spyder | msrp_min_usd | 48100 | 61800 |
 | 31100 | 2012 Porsche Cayman R | msrp_max_usd | 67500 | 66300 |
 | 31100 | 2012 Porsche Cayman R | msrp_min_usd | 51900 | 66300 |
+| 31102 | 2012 Porsche Cayman S | msrp_max_usd | 67500 | 62100 |
+| 31114 | 2012 Porsche 911 Carrera | msrp_max_usd | 103100 | 79000 |
+| 31128 | 2012 Porsche 911 Carrera Cabriolet | msrp_max_usd | 103100 | 90100 |
+| 31130 | 2012 Porsche 911 Carrera S | msrp_max_usd | 96400 | 91900 |
+| 31130 | 2012 Porsche 911 Carrera S | msrp_min_usd | 91900 | 79000 |
 | 31132 | 2012 Porsche 911 Carrera S Cabriolet | msrp_max_usd | 112900 | 103000 |
+| 31134 | 2012 Porsche 911 GTS | msrp_min_usd | 103100 | 81300 |
 | 31136 | 2012 Porsche 911 GTS Cabriolet | msrp_min_usd | 90100 | 91300 |
 | 31155 | 2012 BMW 128i | msrp_max_usd | 44100 | 36900 |
 | 31159 | 2012 BMW 135i Convertible | msrp_min_usd | 36900 | 44100 |
+| 31187 | 2012 Honda Civic | msrp_max_usd | 24055 | 19855 |
+| 31188 | 2012 Honda Civic | msrp_min_usd | 15755 | 22355 |
 | 31228 | 2012 BMW 740i | msrp_max_usd | 75500 | 71000 |
 | 31229 | 2012 BMW 740Li | msrp_min_usd | 71000 | 75500 |
 | 31231 | 2012 BMW 750i xDrive | msrp_max_usd | 91200 | 87300 |
@@ -431,10 +629,41 @@ None.
 | 31235 | 2012 BMW Alpina B7 LWB xDrive | msrp_min_usd | 125600 | 129500 |
 | 31236 | 2012 BMW Alpina B7 SWB | msrp_max_usd | 126500 | 122600 |
 | 31237 | 2012 BMW Alpina B7 SWB xDrive | msrp_max_usd | 129500 | 125600 |
+| 31291 | 2012 Kia Sorento 2WD | msrp_max_usd | 25950 | 23150 |
+| 31308 | 2012 Kia Sorento 4WD | msrp_max_usd | 34850 | 25350 |
 | 31324 | 2012 Aston Martin V8 Vantage S | msrp_max_usd | 150870 | 136300 |
 | 31324 | 2012 Aston Martin V8 Vantage S | msrp_min_usd | 122320 | 136300 |
+| 31326 | 2012 Chevrolet Corvette | msrp_max_usd | 111600 | 59600 |
+| 31327 | 2012 Chevrolet Corvette | msrp_min_usd | 49600 | 111600 |
+| 31328 | 2012 Chevrolet Corvette | msrp_min_usd | 49600 | 75600 |
+| 31354 | 2012 Saab 9-3 Sport Sedan | msrp_min_usd | 28900 | 30250 |
+| 31364 | 2012 Buick LaCrosse eAssist | msrp_max_usd | 32440 | 33450 |
+| 31364 | 2012 Buick LaCrosse eAssist | msrp_min_usd | 29960 | 30170 |
+| 31367 | 2012 Cadillac CTS | msrp_max_usd | 48290 | 63215 |
+| 31367 | 2012 Cadillac CTS | msrp_min_usd | 35915 | 63215 |
+| 31369 | 2012 Cadillac CTS AWD | msrp_max_usd | 50190 | 42250 |
+| 31372 | 2012 Chevrolet Cruze | msrp_min_usd | 16800 | 18555 |
+| 31373 | 2012 Chevrolet Cruze | msrp_max_usd | 20685 | 16800 |
+| 31378 | 2012 Chrysler 200 | msrp_max_usd | 26955 | 18995 |
+| 31379 | 2012 Chrysler 200 | msrp_max_usd | 26955 | 24685 |
+| 31379 | 2012 Chrysler 200 | msrp_min_usd | 18995 | 21565 |
+| 31382 | 2012 Dodge Avenger | msrp_max_usd | 21495 | 18995 |
+| 31383 | 2012 Dodge Avenger | msrp_min_usd | 18995 | 21495 |
+| 31397 | 2012 Nissan Sentra | msrp_max_usd | 20490 | 19760 |
+| 31398 | 2012 Nissan Sentra | msrp_max_usd | 20990 | 16430 |
+| 31399 | 2012 Nissan Sentra | msrp_min_usd | 17610 | 20490 |
+| 31400 | 2012 Nissan Sentra | msrp_min_usd | 16430 | 20990 |
+| 31409 | 2012 Hyundai Sonata | msrp_min_usd | 20795 | 24745 |
+| 31410 | 2012 Hyundai Sonata | msrp_max_usd | 28195 | 26445 |
 | 31413 | 2012 Rolls-Royce Phantom | msrp_max_usd | 450000 | 380000 |
 | 31414 | 2012 Rolls-Royce Phantom EWB | msrp_min_usd | 380000 | 450000 |
+| 31415 | 2012 Cadillac CTS Wagon | msrp_min_usd | 39015 | 44190 |
+| 31417 | 2012 Cadillac CTS Wagon | msrp_max_usd | 49750 | 63215 |
+| 31417 | 2012 Cadillac CTS Wagon | msrp_min_usd | 39015 | 63215 |
+| 31421 | 2012 Saab 9-3 SportCombi | msrp_min_usd | 29830 | 31180 |
+| 31422 | 2012 Saab 9-3 SportCombi | msrp_max_usd | 31180 | 29830 |
+| 31429 | 2012 Chevrolet Colorado 4WD | msrp_max_usd | 30320 | 29480 |
+| 31429 | 2012 Chevrolet Colorado 4WD | msrp_min_usd | 28460 | 29480 |
 | 31435 | 2012 Chevrolet Silverado C15 2WD | msrp_min_usd | 22195 | 28380 |
 | 31437 | 2012 Chevrolet Silverado C15 2WD | msrp_max_usd | 39290 | 26340 |
 | 31438 | 2012 Chevrolet Silverado C15 2WD | msrp_max_usd | 39290 | 32770 |
@@ -446,45 +675,162 @@ None.
 | 31446 | 2012 GMC Sierra C15 2WD | msrp_max_usd | 45460 | 33140 |
 | 31446 | 2012 GMC Sierra C15 2WD | msrp_min_usd | 22195 | 27965 |
 | 31447 | 2012 Chevrolet Silverado K15 4WD | msrp_min_usd | 25635 | 31530 |
+| 31449 | 2012 Chevrolet Silverado K15 4WD | msrp_max_usd | 42440 | 25935 |
 | 31450 | 2012 Chevrolet Silverado K15 4WD | msrp_max_usd | 42440 | 35970 |
 | 31450 | 2012 Chevrolet Silverado K15 4WD | msrp_min_usd | 25635 | 30420 |
 | 31452 | 2012 GMC Sierra K15 4WD | msrp_max_usd | 48610 | 42940 |
 | 31452 | 2012 GMC Sierra K15 4WD | msrp_min_usd | 25635 | 31530 |
+| 31454 | 2012 GMC Sierra K15 4WD | msrp_max_usd | 48610 | 25935 |
 | 31455 | 2012 GMC Sierra K15 4WD | msrp_max_usd | 48610 | 36380 |
 | 31455 | 2012 GMC Sierra K15 4WD | msrp_min_usd | 25635 | 30420 |
+| 31519 | 2012 Hyundai Santa Fe 4WD | msrp_min_usd | 24925 | 26825 |
+| 31545 | 2011 Saab 9-3 Convertible | msrp_max_usd | 45905 | 45080 |
+| 31545 | 2011 Saab 9-3 Convertible | msrp_min_usd | 40815 | 45080 |
+| 31549 | 2011 Saab 9-3 SportCombi | msrp_max_usd | 37845 | 45080 |
+| 31549 | 2011 Saab 9-3 SportCombi | msrp_min_usd | 31155 | 37020 |
+| 31553 | 2011 Saab 9-4X AWD | msrp_min_usd | 35875 | 48010 |
+| 31554 | 2011 Saab 9-4X AWD | msrp_max_usd | 48010 | 40245 |
+| 31562 | 2012 Mazda MX-5 | msrp_max_usd | 31675 | 23470 |
+| 31563 | 2012 Mazda MX-5 | msrp_max_usd | 31675 | 31225 |
+| 31563 | 2012 Mazda MX-5 | msrp_min_usd | 23470 | 25830 |
+| 31564 | 2012 Mazda MX-5 | msrp_min_usd | 23470 | 25730 |
+| 31570 | 2012 Mazda 3 | msrp_min_usd | 15200 | 21300 |
+| 31571 | 2012 Mazda 3 | msrp_min_usd | 17695 | 22100 |
+| 31573 | 2012 Saab 9-3 Convertible | msrp_min_usd | 39490 | 40840 |
 | 31584 | 2012 Mazda Speed 3 | msrp_max_usd | 16845 | 24000 |
 | 31584 | 2012 Mazda Speed 3 | msrp_min_usd | 16845 | 24000 |
+| 31591 | 2012 Cadillac CTS Wagon | msrp_max_usd | 49750 | 42150 |
 | 31640 | 2012 MINI Cooper Convertible | msrp_max_usd | 27950 | 24950 |
 | 31644 | 2012 MINI Cooper S Convertible | msrp_min_usd | 24950 | 27950 |
+| 31664 | 2012 Mercedes-Benz C63 AMG Coupe | msrp_max_usd | 105000 | 61430 |
+| 31687 | 2012 Kia Forte Koup | msrp_max_usd | 19600 | 18200 |
+| 31687 | 2012 Kia Forte Koup | msrp_min_usd | 17200 | 18200 |
+| 31688 | 2012 Kia Forte Koup | msrp_max_usd | 19600 | 17200 |
+| 31689 | 2012 Kia Forte Koup | msrp_min_usd | 19100 | 19600 |
+| 31694 | 2012 Mazda 3 | msrp_max_usd | 23400 | 18100 |
+| 31695 | 2012 Mazda 3 | msrp_max_usd | 24200 | 18950 |
+| 31702 | 2012 Mercedes-Benz C63 AMG | msrp_max_usd | 105000 | 61430 |
 | 31704 | 2012 Mercedes-Benz CL600 | msrp_max_usd | 211000 | 158700 |
 | 31706 | 2012 Mercedes-Benz CL65 AMG | msrp_min_usd | 158700 | 211000 |
+| 31715 | 2012 Nissan Versa | msrp_min_usd | 13120 | 18590 |
+| 31716 | 2012 Nissan Versa | msrp_max_usd | 18590 | 15870 |
+| 31716 | 2012 Nissan Versa | msrp_min_usd | 13120 | 15870 |
+| 31717 | 2012 Nissan Versa | msrp_min_usd | 10990 | 14670 |
+| 31718 | 2012 Nissan Versa | msrp_max_usd | 18590 | 15990 |
+| 31719 | 2012 Nissan Versa | msrp_max_usd | 14670 | 10990 |
+| 31720 | 2012 Subaru Impreza AWD | msrp_max_usd | 37445 | 20595 |
+| 31722 | 2012 Subaru Impreza AWD | msrp_min_usd | 17495 | 17995 |
+| 31723 | 2012 Subaru Impreza AWD | msrp_min_usd | 17495 | 17995 |
+| 31727 | 2012 Suzuki SX4 Sport | msrp_max_usd | 18199 | 18499 |
+| 31727 | 2012 Suzuki SX4 Sport | msrp_min_usd | 18199 | 17999 |
 | 31728 | 2012 Suzuki Kizashi S | msrp_max_usd | 26199 | 20999 |
 | 31729 | 2012 Suzuki Kizashi | msrp_min_usd | 20999 | 22299 |
-| 31732 | 2012 Suzuki Kizashi S AWD | msrp_max_usd | 27549 | 22349 |
+| 31730 | 2012 Suzuki Kizashi S | msrp_max_usd | 25099 | 18999 |
+| 31730 | 2012 Suzuki Kizashi S | msrp_min_usd | 22249 | 18999 |
+| 31731 | 2012 Suzuki Kizashi | msrp_min_usd | 18999 | 22249 |
 | 31733 | 2012 Suzuki Kizashi AWD | msrp_min_usd | 22349 | 23649 |
+| 31750 | 2012 Kia Forte | msrp_max_usd | 19600 | 18100 |
+| 31751 | 2012 Kia Forte | msrp_max_usd | 18600 | 15200 |
+| 31753 | 2012 Kia Forte | msrp_min_usd | 16200 | 19100 |
+| 31754 | 2012 Kia Forte | msrp_min_usd | 15200 | 18600 |
+| 31755 | 2012 Kia Optima | msrp_min_usd | 21000 | 25100 |
+| 31756 | 2012 Kia Optima | msrp_max_usd | 26500 | 23200 |
+| 31761 | 2012 Subaru Legacy AWD | msrp_max_usd | 31595 | 21295 |
+| 31763 | 2012 Subaru Legacy AWD | msrp_min_usd | 19995 | 31595 |
+| 31786 | 2012 Ford Taurus AWD | msrp_min_usd | 29605 | 38155 |
+| 31787 | 2012 Honda Accord | msrp_max_usd | 24755 | 24405 |
+| 31789 | 2012 Honda Accord | msrp_max_usd | 32030 | 31930 |
+| 31794 | 2012 Lincoln MKS AWD | msrp_max_usd | 48390 | 43390 |
+| 31796 | 2012 Lincoln MKS AWD | msrp_min_usd | 43390 | 48390 |
+| 31800 | 2012 Mercedes-Benz S600 | msrp_max_usd | 210900 | 159500 |
 | 31809 | 2012 Porsche Panamera Turbo | msrp_max_usd | 173200 | 136700 |
+| 31834 | 2012 Suzuki SX4 | msrp_min_usd | 13699 | 16799 |
+| 31835 | 2012 Suzuki SX4 | msrp_min_usd | 17399 | 17999 |
+| 31866 | 2012 Toyota Tundra 4WD | msrp_max_usd | 43595 | 33385 |
+| 31866 | 2012 Toyota Tundra 4WD | msrp_min_usd | 30350 | 30560 |
 | 31890 | 2012 GMC Savana 3500 2WD (Passenger) | msrp_max_usd | 46940 | 34000 |
+| 31895 | 2012 Honda Odyssey | msrp_max_usd | 43825 | 37025 |
+| 31896 | 2012 Honda Odyssey | msrp_min_usd | 28375 | 41330 |
 | 31902 | 2012 Chevrolet Captiva FWD | msrp_max_usd | 32874 | 24505 |
 | 31902 | 2012 Chevrolet Captiva FWD | msrp_min_usd | 26487 | 23435 |
+| 31907 | 2012 Ford Edge FWD | msrp_max_usd | 37110 | 34935 |
+| 31908 | 2012 Ford Edge FWD | msrp_min_usd | 27770 | 37110 |
 | 31911 | 2012 GMC Yukon 1500 Hybrid 2WD | msrp_max_usd | 52470 | 60285 |
+| 31920 | 2012 Jeep Compass 2WD | msrp_min_usd | 21695 | 24295 |
+| 31922 | 2012 Jeep Compass 2WD | msrp_max_usd | 24295 | 21695 |
+| 31953 | 2012 Ford Edge AWD | msrp_min_usd | 29620 | 38960 |
+| 31954 | 2012 Ford Edge AWD | msrp_max_usd | 38960 | 36785 |
+| 31980 | 2012 Mitsubishi Outlander 4WD | msrp_min_usd | 24845 | 27895 |
+| 31989 | 2012 Subaru Forester AWD | msrp_max_usd | 29895 | 28195 |
+| 31990 | 2012 Subaru Forester AWD | msrp_min_usd | 21795 | 27095 |
+| 32011 | 2012 Honda CR-Z | msrp_max_usd | 23705 | 23055 |
+| 32012 | 2012 Honda CR-Z | msrp_min_usd | 19695 | 20345 |
+| 32014 | 2012 Nissan 370Z | msrp_max_usd | 44500 | 38280 |
 | 32020 | 2012 BMW 328i Coupe | msrp_max_usd | 45100 | 38700 |
 | 32026 | 2012 BMW 335i Coupe | msrp_min_usd | 38700 | 45100 |
 | 32036 | 2012 Infiniti G37 Convertible | msrp_max_usd | 51300 | 46650 |
 | 32037 | 2012 Infiniti G37 Convertible | msrp_min_usd | 46650 | 51300 |
 | 32038 | 2012 Infiniti G37 Coupe | msrp_max_usd | 44200 | 49800 |
 | 32038 | 2012 Infiniti G37 Coupe | msrp_min_usd | 37800 | 44200 |
+| 32039 | 2012 Infiniti G37 Coupe | msrp_max_usd | 44200 | 51700 |
+| 32057 | 2012 Mazda 3 DI 4-Door | msrp_min_usd | 20150 | 19550 |
+| 32058 | 2012 Mitsubishi Lancer | msrp_max_usd | 19845 | 16995 |
+| 32059 | 2012 Mitsubishi Lancer | msrp_max_usd | 20845 | 17895 |
+| 32060 | 2012 Mitsubishi Lancer | msrp_min_usd | 15695 | 19845 |
+| 32061 | 2012 Mitsubishi Lancer | msrp_min_usd | 17895 | 20845 |
+| 32062 | 2012 Mitsubishi Lancer | msrp_min_usd | 20195 | 27995 |
+| 32063 | 2012 Mitsubishi Lancer AWD | msrp_max_usd | 27995 | 20195 |
+| 32073 | 2012 BMW ActiveHybrid 7 | msrp_max_usd | 97000 | 101000 |
 | 32075 | 2012 Infiniti G37 | msrp_max_usd | 45450 | 41500 |
 | 32075 | 2012 Infiniti G37 | msrp_min_usd | 36900 | 41500 |
 | 32080 | 2012 Lexus LS 460 | msrp_max_usd | 73175 | 67630 |
 | 32081 | 2012 Lexus LS 460 AWD | msrp_max_usd | 75480 | 69935 |
 | 32082 | 2012 Lexus LS 460 L | msrp_min_usd | 67630 | 73175 |
 | 32083 | 2012 Lexus LS 460 L AWD | msrp_min_usd | 69935 | 75480 |
+| 32089 | 2012 Mercedes-Benz E350 4matic | msrp_max_usd | 52300 | 52990 |
+| 32092 | 2012 Toyota Camry Hybrid LE | msrp_max_usd | 27500 | 25990 |
+| 32092 | 2012 Toyota Camry Hybrid LE | msrp_min_usd | 27500 | 25990 |
 | 32100 | 2012 Rolls-Royce Ghost | msrp_max_usd | 290000 | 250000 |
 | 32101 | 2012 Rolls-Royce Ghost EWB | msrp_min_usd | 250000 | 290000 |
+| 32106 | 2012 Mitsubishi Lancer Sportback | msrp_max_usd | 21345 | 18395 |
+| 32107 | 2012 Mitsubishi Lancer Sportback | msrp_min_usd | 18395 | 21345 |
+| 32112 | 2012 Ford F150 Pickup 2WD | msrp_min_usd | 23500 | 49030 |
+| 32120 | 2012 Ford F150 Pickup 4WD | msrp_min_usd | 42975 | 52305 |
 | 32168 | 2012 Chevrolet Captiva FWD | msrp_max_usd | 26487 | 26585 |
 | 32168 | 2012 Chevrolet Captiva FWD | msrp_min_usd | 26487 | 26585 |
+| 32191 | 2012 Toyota Matrix | msrp_max_usd | 20755 | 19685 |
+| 32195 | 2012 Toyota Matrix | msrp_min_usd | 19685 | 20755 |
+| 32200 | 2012 Toyota RAV4 4WD | msrp_max_usd | 28650 | 26720 |
+| 32237 | 2013 Ford Edge FWD | msrp_max_usd | 37200 | 35100 |
+| 32238 | 2013 Ford Edge FWD | msrp_min_usd | 27700 | 37200 |
+| 32240 | 2013 Ford Edge AWD | msrp_max_usd | 39150 | 37050 |
+| 32241 | 2013 Ford Edge AWD | msrp_min_usd | 29650 | 39150 |
+| 32266 | 2013 Ford Flex AWD | msrp_max_usd | 43850 | 41150 |
+| 32267 | 2013 Ford Flex AWD | msrp_min_usd | 35250 | 43850 |
+| 32270 | 2013 Kia Sorento 2WD | msrp_max_usd | 26950 | 23150 |
+| 32274 | 2013 Kia Sorento 4WD | msrp_max_usd | 33400 | 25350 |
+| 32282 | 2012 Fiat 500 Abarth | msrp_max_usd | 18500 | 22000 |
+| 32295 | 2012 Mercedes-Benz C63 AMG Black Series Coupe | msrp_max_usd | 61430 | 105000 |
+| 32296 | 2012 Mercedes-Benz E350 4matic Coupe | msrp_max_usd | 52990 | 52300 |
+| 32296 | 2012 Mercedes-Benz E350 4matic Coupe | msrp_min_usd | 50490 | 52300 |
+| 32322 | 2011 Ferrari 599 GTB Fiorano | msrp_max_usd | 322980 | 410000 |
+| 32322 | 2011 Ferrari 599 GTB Fiorano | msrp_min_usd | 322980 | 320580 |
+| 32340 | 2013 Hyundai Sonata | msrp_min_usd | 21195 | 25095 |
+| 32341 | 2013 Hyundai Sonata | msrp_max_usd | 27595 | 25845 |
+| 32355 | 2013 Chevrolet Corvette | msrp_min_usd | 49600 | 111600 |
+| 32356 | 2013 Chevrolet Corvette | msrp_min_usd | 49600 | 75600 |
+| 32368 | 2013 Ford Escape FWD | msrp_min_usd | 22470 | 30370 |
+| 32369 | 2013 Ford Escape AWD | msrp_min_usd | 26820 | 32120 |
+| 32370 | 2013 Chevrolet Corvette | msrp_max_usd | 111600 | 59600 |
+| 32373 | 2013 Porsche Boxster | msrp_max_usd | 60900 | 49500 |
 | 32375 | 2013 Porsche 911 Carrera | msrp_max_usd | 110800 | 96200 |
 | 32377 | 2013 Porsche 911 Carrera Cabriolet | msrp_max_usd | 110800 | 96200 |
+| 32381 | 2013 Porsche 911 Carrera S Cabriolet | msrp_min_usd | 110800 | 84300 |
+| 32399 | 2013 Buick Regal eAssist | msrp_min_usd | 29015 | 32045 |
+| 32401 | 2013 Cadillac CTS | msrp_max_usd | 48290 | 63215 |
+| 32401 | 2013 Cadillac CTS | msrp_min_usd | 38905 | 63215 |
+| 32411 | 2013 Cadillac CTS Wagon | msrp_max_usd | 49750 | 63215 |
+| 32411 | 2013 Cadillac CTS Wagon | msrp_min_usd | 39205 | 63215 |
 | 32413 | 2013 Chevrolet Silverado C15 2WD | msrp_max_usd | 40235 | 27615 |
 | 32414 | 2013 Chevrolet Silverado C15 2WD | msrp_min_usd | 23590 | 29655 |
 | 32416 | 2013 Chevrolet Silverado C15 2WD | msrp_max_usd | 40235 | 34265 |
@@ -495,36 +841,109 @@ None.
 | 32421 | 2013 GMC Sierra C15 2WD | msrp_max_usd | 46430 | 34685 |
 | 32421 | 2013 GMC Sierra C15 2WD | msrp_min_usd | 23590 | 29610 |
 | 32422 | 2013 GMC Sierra C15 2WD | msrp_min_usd | 23590 | 46430 |
+| 32423 | 2013 Chevrolet Silverado K15 4WD | msrp_max_usd | 43385 | 27830 |
 | 32424 | 2013 Chevrolet Silverado K15 4WD | msrp_min_usd | 27530 | 32705 |
 | 32425 | 2013 Chevrolet Silverado K15 4WD | msrp_max_usd | 43385 | 37840 |
 | 32425 | 2013 Chevrolet Silverado K15 4WD | msrp_min_usd | 27530 | 31595 |
+| 32427 | 2013 GMC Sierra K15 4WD | msrp_max_usd | 44035 | 27830 |
 | 32428 | 2013 GMC Sierra K15 4WD | msrp_min_usd | 27530 | 32705 |
 | 32429 | 2013 GMC Sierra K15 4WD | msrp_max_usd | 44035 | 38325 |
 | 32429 | 2013 GMC Sierra K15 4WD | msrp_min_usd | 27530 | 31595 |
+| 32457 | 2013 Ford Escape AWD | msrp_max_usd | 32120 | 29920 |
+| 32464 | 2013 Subaru Forester AWD | msrp_max_usd | 29995 | 28395 |
+| 32465 | 2013 Subaru Forester AWD | msrp_min_usd | 22495 | 27295 |
 | 32486 | 2013 Infiniti G37 Convertible | msrp_max_usd | 61450 | 52750 |
 | 32486 | 2013 Infiniti G37 Convertible | msrp_min_usd | 47900 | 52750 |
 | 32487 | 2013 Infiniti G37 Coupe | msrp_max_usd | 53100 | 51200 |
 | 32487 | 2013 Infiniti G37 Coupe | msrp_min_usd | 40400 | 45500 |
+| 32539 | 2013 Cadillac CTS | msrp_min_usd | 39095 | 43340 |
+| 32540 | 2013 Chevrolet Cruze Eco | msrp_max_usd | 23550 | 20875 |
+| 32540 | 2013 Chevrolet Cruze Eco | msrp_min_usd | 18810 | 20875 |
+| 32541 | 2013 Chevrolet Cruze | msrp_min_usd | 17130 | 18560 |
+| 32542 | 2013 Chevrolet Cruze Eco | msrp_max_usd | 20875 | 19680 |
+| 32543 | 2013 Chevrolet Cruze | msrp_min_usd | 18225 | 18810 |
+| 32544 | 2013 Chevrolet Cruze | msrp_max_usd | 21040 | 17130 |
+| 32545 | 2013 Chevrolet Cruze | msrp_max_usd | 23550 | 18225 |
 | 32548 | 2013 Subaru Impreza Wagon AWD | msrp_max_usd | 22995 | 29295 |
 | 32548 | 2013 Subaru Impreza Wagon AWD | msrp_min_usd | 18395 | 25795 |
-| 32549 | 2013 Subaru Impreza Wagon AWD | msrp_max_usd | 22995 | 37645 |
-| 32549 | 2013 Subaru Impreza Wagon AWD | msrp_min_usd | 18395 | 34295 |
+| 32549 | 2013 Subaru Impreza Wagon AWD | msrp_max_usd | 22995 | 36295 |
+| 32549 | 2013 Subaru Impreza Wagon AWD | msrp_min_usd | 18395 | 36295 |
+| 32575 | 2013 Chevrolet Sonic | msrp_max_usd | 20185 | 17850 |
 | 32576 | 2013 Chevrolet Sonic | msrp_max_usd | 21470 | 19185 |
+| 32581 | 2013 Kia Forte Koup | msrp_max_usd | 19800 | 18400 |
+| 32581 | 2013 Kia Forte Koup | msrp_min_usd | 17400 | 18400 |
+| 32582 | 2013 Kia Forte Koup | msrp_max_usd | 19800 | 17400 |
+| 32583 | 2013 Kia Forte Koup | msrp_min_usd | 19300 | 19800 |
+| 32597 | 2013 Cadillac CTS AWD | msrp_max_usd | 50190 | 40920 |
+| 32603 | 2013 Kia Optima | msrp_min_usd | 21350 | 26800 |
+| 32604 | 2013 Kia Optima | msrp_max_usd | 26800 | 23650 |
+| 32606 | 2013 Kia Forte | msrp_max_usd | 19800 | 18300 |
+| 32607 | 2013 Kia Forte | msrp_max_usd | 18800 | 15400 |
+| 32609 | 2013 Kia Forte | msrp_min_usd | 16400 | 19300 |
+| 32610 | 2013 Kia Forte | msrp_min_usd | 15400 | 18800 |
 | 32646 | 2013 GMC Yukon 1500 Hybrid 2WD | msrp_max_usd | 54145 | 61960 |
 | 32652 | 2013 GMC Yukon Denali 1500 Hybrid 4WD | msrp_min_usd | 61960 | 64805 |
+| 32661 | 2013 Mazda MX-5 | msrp_max_usd | 30350 | 23720 |
+| 32662 | 2013 Mazda MX-5 | msrp_max_usd | 30350 | 29250 |
+| 32662 | 2013 Mazda MX-5 | msrp_min_usd | 23720 | 26705 |
+| 32663 | 2013 Mazda MX-5 | msrp_min_usd | 23720 | 25980 |
+| 32666 | 2013 Nissan 370Z | msrp_max_usd | 45470 | 39120 |
+| 32667 | 2013 Nissan 370Z | msrp_max_usd | 44170 | 43020 |
+| 32690 | 2013 Cadillac ATS | msrp_max_usd | 44895 | 37590 |
+| 32691 | 2013 Chevrolet Sonic | msrp_max_usd | 20185 | 17850 |
 | 32692 | 2013 Chevrolet Sonic | msrp_max_usd | 21470 | 19185 |
+| 32703 | 2013 Audi A6 quattro | msrp_min_usd | 44400 | 50400 |
+| 32708 | 2013 Chevrolet Sonic 5 | msrp_max_usd | 21470 | 17850 |
+| 32708 | 2013 Chevrolet Sonic 5 | msrp_min_usd | 14785 | 14185 |
 | 32709 | 2013 Chevrolet Sonic 5 | msrp_max_usd | 21470 | 19185 |
 | 32728 | 2013 Porsche Panamera Turbo | msrp_max_usd | 175300 | 138650 |
+| 32770 | 2013 Mercedes-Benz C63 AMG Black Series Coupe | msrp_max_usd | 59800 | 62330 |
+| 32770 | 2013 Mercedes-Benz C63 AMG Black Series Coupe | msrp_min_usd | 59800 | 62330 |
 | 32783 | 2013 Mercedes-Benz CL600 | msrp_max_usd | 213200 | 160300 |
+| 32788 | 2013 Mercedes-Benz E350 | msrp_max_usd | 51120 | 51000 |
+| 32796 | 2013 Mercedes-Benz S600 | msrp_max_usd | 212000 | 160300 |
 | 32799 | 2013 Rolls-Royce Phantom | msrp_max_usd | 470295 | 398970 |
 | 32800 | 2013 Rolls-Royce Phantom EWB | msrp_min_usd | 398970 | 470295 |
-| 32877 | 2013 MINI Cooper S | msrp_max_usd | 35300 | 28150 |
-| 32879 | 2013 MINI Cooper S Convertible | msrp_max_usd | 35300 | 28150 |
+| 32822 | 2013 Jeep Compass 2WD | msrp_min_usd | 21795 | 24495 |
+| 32823 | 2013 Jeep Compass 2WD | msrp_max_usd | 24495 | 21795 |
+| 32873 | 2013 MINI Cooper | msrp_max_usd | 35300 | 19700 |
 | 32887 | 2013 BMW 135i Convertible | msrp_min_usd | 37200 | 44400 |
 | 32889 | 2013 BMW 335i Coupe | msrp_min_usd | 38700 | 45100 |
+| 32918 | 2013 Ford Focus FWD | msrp_max_usd | 24200 | 23700 |
+| 32918 | 2013 Ford Focus FWD | msrp_min_usd | 16200 | 23700 |
+| 32919 | 2013 Ford Focus FWD FFV | msrp_min_usd | 18200 | 23200 |
+| 32920 | 2013 Ford Focus FWD FFV | msrp_min_usd | 18200 | 23200 |
+| 32921 | 2013 Ford Focus FWD FFV | msrp_max_usd | 24200 | 19200 |
+| 32921 | 2013 Ford Focus FWD FFV | msrp_min_usd | 18200 | 16200 |
+| 32925 | 2013 Mazda 3 DI 4-Door | msrp_min_usd | 20850 | 19225 |
+| 32926 | 2013 Mazda 3 | msrp_max_usd | 24850 | 23300 |
+| 32927 | 2013 Mazda 3 | msrp_max_usd | 25650 | 17550 |
+| 32928 | 2013 Mazda 3 | msrp_min_usd | 16700 | 23300 |
+| 32929 | 2013 Mazda 3 | msrp_min_usd | 17550 | 25150 |
 | 32932 | 2013 Mercedes-Benz CL65 AMG | msrp_min_usd | 160300 | 213200 |
+| 32942 | 2013 Mitsubishi Lancer | msrp_max_usd | 19995 | 17095 |
+| 32943 | 2013 Mitsubishi Lancer | msrp_max_usd | 20995 | 17995 |
+| 32944 | 2013 Mitsubishi Lancer | msrp_min_usd | 15995 | 19995 |
+| 32945 | 2013 Mitsubishi Lancer | msrp_min_usd | 17995 | 20995 |
+| 32946 | 2013 Mitsubishi Lancer | msrp_min_usd | 20295 | 28095 |
+| 32947 | 2013 Mitsubishi Lancer AWD | msrp_max_usd | 28095 | 20295 |
+| 32970 | 2013 Chevrolet Malibu | msrp_max_usd | 29700 | 27365 |
+| 32972 | 2013 Chrysler 200 | msrp_max_usd | 27525 | 22565 |
+| 32972 | 2013 Chrysler 200 | msrp_min_usd | 19695 | 22565 |
+| 32973 | 2013 Chrysler 200 | msrp_max_usd | 27525 | 19695 |
+| 32980 | 2013 Dodge Avenger | msrp_min_usd | 19795 | 22595 |
+| 32981 | 2013 Dodge Avenger | msrp_max_usd | 22595 | 19795 |
+| 33011 | 2013 Mitsubishi Lancer Sportback | msrp_max_usd | 21495 | 18495 |
+| 33012 | 2013 Mitsubishi Lancer Sportback | msrp_min_usd | 18495 | 21495 |
+| 33017 | 2013 Ford Escape FWD | msrp_max_usd | 30370 | 28170 |
+| 33017 | 2013 Ford Escape FWD | msrp_min_usd | 22470 | 25070 |
+| 33027 | 2013 Fiat 500 | msrp_min_usd | 16195 | 19500 |
+| 33030 | 2013 Fiat 500 | msrp_max_usd | 26095 | 22500 |
 | 33032 | 2013 BMW 128i | msrp_max_usd | 44400 | 37200 |
+| 33051 | 2013 Suzuki SX4 | msrp_min_usd | 17849 | 18349 |
 | 33053 | 2013 BMW 328i Coupe | msrp_max_usd | 45100 | 38700 |
+| 33065 | 2013 Suzuki SX4 Sport | msrp_max_usd | 18349 | 18799 |
+| 33086 | 2013 Ford Fusion FWD | msrp_min_usd | 21900 | 30200 |
 | 33094 | 2013 BMW 740i | msrp_max_usd | 77600 | 73600 |
 | 33095 | 2013 BMW 740Li | msrp_min_usd | 73600 | 77600 |
 | 33097 | 2013 BMW 750i | msrp_max_usd | 90500 | 86800 |
@@ -537,126 +956,457 @@ None.
 | 33104 | 2013 BMW Alpina B7 LWB xDrive | msrp_min_usd | 131100 | 135000 |
 | 33106 | 2013 Rolls-Royce Ghost | msrp_max_usd | 296000 | 256650 |
 | 33107 | 2013 Rolls-Royce Ghost EWB | msrp_min_usd | 256650 | 296000 |
+| 33108 | 2013 Toyota Matrix | msrp_max_usd | 21455 | 20115 |
+| 33112 | 2013 Toyota Matrix | msrp_min_usd | 20115 | 21455 |
+| 33165 | 2013 Chevrolet Malibu | msrp_min_usd | 21760 | 26600 |
+| 33170 | 2013 Honda Accord | msrp_min_usd | 22480 | 24190 |
+| 33173 | 2013 Honda Accord | msrp_max_usd | 33430 | 32350 |
+| 33173 | 2013 Honda Accord | msrp_min_usd | 30070 | 30350 |
+| 33192 | 2013 Ram 1500 2WD | msrp_max_usd | 45085 | 33445 |
+| 33223 | 2013 Honda Odyssey | msrp_max_usd | 44025 | 37225 |
+| 33224 | 2013 Honda Odyssey | msrp_min_usd | 28675 | 41530 |
+| 33241 | 2013 Mitsubishi Outlander 4WD | msrp_min_usd | 25495 | 28595 |
+| 33269 | 2013 Honda Accord | msrp_max_usd | 30070 | 29995 |
+| 33270 | 2013 Infiniti G37 | msrp_max_usd | 37150 | 32950 |
 | 33271 | 2013 Infiniti G37 | msrp_min_usd | 32950 | 37150 |
+| 33314 | 2013 Cadillac ATS | msrp_min_usd | 33095 | 34900 |
+| 33316 | 2013 Chevrolet Sonic RS | msrp_max_usd | 22280 | 20185 |
+| 33316 | 2013 Chevrolet Sonic RS | msrp_min_usd | 20995 | 20185 |
 | 33317 | 2013 Chevrolet Sonic RS | msrp_min_usd | 15280 | 21470 |
 | 33320 | 2013 Lexus LS 460 | msrp_max_usd | 78290 | 71990 |
 | 33321 | 2013 Lexus LS 460 AWD | msrp_max_usd | 81775 | 74935 |
 | 33322 | 2013 Lexus LS 460 L | msrp_min_usd | 71990 | 78290 |
 | 33323 | 2013 Lexus LS 460 L AWD | msrp_min_usd | 74935 | 81775 |
+| 33325 | 2013 Jaguar XJ | msrp_min_usd | 81200 | 89600 |
+| 33348 | 2013 Toyota Avalon | msrp_min_usd | 30990 | 35500 |
+| 33374 | 2013 Toyota Camry Hybrid LE | msrp_max_usd | 27670 | 26140 |
+| 33374 | 2013 Toyota Camry Hybrid LE | msrp_min_usd | 27670 | 26140 |
+| 33376 | 2013 Toyota Avalon | msrp_max_usd | 39650 | 33195 |
+| 33379 | 2013 Ford Edge AWD | msrp_max_usd | 39150 | 37050 |
 | 33386 | 2013 Aston Martin V8 Vantage S | msrp_max_usd | 145200 | 130700 |
 | 33386 | 2013 Aston Martin V8 Vantage S | msrp_min_usd | 116700 | 130700 |
 | 33387 | 2013 Aston Martin V8 Vantage S | msrp_max_usd | 150900 | 136400 |
 | 33387 | 2013 Aston Martin V8 Vantage S | msrp_min_usd | 122400 | 136400 |
+| 33401 | 2014 Mazda CX-5 2WD | msrp_min_usd | 22795 | 24815 |
+| 33403 | 2014 Mazda CX-5 2WD | msrp_max_usd | 27820 | 22795 |
+| 33404 | 2014 Mazda CX-5 4WD | msrp_min_usd | 24045 | 26065 |
+| 33405 | 2014 Mazda CX-5 4WD | msrp_max_usd | 29070 | 24045 |
+| 33411 | 2014 Subaru Forester AWD | msrp_max_usd | 32995 | 29995 |
+| 33412 | 2014 Subaru Forester AWD | msrp_min_usd | 22995 | 27995 |
 | 33428 | 2013 Toyota RAV4 AWD | msrp_max_usd | 28410 | 25690 |
 | 33429 | 2013 Toyota RAV4 Limited AWD | msrp_min_usd | 24700 | 28410 |
+| 33438 | 2014 Kia Sorento 4WD | msrp_min_usd | 25900 | 27500 |
+| 33465 | 2013 Honda CR-Z | msrp_max_usd | 23805 | 23155 |
+| 33471 | 2013 Honda Civic | msrp_min_usd | 17965 | 22515 |
+| 33481 | 2014 BMW Z4 sDrive35i | msrp_max_usd | 56950 | 65800 |
+| 33481 | 2014 BMW Z4 sDrive35i | msrp_min_usd | 56950 | 65800 |
+| 33489 | 2014 Kia Forte | msrp_max_usd | 21900 | 21600 |
+| 33489 | 2014 Kia Forte | msrp_min_usd | 17500 | 19500 |
+| 33501 | 2013 Honda CR-Z | msrp_min_usd | 19975 | 20625 |
+| 33505 | 2013 Honda Civic | msrp_max_usd | 24215 | 20015 |
+| 33519 | 2014 Kia Forte | msrp_max_usd | 21900 | 21600 |
+| 33520 | 2014 Kia Forte | msrp_max_usd | 20900 | 15900 |
+| 33529 | 2013 Hyundai Sonata Hybrid | msrp_max_usd | 30550 | 25650 |
+| 33531 | 2013 Kia Optima Hybrid | msrp_max_usd | 31950 | 25900 |
+| 33531 | 2013 Kia Optima Hybrid | msrp_min_usd | 31950 | 25900 |
+| 33547 | 2014 BMW M6 Gran Coupe | msrp_max_usd | 111200 | 115000 |
+| 33547 | 2014 BMW M6 Gran Coupe | msrp_min_usd | 111200 | 115000 |
+| 33570 | 2014 Mitsubishi Lancer | msrp_max_usd | 20445 | 17195 |
+| 33571 | 2014 Mitsubishi Lancer | msrp_max_usd | 21445 | 18095 |
+| 33572 | 2014 Mitsubishi Lancer | msrp_min_usd | 17195 | 20445 |
+| 33573 | 2014 Mitsubishi Lancer | msrp_min_usd | 18095 | 21445 |
+| 33574 | 2014 Mitsubishi Lancer | msrp_min_usd | 20695 | 28395 |
+| 33575 | 2014 Mitsubishi Lancer AWD | msrp_max_usd | 28395 | 20695 |
+| 33586 | 2014 Mitsubishi Lancer Sportback | msrp_max_usd | 21945 | 18595 |
+| 33587 | 2014 Mitsubishi Lancer Sportback | msrp_min_usd | 18595 | 21945 |
+| 33595 | 2014 Mitsubishi Outlander 4WD | msrp_min_usd | 25795 | 27795 |
 | 33605 | 2014 Ford Fiesta FWD | msrp_max_usd | 21400 | 18800 |
 | 33626 | 2014 Porsche 911 Carrera S | msrp_max_usd | 124100 | 110800 |
+| 33628 | 2014 Porsche 911 Carrera S Cabriolet | msrp_min_usd | 110800 | 84300 |
+| 33642 | 2014 Cadillac ATS | msrp_max_usd | 45095 | 37095 |
+| 33643 | 2014 Cadillac ATS | msrp_min_usd | 33065 | 35095 |
+| 33663 | 2014 Chevrolet Cruze Eco | msrp_max_usd | 23805 | 21130 |
+| 33663 | 2014 Chevrolet Cruze Eco | msrp_min_usd | 19065 | 21130 |
+| 33664 | 2014 Chevrolet Cruze | msrp_min_usd | 18705 | 19065 |
+| 33665 | 2014 Chevrolet Cruze | msrp_max_usd | 21295 | 17520 |
+| 33666 | 2014 Chevrolet Cruze | msrp_max_usd | 23805 | 18705 |
+| 33668 | 2014 Mercedes-Benz E350 4matic | msrp_max_usd | 54400 | 54700 |
+| 33668 | 2014 Mercedes-Benz E350 4matic | msrp_min_usd | 54400 | 54700 |
 | 33687 | 2014 Chevrolet Silverado C15 2WD | msrp_min_usd | 25575 | 38660 |
 | 33688 | 2014 GMC Sierra C15 2WD | msrp_min_usd | 26075 | 39400 |
 | 33689 | 2014 Chevrolet Silverado K15 4WD | msrp_min_usd | 29515 | 41910 |
 | 33690 | 2014 GMC Sierra K15 4WD | msrp_min_usd | 30015 | 42650 |
+| 33720 | 2014 Ford Escape FWD | msrp_min_usd | 23100 | 25550 |
+| 33722 | 2014 Ford Escape FWD | msrp_max_usd | 29100 | 23100 |
+| 33801 | 2014 Buick Verano | msrp_min_usd | 23700 | 29065 |
+| 33802 | 2014 Buick Verano | msrp_max_usd | 29065 | 26900 |
+| 33803 | 2014 Cadillac ATS AWD | msrp_min_usd | 37095 | 43095 |
+| 33806 | 2014 Cadillac ATS | msrp_min_usd | 33065 | 41095 |
 | 33810 | 2014 Chevrolet Sonic | msrp_max_usd | 21610 | 19325 |
 | 33815 | 2014 Mercedes-Benz CLS63 AMG 4matic | msrp_max_usd | 106500 | 99500 |
 | 33816 | 2014 Mercedes-Benz CLS63 AMG S 4matic | msrp_min_usd | 99500 | 106500 |
+| 33843 | 2014 Chevrolet Malibu | msrp_min_usd | 22140 | 26750 |
 | 33845 | 2014 Chevrolet Sonic 5 | msrp_max_usd | 21610 | 19325 |
+| 33875 | 2014 Audi Q5 | msrp_max_usd | 54000 | 41200 |
+| 33908 | 2014 Mazda MX-5 | msrp_max_usd | 30550 | 23720 |
+| 33909 | 2014 Mazda MX-5 | msrp_max_usd | 30550 | 29450 |
+| 33909 | 2014 Mazda MX-5 | msrp_min_usd | 23720 | 26905 |
+| 33910 | 2014 Mazda MX-5 | msrp_min_usd | 23720 | 25980 |
 | 33920 | 2014 Chevrolet Sonic | msrp_max_usd | 20325 | 17990 |
+| 33926 | 2014 Volkswagen Beetle | msrp_min_usd | 21395 | 26095 |
+| 33936 | 2014 Chevrolet Sonic 5 | msrp_max_usd | 20325 | 17990 |
+| 33936 | 2014 Chevrolet Sonic 5 | msrp_min_usd | 19705 | 14170 |
+| 33941 | 2014 Mazda 3 5-Door | msrp_max_usd | 26495 | 23245 |
 | 33954 | 2014 Subaru Impreza Wagon AWD | msrp_max_usd | 37845 | 29495 |
 | 33954 | 2014 Subaru Impreza Wagon AWD | msrp_min_usd | 18395 | 25995 |
-| 33955 | 2014 Subaru Impreza Wagon AWD | msrp_min_usd | 18395 | 34495 |
+| 33955 | 2014 Subaru Impreza Wagon AWD | msrp_max_usd | 37845 | 36495 |
+| 33955 | 2014 Subaru Impreza Wagon AWD | msrp_min_usd | 18395 | 36495 |
+| 33988 | 2014 Nissan 370Z | msrp_max_usd | 45470 | 36570 |
+| 33989 | 2014 Nissan 370Z | msrp_max_usd | 44170 | 43020 |
+| 33993 | 2014 MINI Cooper S Convertible | msrp_max_usd | 28150 | 35300 |
+| 34001 | 2014 Ford Focus FWD | msrp_max_usd | 24065 | 24115 |
+| 34001 | 2014 Ford Focus FWD | msrp_min_usd | 16810 | 24115 |
+| 34004 | 2014 Ford Focus FWD FFV | msrp_max_usd | 24115 | 19115 |
+| 34004 | 2014 Ford Focus FWD FFV | msrp_min_usd | 16310 | 16810 |
+| 34033 | 2014 MINI Cooper Convertible | msrp_max_usd | 35300 | 25150 |
+| 34033 | 2014 MINI Cooper Convertible | msrp_min_usd | 28150 | 25150 |
+| 34051 | 2014 BMW 328d xDrive | msrp_max_usd | 40600 | 42950 |
 | 34054 | 2014 Chevrolet Sonic | msrp_max_usd | 20325 | 17990 |
 | 34055 | 2014 Chevrolet Sonic | msrp_max_usd | 21610 | 19325 |
 | 34057 | 2014 Chevrolet Sonic RS | msrp_min_usd | 15420 | 20990 |
 | 34065 | 2014 Mercedes-Benz CL600 | msrp_max_usd | 215500 | 162000 |
 | 34066 | 2014 Mercedes-Benz CL65 AMG | msrp_min_usd | 162000 | 215500 |
+| 34072 | 2014 BMW 528i | msrp_min_usd | 37300 | 49500 |
+| 34078 | 2014 Chevrolet Cruze | msrp_min_usd | 17520 | 18815 |
+| 34079 | 2014 Chevrolet Cruze Eco | msrp_max_usd | 21130 | 19935 |
 | 34083 | 2014 Chevrolet Sonic 5 RS | msrp_min_usd | 15420 | 20990 |
+| 34087 | 2014 Ford Fusion FWD | msrp_min_usd | 21970 | 30600 |
 | 34098 | 2014 BMW 740i | msrp_max_usd | 78000 | 74000 |
 | 34099 | 2014 BMW 740Li | msrp_min_usd | 74000 | 78000 |
+| 34102 | 2014 Cadillac CTS Wagon | msrp_min_usd | 42195 | 63600 |
+| 34106 | 2014 Chevrolet Silverado C15 2WD | msrp_max_usd | 44405 | 36550 |
+| 34107 | 2014 GMC Sierra C15 2WD | msrp_max_usd | 48615 | 37970 |
 | 34111 | 2014 Chevrolet Silverado K15 4WD | msrp_max_usd | 47680 | 40125 |
 | 34112 | 2014 GMC Sierra K15 4WD | msrp_max_usd | 51765 | 41940 |
+| 34147 | 2014 MINI Cooper Clubvan | msrp_max_usd | 35300 | 25150 |
+| 34147 | 2014 MINI Cooper Clubvan | msrp_min_usd | 28150 | 25150 |
 | 34198 | 2014 BMW 750i xDrive | msrp_max_usd | 94000 | 90300 |
 | 34199 | 2014 BMW 750Li xDrive | msrp_min_usd | 90300 | 94000 |
 | 34200 | 2014 BMW Alpina B7 SWB | msrp_max_usd | 132200 | 128300 |
 | 34201 | 2014 BMW Alpina B7 LWB | msrp_min_usd | 128300 | 132200 |
 | 34202 | 2014 BMW Alpina B7 SWB xDrive | msrp_max_usd | 135200 | 131300 |
 | 34203 | 2014 BMW Alpina B7 LWB xDrive | msrp_min_usd | 131300 | 135200 |
+| 34210 | 2014 Dodge Charger | msrp_max_usd | 29695 | 26995 |
 | 34212 | 2014 Dodge Charger | msrp_max_usd | 46385 | 43385 |
 | 34221 | 2014 Rolls-Royce Phantom | msrp_max_usd | 474990 | 402940 |
 | 34222 | 2014 Rolls-Royce Phantom EWB | msrp_min_usd | 402940 | 474990 |
 | 34223 | 2014 Rolls-Royce Ghost | msrp_max_usd | 303300 | 263200 |
 | 34224 | 2014 Rolls-Royce Ghost EWB | msrp_min_usd | 263200 | 303300 |
+| 34244 | 2013 Ram 1500 2WD | msrp_min_usd | 33445 | 34580 |
+| 34245 | 2014 Mazda 3 4-Door | msrp_max_usd | 24295 | 23795 |
+| 34245 | 2014 Mazda 3 4-Door | msrp_min_usd | 19995 | 17995 |
+| 34246 | 2014 Mazda 3 4-Door | msrp_max_usd | 23245 | 22745 |
+| 34250 | 2014 Toyota Tundra 2WD | msrp_max_usd | 44550 | 32105 |
+| 34251 | 2014 Toyota Tundra 2WD | msrp_min_usd | 28135 | 28745 |
+| 34274 | 2014 Mazda 3 4-Door | msrp_max_usd | 26495 | 25995 |
+| 34274 | 2014 Mazda 3 4-Door | msrp_min_usd | 25095 | 24595 |
+| 34287 | 2014 Mazda 3 5-Door | msrp_min_usd | 18945 | 25095 |
+| 34290 | 2014 Toyota Camry Hybrid LE | msrp_max_usd | 28625 | 26330 |
+| 34290 | 2014 Toyota Camry Hybrid LE | msrp_min_usd | 27670 | 26140 |
+| 34297 | 2014 Dodge Charger | msrp_min_usd | 26995 | 29695 |
 | 34299 | 2014 Dodge Charger SRT8 | msrp_min_usd | 43385 | 46385 |
+| 34311 | 2014 Chevrolet Malibu | msrp_max_usd | 29850 | 27690 |
+| 34313 | 2014 Honda Accord | msrp_min_usd | 22755 | 24475 |
+| 34314 | 2014 Honda Accord | msrp_max_usd | 33480 | 32400 |
+| 34314 | 2014 Honda Accord | msrp_min_usd | 30345 | 30625 |
 | 34330 | 2014 Aston Martin V8 Vantage S | msrp_max_usd | 145200 | 130700 |
 | 34330 | 2014 Aston Martin V8 Vantage S | msrp_min_usd | 116700 | 130700 |
 | 34331 | 2014 Aston Martin V8 Vantage S | msrp_max_usd | 150900 | 136400 |
 | 34331 | 2014 Aston Martin V8 Vantage S | msrp_min_usd | 122400 | 136400 |
+| 34332 | 2014 Fiat 500 | msrp_min_usd | 16195 | 19500 |
 | 34333 | 2014 Fiat 500 Abarth | msrp_max_usd | 26195 | 22195 |
 | 34333 | 2014 Fiat 500 Abarth | msrp_min_usd | 19500 | 22195 |
+| 34345 | 2014 Honda Accord | msrp_max_usd | 30120 | 30045 |
 | 34354 | 2014 Porsche Panamera | msrp_max_usd | 93200 | 78100 |
 | 34355 | 2014 Porsche Panamera 4 | msrp_max_usd | 98300 | 82800 |
 | 34358 | 2014 Porsche Panamera Turbo | msrp_max_usd | 161100 | 141300 |
+| 34374 | 2014 Hyundai Tucson 2WD | msrp_min_usd | 21450 | 23500 |
+| 34375 | 2014 Hyundai Tucson 2WD | msrp_max_usd | 26200 | 21450 |
+| 34382 | 2014 Hyundai Tucson 4WD | msrp_max_usd | 28900 | 22950 |
+| 34398 | 2014 Toyota Corolla | msrp_max_usd | 20400 | 17400 |
+| 34399 | 2014 Toyota Corolla | msrp_min_usd | 17400 | 18300 |
+| 34400 | 2014 Toyota Corolla | msrp_min_usd | 17400 | 19000 |
+| 34402 | 2014 Toyota Corolla LE Eco | msrp_min_usd | 19400 | 18700 |
+| 34403 | 2014 Toyota Corolla LE Eco | msrp_min_usd | 18700 | 19400 |
+| 34426 | 2014 Honda CR-Z | msrp_min_usd | 19995 | 20645 |
+| 34427 | 2014 Honda CR-Z | msrp_max_usd | 23990 | 23340 |
+| 34435 | 2014 Kia Optima | msrp_min_usd | 21500 | 27500 |
+| 34436 | 2014 Kia Optima | msrp_max_usd | 35300 | 25500 |
 | 34441 | 2014 Porsche Panamera 4S | msrp_min_usd | 82800 | 98300 |
+| 34444 | 2014 Hyundai Santa Fe Sport 2WD | msrp_max_usd | 30650 | 24950 |
+| 34445 | 2014 Hyundai Santa Fe Sport 2WD | msrp_min_usd | 24950 | 30650 |
+| 34446 | 2014 Kia Sportage 2WD | msrp_min_usd | 21600 | 26900 |
+| 34474 | 2014 Dodge Dart | msrp_max_usd | 20995 | 16495 |
 | 34477 | 2014 Lexus LS 460 | msrp_max_usd | 78440 | 72140 |
 | 34478 | 2014 Lexus LS 460 AWD | msrp_max_usd | 81925 | 75085 |
 | 34479 | 2014 Lexus LS 460 L | msrp_min_usd | 72140 | 78440 |
 | 34480 | 2014 Lexus LS 460 L AWD | msrp_min_usd | 75085 | 81925 |
+| 34487 | 2014 Toyota Avalon | msrp_max_usd | 39900 | 33445 |
+| 34488 | 2014 Toyota Avalon | msrp_min_usd | 31590 | 35250 |
+| 34491 | 2014 Kia Soul | msrp_max_usd | 20500 | 16900 |
+| 34493 | 2014 Kia Soul ECO dynamics | msrp_max_usd | 20500 | 16900 |
+| 34494 | 2014 Kia Soul | msrp_min_usd | 16900 | 18400 |
+| 34503 | 2014 Ford Transit Connect Wagon FWD | msrp_max_usd | 24525 | 29000 |
+| 34510 | 2014 Kia Sportage 2WD | msrp_max_usd | 26900 | 25000 |
+| 34550 | 2014 Fiat 500 | msrp_max_usd | 26195 | 22500 |
+| 34553 | 2014 Hyundai Veloster | msrp_min_usd | 19050 | 23300 |
+| 34554 | 2014 Hyundai Veloster | msrp_min_usd | 17800 | 21300 |
+| 34559 | 2014 Dodge Dart | msrp_max_usd | 20995 | 18595 |
+| 34559 | 2014 Dodge Dart | msrp_min_usd | 16495 | 18595 |
+| 34579 | 2014 Ford Edge AWD | msrp_max_usd | 39550 | 37050 |
+| 34580 | 2014 Ford Edge AWD | msrp_min_usd | 30050 | 39550 |
+| 34590 | 2014 Hyundai Veloster | msrp_max_usd | 23300 | 21650 |
+| 34591 | 2014 Hyundai Veloster | msrp_max_usd | 22300 | 17800 |
+| 34593 | 2014 Kia Forte Koup | msrp_max_usd | 20900 | 20600 |
+| 34593 | 2014 Kia Forte Koup | msrp_min_usd | 20900 | 20600 |
+| 34594 | 2014 Kia Forte Koup | msrp_max_usd | 19700 | 19600 |
+| 34594 | 2014 Kia Forte Koup | msrp_min_usd | 19500 | 19600 |
 | 34597 | 2014 Hyundai Sonata Hybrid | msrp_max_usd | 30750 | 26000 |
+| 34599 | 2014 Hyundai Elantra | msrp_max_usd | 22700 | 21650 |
+| 34601 | 2014 Hyundai Elantra | msrp_max_usd | 21700 | 17200 |
+| 34602 | 2014 Hyundai Elantra | msrp_min_usd | 18200 | 22700 |
+| 34603 | 2014 Hyundai Elantra | msrp_min_usd | 17200 | 21700 |
+| 34610 | 2014 Kia Optima Hybrid | msrp_max_usd | 31995 | 25995 |
+| 34610 | 2014 Kia Optima Hybrid | msrp_min_usd | 31995 | 25995 |
+| 34619 | 2014 Kia Forte 5 | msrp_max_usd | 21900 | 19700 |
 | 34621 | 2014 Porsche Panamera Turbo S | msrp_max_usd | 161100 | 141300 |
 | 34622 | 2014 Porsche Panamera Turbo S Executive | msrp_max_usd | 161100 | 141300 |
+| 34633 | 2014 Toyota RAV4 AWD | msrp_max_usd | 29720 | 26400 |
+| 34640 | 2014 Volkswagen Beetle | msrp_max_usd | 31395 | 27355 |
+| 34641 | 2014 Volkswagen Beetle | msrp_max_usd | 30295 | 24895 |
+| 34646 | 2015 Mazda 6 | msrp_max_usd | 29895 | 24895 |
+| 34647 | 2015 Mazda 6 | msrp_min_usd | 22895 | 29895 |
+| 34652 | 2015 Mazda CX-5 2WD | msrp_max_usd | 27970 | 22945 |
+| 34654 | 2015 Mazda CX-5 2WD | msrp_min_usd | 22945 | 24965 |
+| 34657 | 2015 Mazda CX-5 4WD | msrp_max_usd | 29220 | 24195 |
+| 34658 | 2015 Mazda CX-5 4WD | msrp_min_usd | 24195 | 24395 |
+| 34674 | 2015 Chevrolet Silverado C15 2WD | msrp_min_usd | 26105 | 39510 |
+| 34675 | 2015 GMC Sierra C15 2WD | msrp_min_usd | 26670 | 40900 |
+| 34676 | 2015 Chevrolet Silverado K15 4WD | msrp_min_usd | 30045 | 42760 |
+| 34677 | 2015 GMC Sierra K15 4WD | msrp_max_usd | 59225 | 53115 |
+| 34677 | 2015 GMC Sierra K15 4WD | msrp_min_usd | 30610 | 44150 |
+| 34679 | 2015 Cadillac Escalade 2WD | msrp_max_usd | 89275 | 80195 |
+| 34680 | 2015 Cadillac Escalade ESV 2WD | msrp_max_usd | 92275 | 83195 |
+| 34687 | 2015 Cadillac Escalade 4WD | msrp_max_usd | 91875 | 82795 |
+| 34716 | 2015 Subaru Forester AWD | msrp_max_usd | 33095 | 30095 |
+| 34717 | 2015 Subaru Forester AWD | msrp_min_usd | 23195 | 28495 |
 | 34736 | 2011 Lotus Elise/Exige | msrp_max_usd | 76075 | 51845 |
 | 34736 | 2011 Lotus Elise/Exige | msrp_min_usd | 52970 | 51845 |
 | 34737 | 2011 Lotus Elise/Exige | msrp_max_usd | 76075 | 74950 |
 | 34737 | 2011 Lotus Elise/Exige | msrp_min_usd | 52970 | 54990 |
-| 34848 | 2015 MINI Cooper S Convertible | msrp_max_usd | 35850 | 28700 |
-| 34867 | 2015 MINI Cooper Convertible | msrp_min_usd | 28700 | 35850 |
+| 34761 | 2011 Kia Sportage 2WD | msrp_min_usd | 20295 | 25795 |
+| 34773 | 2014 Honda Civic | msrp_min_usd | 18190 | 22790 |
+| 34774 | 2014 Honda Civic HF | msrp_max_usd | 24240 | 19940 |
+| 34774 | 2014 Honda Civic HF | msrp_min_usd | 24240 | 19940 |
+| 34784 | 2014 Honda Civic | msrp_max_usd | 24240 | 24040 |
+| 34784 | 2014 Honda Civic | msrp_min_usd | 18990 | 21090 |
+| 34785 | 2014 Honda Civic | msrp_max_usd | 24490 | 20290 |
+| 34827 | 2015 Volvo S60 FWD | msrp_max_usd | 39250 | 33950 |
+| 34828 | 2015 Volvo S60 FWD | msrp_min_usd | 33300 | 38150 |
+| 34867 | 2015 MINI Cooper Convertible | msrp_max_usd | 35850 | 25700 |
+| 34867 | 2015 MINI Cooper Convertible | msrp_min_usd | 28700 | 25700 |
+| 34879 | 2015 Mercedes-Benz SLS AMG GT Roadster | msrp_min_usd | 228080 | 221580 |
+| 34888 | 2015 Mazda MX-5 | msrp_max_usd | 32655 | 23970 |
+| 34889 | 2015 Mazda MX-5 | msrp_max_usd | 32655 | 32205 |
+| 34889 | 2015 Mazda MX-5 | msrp_min_usd | 23970 | 26905 |
+| 34890 | 2015 Mazda MX-5 | msrp_min_usd | 23970 | 26230 |
+| 34893 | 2015 BMW 428i Gran Coupe | msrp_max_usd | 40750 | 40300 |
+| 34910 | 2015 BMW M6 Gran Coupe | msrp_max_usd | 111900 | 115700 |
+| 34910 | 2015 BMW M6 Gran Coupe | msrp_min_usd | 111900 | 115700 |
+| 34912 | 2015 Kia Optima | msrp_min_usd | 21840 | 27700 |
 | 34934 | 2015 Aston Martin V8 Vantage S | msrp_max_usd | 147495 | 132995 |
 | 34934 | 2015 Aston Martin V8 Vantage S | msrp_min_usd | 98200 | 132995 |
 | 34937 | 2015 Aston Martin V8 Vantage S | msrp_max_usd | 153195 | 138695 |
 | 34937 | 2015 Aston Martin V8 Vantage S | msrp_min_usd | 103900 | 138695 |
+| 34947 | 2015 Kia Forte Koup | msrp_max_usd | 20890 | 20590 |
+| 34947 | 2015 Kia Forte Koup | msrp_min_usd | 20890 | 20590 |
+| 34949 | 2015 Kia Optima | msrp_max_usd | 35500 | 25790 |
+| 34950 | 2015 Kia Forte | msrp_max_usd | 20890 | 15890 |
+| 34951 | 2015 Kia Forte | msrp_max_usd | 21590 | 19390 |
+| 34951 | 2015 Kia Forte | msrp_min_usd | 17490 | 19390 |
+| 34953 | 2015 Kia Forte 5 | msrp_min_usd | 19690 | 19590 |
 | 34961 | 2015 Porsche Macan S | msrp_max_usd | 72300 | 49900 |
 | 34962 | 2015 Porsche Macan Turbo | msrp_min_usd | 49900 | 72300 |
+| 34966 | 2015 GMC Yukon C1500 XL 2WD | msrp_max_usd | 67220 | 58925 |
+| 34969 | 2015 GMC Yukon K1500 XL 4WD | msrp_max_usd | 70220 | 61925 |
+| 34983 | 2015 Buick Verano | msrp_min_usd | 21065 | 29215 |
+| 34984 | 2015 Cadillac ATS | msrp_min_usd | 33215 | 41340 |
+| 34985 | 2015 Cadillac ATS AWD | msrp_min_usd | 37245 | 43340 |
 | 34986 | 2015 Chevrolet Sonic | msrp_max_usd | 21945 | 20245 |
+| 34986 | 2015 Chevrolet Sonic | msrp_min_usd | 15495 | 19680 |
 | 34987 | 2015 Chevrolet Sonic RS | msrp_min_usd | 15495 | 21345 |
+| 35008 | 2015 Chevrolet Cruze | msrp_min_usd | 18870 | 20095 |
+| 35009 | 2015 Chevrolet Sonic 5 | msrp_min_usd | 14845 | 19680 |
 | 35010 | 2015 Chevrolet Sonic 5 RS | msrp_min_usd | 15495 | 21345 |
-| 35036 | 2015 Ford Transit T150 Wagon FFV | msrp_max_usd | 35350 | 35430 |
-| 35036 | 2015 Ford Transit T150 Wagon FFV | msrp_min_usd | 32100 | 32270 |
+| 35011 | 2015 Chevrolet Cruze | msrp_max_usd | 20095 | 19065 |
+| 35011 | 2015 Chevrolet Cruze | msrp_min_usd | 16170 | 19065 |
+| 35012 | 2015 Chevrolet Cruze | msrp_max_usd | 24270 | 18870 |
+| 35013 | 2015 Chevrolet Cruze | msrp_max_usd | 20095 | 17745 |
+| 35014 | 2015 Chevrolet Malibu | msrp_max_usd | 30355 | 28195 |
+| 35015 | 2015 Chevrolet Malibu | msrp_min_usd | 22340 | 27005 |
+| 35016 | 2015 Hyundai Elantra | msrp_min_usd | 18250 | 22600 |
+| 35017 | 2015 Hyundai Elantra | msrp_min_usd | 17250 | 21600 |
+| 35033 | 2015 Hyundai Sonata | msrp_max_usd | 33525 | 21150 |
+| 35034 | 2015 Hyundai Sonata Sport Limited | msrp_max_usd | 28575 | 26525 |
+| 35099 | 2015 Audi A6 quattro | msrp_max_usd | 62500 | 60100 |
+| 35099 | 2015 Audi A6 quattro | msrp_min_usd | 46900 | 56300 |
+| 35104 | 2015 Hyundai Elantra | msrp_max_usd | 21600 | 17250 |
+| 35105 | 2015 Kia Forte | msrp_max_usd | 21890 | 17490 |
 | 35106 | 2015 Porsche Panamera Turbo | msrp_max_usd | 200500 | 141300 |
 | 35107 | 2015 Porsche Panamera Turbo Executive | msrp_max_usd | 200500 | 161100 |
 | 35108 | 2015 Porsche Panamera Turbo S | msrp_max_usd | 200500 | 180300 |
+| 35114 | 2015 Audi Q5 | msrp_max_usd | 55000 | 42200 |
 | 35129 | 2015 Porsche Panamera | msrp_max_usd | 93200 | 78100 |
 | 35130 | 2015 Porsche Panamera 4 | msrp_max_usd | 98300 | 82800 |
 | 35132 | 2015 Porsche Panamera 4S | msrp_min_usd | 82800 | 98300 |
-| 35141 | 2015 Porsche Boxster | msrp_max_usd | 73500 | 63300 |
-| 35149 | 2015 Porsche Cayman S | msrp_min_usd | 75200 | 84600 |
-| 35151 | 2015 Porsche Cayman GTS | msrp_max_usd | 84600 | 75200 |
+| 35135 | 2015 Hyundai Tucson 2WD | msrp_min_usd | 21650 | 23700 |
+| 35136 | 2015 Hyundai Tucson 2WD | msrp_max_usd | 26450 | 21650 |
+| 35138 | 2015 Hyundai Tucson AWD | msrp_min_usd | 23150 | 25200 |
+| 35139 | 2015 Hyundai Tucson AWD | msrp_max_usd | 27950 | 23150 |
+| 35141 | 2015 Porsche Boxster | msrp_max_usd | 73500 | 51400 |
+| 35143 | 2015 Porsche Cayman | msrp_max_usd | 84600 | 52600 |
+| 35145 | 2015 Porsche Boxster S | msrp_max_usd | 73500 | 63300 |
+| 35145 | 2015 Porsche Boxster S | msrp_min_usd | 73500 | 63300 |
+| 35149 | 2015 Porsche Cayman S | msrp_max_usd | 84600 | 63800 |
+| 35149 | 2015 Porsche Cayman S | msrp_min_usd | 75200 | 63800 |
+| 35156 | 2015 Fiat 500 | msrp_max_usd | 26595 | 24700 |
+| 35157 | 2015 Fiat 500 | msrp_min_usd | 16845 | 19700 |
 | 35159 | 2015 Fiat 500 Abarth | msrp_max_usd | 26595 | 22495 |
 | 35159 | 2015 Fiat 500 Abarth | msrp_min_usd | 19700 | 22495 |
 | 35160 | 2015 Porsche 911 Carrera | msrp_max_usd | 110800 | 96200 |
 | 35162 | 2015 Porsche 911 Carrera Cabriolet | msrp_max_usd | 110800 | 96200 |
+| 35189 | 2015 Ford Fusion FWD | msrp_min_usd | 22500 | 30780 |
 | 35193 | 2015 Hyundai Sonata Hybrid | msrp_max_usd | 29500 | 26000 |
+| 35202 | 2015 Kia Sportage FWD | msrp_max_usd | 28100 | 25300 |
+| 35203 | 2015 Kia Sportage FWD | msrp_min_usd | 21900 | 28100 |
+| 35209 | 2015 Cadillac ATS | msrp_min_usd | 33215 | 35245 |
 | 35211 | 2015 Chevrolet Sonic | msrp_max_usd | 20545 | 18835 |
-| 35213 | 2015 Chevrolet Sonic | msrp_max_usd | 21945 | 20245 |
-| 35214 | 2015 Chevrolet Sonic | msrp_max_usd | 20545 | 18835 |
+| 35211 | 2015 Chevrolet Sonic | msrp_min_usd | 14245 | 18235 |
+| 35213 | 2015 Chevrolet Sonic | msrp_max_usd | 21945 | 17845 |
+| 35214 | 2015 Chevrolet Sonic | msrp_max_usd | 20545 | 16455 |
+| 35223 | 2015 Chevrolet Sonic 5 | msrp_max_usd | 20245 | 18835 |
+| 35223 | 2015 Chevrolet Sonic 5 | msrp_min_usd | 14845 | 18235 |
 | 35225 | 2015 Chevrolet Sonic 5 | msrp_max_usd | 21945 | 17845 |
+| 35226 | 2015 Chevrolet Sonic 5 | msrp_max_usd | 20545 | 16455 |
+| 35226 | 2015 Chevrolet Sonic 5 | msrp_min_usd | 19945 | 14245 |
+| 35233 | 2015 Kia Soul | msrp_max_usd | 20790 | 17190 |
+| 35235 | 2015 Kia Soul ECO dynamics | msrp_max_usd | 20790 | 17190 |
+| 35236 | 2015 Kia Soul | msrp_min_usd | 17190 | 18690 |
+| 35244 | 2015 Mitsubishi Outlander 4WD | msrp_min_usd | 26195 | 28195 |
+| 35249 | 2015 Nissan 370Z | msrp_max_usd | 48100 | 45490 |
+| 35252 | 2015 Cadillac ATS | msrp_max_usd | 45615 | 37340 |
+| 35260 | 2015 Mazda 3 4-Door | msrp_max_usd | 23245 | 22745 |
+| 35261 | 2015 Mazda 3 4-Door | msrp_min_usd | 19995 | 17995 |
+| 35262 | 2015 Mazda 3 4-Door | msrp_max_usd | 26595 | 26095 |
+| 35262 | 2015 Mazda 3 4-Door | msrp_min_usd | 25395 | 24895 |
+| 35264 | 2015 Mazda 3 4-Door | msrp_max_usd | 25545 | 25045 |
+| 35265 | 2015 Mazda 3 5-Door | msrp_max_usd | 26595 | 23245 |
+| 35269 | 2015 Mazda 3 5-Door | msrp_min_usd | 23845 | 24345 |
+| 35284 | 2015 BMW 228i | msrp_max_usd | 37900 | 32100 |
+| 35284 | 2015 BMW 228i | msrp_min_usd | 37900 | 32100 |
+| 35294 | 2015 Buick Verano | msrp_max_usd | 29215 | 27050 |
+| 35305 | 2015 Hyundai Sonata | msrp_max_usd | 33525 | 28575 |
+| 35305 | 2015 Hyundai Sonata | msrp_min_usd | 21150 | 28575 |
+| 35310 | 2015 Dodge Journey FWD | msrp_min_usd | 20695 | 31395 |
+| 35318 | 2015 Chevrolet Corvette | msrp_max_usd | 91650 | 73450 |
+| 35336 | 2015 Hyundai Veloster | msrp_max_usd | 23600 | 21950 |
+| 35337 | 2015 Hyundai Veloster | msrp_max_usd | 22600 | 18000 |
+| 35338 | 2015 Hyundai Veloster | msrp_min_usd | 19250 | 23600 |
+| 35339 | 2015 Hyundai Veloster | msrp_min_usd | 18000 | 21600 |
+| 35345 | 2015 Volkswagen Beetle | msrp_max_usd | 31375 | 25885 |
+| 35346 | 2015 Volkswagen Beetle | msrp_max_usd | 32475 | 26985 |
+| 35347 | 2015 Volkswagen Beetle | msrp_min_usd | 20195 | 26550 |
+| 35348 | 2015 Volkswagen Beetle | msrp_min_usd | 20695 | 25450 |
+| 35350 | 2015 Volkswagen Jetta | msrp_min_usd | 18425 | 28020 |
+| 35351 | 2015 Volkswagen Jetta | msrp_min_usd | 18995 | 26920 |
+| 35379 | 2015 Chevrolet Express 3500 2WD Passenger | msrp_max_usd | 49640 | 36700 |
+| 35385 | 2015 GMC Savana 3500 2WD (Passenger) | msrp_max_usd | 49640 | 36700 |
 | 35416 | 2015 Ford Fiesta FWD | msrp_max_usd | 21435 | 18805 |
+| 35428 | 2015 Mitsubishi Lancer | msrp_max_usd | 20595 | 17395 |
+| 35429 | 2015 Mitsubishi Lancer | msrp_max_usd | 21595 | 18295 |
+| 35430 | 2015 Mitsubishi Lancer | msrp_min_usd | 17395 | 20595 |
+| 35431 | 2015 Mitsubishi Lancer | msrp_min_usd | 18295 | 21595 |
+| 35432 | 2015 Mitsubishi Lancer AWD | msrp_max_usd | 29495 | 20995 |
+| 35442 | 2015 Kia Optima Hybrid | msrp_max_usd | 32150 | 25990 |
+| 35444 | 2015 BMW 335i xDrive Gran Turismo | msrp_max_usd | 47250 | 45750 |
+| 35444 | 2015 BMW 335i xDrive Gran Turismo | msrp_min_usd | 47250 | 45750 |
 | 35447 | 2015 BMW 750i xDrive | msrp_max_usd | 94000 | 90300 |
 | 35448 | 2015 BMW 750Li xDrive | msrp_min_usd | 90300 | 94000 |
 | 35449 | 2015 BMW Alpina B7 SWB xDrive | msrp_max_usd | 135200 | 131300 |
 | 35450 | 2015 BMW Alpina B7 LWB xDrive | msrp_min_usd | 131300 | 135200 |
+| 35469 | 2015 Jeep Patriot FWD | msrp_max_usd | 24895 | 22590 |
+| 35470 | 2015 Jeep Patriot FWD | msrp_min_usd | 17490 | 24895 |
+| 35492 | 2015 Dodge Dart | msrp_max_usd | 21645 | 16495 |
+| 35493 | 2015 Dodge Dart | msrp_max_usd | 21645 | 19000 |
+| 35493 | 2015 Dodge Dart | msrp_min_usd | 16495 | 19000 |
+| 35497 | 2015 Dodge Dart GT | msrp_max_usd | 20995 | 21645 |
+| 35497 | 2015 Dodge Dart GT | msrp_min_usd | 20995 | 21645 |
+| 35498 | 2015 Toyota Corolla | msrp_min_usd | 17550 | 18565 |
+| 35499 | 2015 Toyota Corolla | msrp_max_usd | 22955 | 17550 |
+| 35501 | 2015 Toyota Corolla LE Eco | msrp_min_usd | 19665 | 18965 |
+| 35502 | 2015 Toyota Corolla LE Eco | msrp_min_usd | 18965 | 19665 |
+| 35503 | 2015 Toyota Corolla | msrp_min_usd | 17550 | 19195 |
 | 35506 | 2015 BMW Alpina B7 SWB | msrp_max_usd | 132200 | 128300 |
 | 35507 | 2015 BMW Alpina B7 LWB | msrp_min_usd | 128300 | 132200 |
+| 35539 | 2015 BMW 328d xDrive | msrp_max_usd | 41000 | 43450 |
+| 35550 | 2015 Honda Accord | msrp_max_usd | 33630 | 32550 |
+| 35550 | 2015 Honda Accord | msrp_min_usd | 30495 | 30775 |
+| 35552 | 2015 Honda Accord | msrp_max_usd | 30270 | 30195 |
+| 35553 | 2015 Honda Accord | msrp_min_usd | 22905 | 24625 |
+| 35563 | 2015 Hyundai Sonata | msrp_max_usd | 33525 | 23275 |
+| 35563 | 2015 Hyundai Sonata | msrp_min_usd | 21150 | 23275 |
 | 35564 | 2015 Rolls-Royce Phantom | msrp_max_usd | 480175 | 407400 |
 | 35565 | 2015 Rolls-Royce Phantom EWB | msrp_min_usd | 407400 | 480175 |
-| 35569 | 2015 Chevrolet Silverado C15 2WD | msrp_min_usd | 26105 | 39510 |
 | 35570 | 2015 Chevrolet Silverado C15 2WD | msrp_max_usd | 47875 | 37045 |
-| 35571 | 2015 GMC Sierra C15 2WD | msrp_min_usd | 26670 | 40900 |
 | 35572 | 2015 GMC Sierra C15 2WD | msrp_max_usd | 49965 | 38965 |
-| 35573 | 2015 Chevrolet Silverado K15 4WD | msrp_min_usd | 30045 | 42760 |
 | 35574 | 2015 Chevrolet Silverado K15 4WD | msrp_max_usd | 51150 | 40620 |
-| 35575 | 2015 GMC Sierra K15 4WD | msrp_max_usd | 59225 | 53115 |
-| 35575 | 2015 GMC Sierra K15 4WD | msrp_min_usd | 30610 | 44150 |
 | 35576 | 2015 GMC Sierra K15 4WD | msrp_max_usd | 59225 | 42935 |
 | 35577 | 2015 Toyota RAV4 | msrp_min_usd | 23680 | 28450 |
+| 35578 | 2015 Toyota RAV4 AWD | msrp_max_usd | 29850 | 26640 |
+| 35617 | 2015 Volkswagen Jetta | msrp_max_usd | 20895 | 18320 |
+| 35620 | 2015 Volkswagen Jetta | msrp_max_usd | 29280 | 20895 |
+| 35620 | 2015 Volkswagen Jetta | msrp_min_usd | 16215 | 18995 |
+| 35621 | 2015 Volkswagen Jetta | msrp_max_usd | 30380 | 25380 |
+| 35621 | 2015 Volkswagen Jetta | msrp_min_usd | 18425 | 20095 |
+| 35622 | 2015 Volkswagen Jetta | msrp_max_usd | 30380 | 19420 |
+| 35625 | 2015 Chevrolet Cruze Eco | msrp_max_usd | 24270 | 21370 |
+| 35625 | 2015 Chevrolet Cruze Eco | msrp_min_usd | 20095 | 21370 |
+| 35626 | 2015 Chevrolet Cruze Eco | msrp_max_usd | 21370 | 20095 |
+| 35657 | 2015 Honda CR-Z | msrp_min_usd | 20145 | 20795 |
+| 35658 | 2015 Honda CR-Z | msrp_max_usd | 24140 | 23490 |
+| 35669 | 2015 Honda Civic | msrp_max_usd | 24340 | 24140 |
+| 35669 | 2015 Honda Civic | msrp_min_usd | 19090 | 21190 |
+| 35670 | 2015 Honda Civic | msrp_max_usd | 24590 | 20390 |
+| 35672 | 2015 Honda Civic | msrp_min_usd | 18290 | 22890 |
+| 35679 | 2015 Toyota Tundra 2WD | msrp_max_usd | 44925 | 32480 |
+| 35680 | 2015 Toyota Tundra 2WD | msrp_min_usd | 28510 | 29120 |
+| 35688 | 2015 Ford Escape FWD | msrp_min_usd | 23450 | 25650 |
+| 35690 | 2015 Ford Escape FWD | msrp_max_usd | 29735 | 23450 |
+| 35720 | 2015 Hyundai Santa Fe Sport FWD | msrp_max_usd | 31250 | 24950 |
+| 35721 | 2015 Hyundai Santa Fe Sport FWD | msrp_min_usd | 24950 | 31250 |
+| 35723 | 2015 Hyundai Santa Fe Sport AWD | msrp_max_usd | 33000 | 26700 |
+| 35724 | 2015 Hyundai Santa Fe Sport AWD | msrp_min_usd | 26700 | 33000 |
+| 35736 | 2015 Toyota Camry Hybrid LE | msrp_max_usd | 29980 | 26790 |
+| 35736 | 2015 Toyota Camry Hybrid LE | msrp_min_usd | 27995 | 26790 |
+| 35749 | 2015 Ford Transit Connect Wagon FWD | msrp_max_usd | 24710 | 29185 |
+| 35772 | 2015 Mitsubishi Lancer AWD | msrp_min_usd | 20995 | 29495 |
 | 35786 | 2015 Toyota RAV4 LE/XLE | msrp_max_usd | 28450 | 25240 |
+| 35825 | 2015 Nissan Pathfinder 4WD Platinum | msrp_min_usd | 43250 | 31200 |
+| 35826 | 2015 Cadillac Escalade 2WD | msrp_min_usd | 71695 | 72970 |
+| 35827 | 2015 Cadillac Escalade ESV 2WD | msrp_min_usd | 74695 | 75970 |
+| 35832 | 2015 Cadillac Escalade 4WD | msrp_min_usd | 74295 | 75570 |
+| 35834 | 2015 GMC Yukon K1500 XL 4WD | msrp_min_usd | 53440 | 70220 |
+| 35867 | 2015 Mercedes-Benz E400 4matic | msrp_min_usd | 64850 | 55850 |
 | 35893 | 2015 Hyundai Azera | msrp_max_usd | 38200 | 34000 |
 | 35902 | 2015 Lexus LS 460 L | msrp_max_usd | 84500 | 78820 |
 | 35902 | 2015 Lexus LS 460 L | msrp_min_usd | 72520 | 78820 |
@@ -664,90 +1414,264 @@ None.
 | 35903 | 2015 Lexus LS 460 L AWD | msrp_min_usd | 75465 | 82305 |
 | 35913 | 2015 Lexus NX 200t AWD | msrp_max_usd | 37980 | 35880 |
 | 35914 | 2015 Lexus NX 200t AWD F Sport | msrp_min_usd | 35880 | 37980 |
+| 35915 | 2015 Land Rover Range Rover | msrp_max_usd | 118845 | 98995 |
+| 35915 | 2015 Land Rover Range Rover | msrp_min_usd | 98995 | 89995 |
+| 35927 | 2015 Chevrolet Corvette | msrp_min_usd | 55000 | 79000 |
 | 35941 | 2015 Nissan Juke | msrp_max_usd | 28020 | 24830 |
+| 35942 | 2015 Nissan Juke AWD | msrp_max_usd | 30020 | 27230 |
+| 35951 | 2015 Ford Flex AWD | msrp_max_usd | 42400 | 39650 |
+| 35952 | 2015 Ford Flex AWD | msrp_min_usd | 34050 | 42400 |
+| 35965 | 2015 Ford Focus FWD | msrp_max_usd | 23670 | 24370 |
+| 35965 | 2015 Ford Focus FWD | msrp_min_usd | 17170 | 24370 |
+| 35968 | 2015 Ford Focus FWD FFV | msrp_max_usd | 24370 | 18960 |
+| 35985 | 2016 Kia Sorento FWD | msrp_min_usd | 25100 | 31100 |
+| 35986 | 2016 Kia Sorento FWD | msrp_max_usd | 39900 | 26400 |
+| 35990 | 2016 Kia Sorento AWD | msrp_min_usd | 28200 | 32900 |
+| 35991 | 2016 Kia Sorento AWD | msrp_max_usd | 41700 | 28200 |
+| 35992 | 2016 Kia Sorento AWD | msrp_min_usd | 30500 | 40100 |
 | 36010 | 2016 Jaguar F-Type Coupe | msrp_max_usd | 78800 | 66300 |
 | 36011 | 2016 Jaguar F-Type Convertible | msrp_max_usd | 81900 | 69400 |
 | 36012 | 2016 Jaguar F-Type S Coupe | msrp_min_usd | 66300 | 78800 |
 | 36013 | 2016 Jaguar F-Type S Convertible | msrp_min_usd | 69400 | 81900 |
+| 36020 | 2016 Hyundai Veloster | msrp_max_usd | 23800 | 19100 |
+| 36021 | 2016 Hyundai Veloster | msrp_max_usd | 23950 | 18000 |
+| 36037 | 2015 Jeep Renegade 2WD | msrp_min_usd | 17995 | 24795 |
+| 36053 | 2016 Hyundai Veloster | msrp_min_usd | 19100 | 23800 |
+| 36054 | 2016 Hyundai Veloster | msrp_min_usd | 18000 | 21600 |
+| 36060 | 2016 Porsche Cayenne | msrp_max_usd | 95500 | 74800 |
 | 36069 | 2016 Porsche Macan S | msrp_max_usd | 73900 | 52600 |
+| 36073 | 2016 Nissan 370Z | msrp_max_usd | 48100 | 45490 |
+| 36085 | 2016 BMW 640i Gran Coupe | msrp_max_usd | 79500 | 77300 |
+| 36085 | 2016 BMW 640i Gran Coupe | msrp_min_usd | 79500 | 77300 |
+| 36090 | 2016 BMW M6 Gran Coupe | msrp_max_usd | 113400 | 117200 |
+| 36090 | 2016 BMW M6 Gran Coupe | msrp_min_usd | 113400 | 117200 |
+| 36096 | 2016 Hyundai Elantra | msrp_max_usd | 21700 | 19700 |
+| 36097 | 2016 Hyundai Elantra | msrp_max_usd | 20250 | 17250 |
+| 36098 | 2016 Hyundai Elantra | msrp_max_usd | 21700 | 21250 |
+| 36098 | 2016 Hyundai Elantra | msrp_min_usd | 18250 | 21250 |
+| 36099 | 2016 Hyundai Elantra | msrp_min_usd | 17250 | 20250 |
+| 36100 | 2016 Hyundai Sonata Hybrid | msrp_min_usd | 26000 | 30100 |
+| 36101 | 2016 Hyundai Sonata Hybrid SE | msrp_max_usd | 30100 | 26000 |
+| 36101 | 2016 Hyundai Sonata Hybrid SE | msrp_min_usd | 30100 | 26000 |
 | 36114 | 2016 Porsche Panamera | msrp_max_usd | 93200 | 80000 |
-| 36115 | 2016 Porsche Panamera 4 | msrp_max_usd | 98300 | 82800 |
+| 36115 | 2016 Porsche Panamera 4 | msrp_max_usd | 98300 | 84300 |
 | 36117 | 2016 Porsche Panamera 4S | msrp_min_usd | 82800 | 98300 |
+| 36133 | 2016 Audi A6 quattro | msrp_max_usd | 75300 | 52100 |
+| 36145 | 2016 BMW X4 xDrive35i | msrp_max_usd | 57800 | 49700 |
+| 36145 | 2016 BMW X4 xDrive35i | msrp_min_usd | 57800 | 49700 |
+| 36147 | 2016 Subaru Forester AWD | msrp_max_usd | 33795 | 30795 |
+| 36148 | 2016 Subaru Forester AWD | msrp_min_usd | 23395 | 29195 |
+| 36158 | 2016 Ford Fusion FWD | msrp_min_usd | 22750 | 31270 |
+| 36167 | 2016 Mercedes-Benz E400 4matic | msrp_min_usd | 65600 | 56700 |
 | 36168 | 2016 Mazda MX-5 | msrp_max_usd | 31270 | 30065 |
+| 36171 | 2016 Porsche 911 GT3 RS | msrp_max_usd | 130400 | 175900 |
+| 36189 | 2016 Porsche Cayenne Turbo | msrp_max_usd | 157300 | 114700 |
+| 36190 | 2016 Porsche Cayenne Turbo S | msrp_min_usd | 157300 | 114700 |
+| 36208 | 2016 Hyundai Santa Fe Sport FWD | msrp_max_usd | 31250 | 24950 |
+| 36209 | 2016 Hyundai Santa Fe Sport FWD | msrp_min_usd | 24950 | 31250 |
+| 36212 | 2016 Hyundai Santa Fe Sport AWD | msrp_max_usd | 33000 | 26700 |
+| 36213 | 2016 Hyundai Santa Fe Sport AWD | msrp_min_usd | 26700 | 33000 |
+| 36216 | 2016 Kia Forte Koup | msrp_max_usd | 20990 | 20690 |
+| 36216 | 2016 Kia Forte Koup | msrp_min_usd | 20990 | 20690 |
+| 36224 | 2016 Volvo S60 FWD | msrp_max_usd | 43300 | 36800 |
+| 36225 | 2016 Volvo S60 FWD | msrp_min_usd | 34150 | 39450 |
+| 36232 | 2016 Kia Soul ECO dynamics | msrp_max_usd | 17400 | 21300 |
+| 36239 | 2016 Volvo XC60 FWD | msrp_max_usd | 45750 | 44150 |
+| 36241 | 2016 Volvo XC60 FWD | msrp_min_usd | 36600 | 41350 |
+| 36247 | 2016 Volvo S60 CC AWD | msrp_min_usd | 35650 | 43700 |
+| 36249 | 2016 Porsche Boxster S | msrp_max_usd | 74600 | 63900 |
+| 36249 | 2016 Porsche Boxster S | msrp_min_usd | 74600 | 63900 |
 | 36252 | 2016 Porsche 911 Carrera | msrp_max_usd | 110800 | 98500 |
 | 36254 | 2016 Porsche 911 Carrera Cabriolet | msrp_max_usd | 110800 | 98500 |
+| 36284 | 2016 Kia Forte | msrp_max_usd | 20990 | 15990 |
+| 36285 | 2016 Kia Forte | msrp_max_usd | 21690 | 19990 |
+| 36285 | 2016 Kia Forte | msrp_min_usd | 17700 | 19990 |
 | 36287 | 2016 Maserati Ghibli V6 | msrp_max_usd | 76050 | 70600 |
-| 36312 | 2016 Porsche Cayman S | msrp_min_usd | 75200 | 84600 |
-| 36314 | 2016 Porsche Cayman GTS | msrp_max_usd | 84600 | 75200 |
+| 36293 | 2016 Hyundai Tucson FWD | msrp_max_usd | 29900 | 22700 |
+| 36296 | 2016 Hyundai Tucson AWD | msrp_max_usd | 31300 | 24100 |
+| 36312 | 2016 Porsche Cayman S | msrp_max_usd | 84600 | 64100 |
+| 36312 | 2016 Porsche Cayman S | msrp_min_usd | 75200 | 64100 |
+| 36319 | 2016 Kia Forte | msrp_max_usd | 21990 | 17700 |
 | 36320 | 2016 Maserati Ghibli  S RWD | msrp_min_usd | 70600 | 76050 |
 | 36323 | 2016 Hyundai Azera | msrp_max_usd | 39300 | 34100 |
 | 36327 | 2016 Kia Sportage FWD | msrp_max_usd | 29990 | 25350 |
 | 36348 | 2016 Porsche Panamera Turbo Executive | msrp_max_usd | 200500 | 161100 |
 | 36349 | 2016 Porsche Panamera Turbo S | msrp_max_usd | 200500 | 180300 |
-| 36364 | 2016 Chevrolet Cruze Limited | msrp_max_usd | 20195 | 19165 |
+| 36358 | 2016 Porsche Cayman | msrp_max_usd | 84600 | 52600 |
+| 36364 | 2016 Chevrolet Cruze Limited | msrp_max_usd | 20195 | 17845 |
 | 36367 | 2016 Dodge Dart Aero | msrp_min_usd | 19495 | 21095 |
 | 36369 | 2016 Porsche Panamera Turbo | msrp_max_usd | 200500 | 141300 |
+| 36371 | 2016 Hyundai Tucson FWD | msrp_min_usd | 22700 | 26150 |
+| 36375 | 2016 Hyundai Tucson AWD | msrp_min_usd | 24100 | 27550 |
+| 36377 | 2016 Jeep Cherokee 4WD | msrp_max_usd | 38395 | 31990 |
+| 36404 | 2016 Dodge Dart | msrp_max_usd | 22095 | 19595 |
+| 36417 | 2016 Jeep Patriot FWD | msrp_max_usd | 19080 | 18490 |
+| 36421 | 2016 Audi Q5 | msrp_max_usd | 57700 | 42750 |
+| 36425 | 2016 Honda Pilot 4WD | msrp_min_usd | 31945 | 42970 |
+| 36426 | 2016 Honda Pilot 4WD | msrp_max_usd | 46570 | 39455 |
+| 36439 | 2016 Chevrolet Corvette | msrp_min_usd | 55400 | 79400 |
+| 36441 | 2016 Chevrolet Corvette | msrp_max_usd | 92345 | 74145 |
+| 36444 | 2016 Buick Verano | msrp_min_usd | 21065 | 28670 |
+| 36446 | 2016 Buick Verano | msrp_max_usd | 28670 | 26505 |
 | 36449 | 2016 Chevrolet Sonic | msrp_max_usd | 21495 | 20345 |
+| 36449 | 2016 Chevrolet Sonic | msrp_min_usd | 15595 | 19780 |
 | 36450 | 2016 Chevrolet Sonic RS | msrp_min_usd | 15595 | 21495 |
-| 36451 | 2016 Chevrolet Sonic | msrp_max_usd | 21495 | 20345 |
+| 36451 | 2016 Chevrolet Sonic | msrp_max_usd | 21495 | 18145 |
+| 36464 | 2016 Chevrolet Cruze Limited  Eco | msrp_max_usd | 24370 | 21470 |
+| 36464 | 2016 Chevrolet Cruze Limited  Eco | msrp_min_usd | 20195 | 21470 |
+| 36465 | 2016 Chevrolet Cruze Limited | msrp_min_usd | 18970 | 20195 |
 | 36466 | 2016 Chevrolet Sonic 5 RS | msrp_min_usd | 15595 | 21495 |
 | 36467 | 2016 Chevrolet Cruze Limited | msrp_max_usd | 20195 | 19165 |
+| 36467 | 2016 Chevrolet Cruze Limited | msrp_min_usd | 16120 | 19165 |
+| 36468 | 2016 Chevrolet Cruze Limited | msrp_max_usd | 24370 | 18970 |
+| 36469 | 2016 Kia Optima Hybrid | msrp_max_usd | 32195 | 25995 |
+| 36475 | 2016 Hyundai Sonata | msrp_max_usd | 34075 | 28925 |
+| 36475 | 2016 Hyundai Sonata | msrp_min_usd | 21750 | 28925 |
+| 36476 | 2016 Hyundai Sonata Limited | msrp_min_usd | 27350 | 34075 |
+| 36477 | 2016 Hyundai Sonata | msrp_max_usd | 34075 | 27350 |
+| 36478 | 2016 Hyundai Sonata Sport Limited | msrp_max_usd | 28925 | 27350 |
+| 36479 | 2016 Hyundai Sonata | msrp_max_usd | 34075 | 23725 |
+| 36479 | 2016 Hyundai Sonata | msrp_min_usd | 21750 | 23725 |
+| 36483 | 2016 Chevrolet Sonic 5 | msrp_min_usd | 16755 | 19780 |
 | 36484 | 2016 Chevrolet Sonic 5 | msrp_max_usd | 21495 | 18145 |
+| 36485 | 2016 Chevrolet Sonic 5 | msrp_max_usd | 20345 | 16755 |
+| 36485 | 2016 Chevrolet Sonic 5 | msrp_min_usd | 16755 | 14345 |
+| 36502 | 2016 Jeep Patriot FWD | msrp_min_usd | 18490 | 19080 |
+| 36504 | 2016 Jeep Compass FWD | msrp_max_usd | 25090 | 21180 |
+| 36504 | 2016 Jeep Compass FWD | msrp_min_usd | 20590 | 21180 |
+| 36520 | 2016 Mazda 3 4-Door | msrp_max_usd | 23245 | 22545 |
+| 36521 | 2016 Mazda 3 4-Door | msrp_min_usd | 19595 | 18895 |
+| 36522 | 2016 Mazda 3 4-Door | msrp_max_usd | 25445 | 24745 |
+| 36523 | 2016 Mazda 3 4-Door | msrp_max_usd | 26495 | 25795 |
+| 36523 | 2016 Mazda 3 4-Door | msrp_min_usd | 25495 | 24795 |
+| 36531 | 2016 Dodge Dart | msrp_min_usd | 16995 | 19395 |
+| 36534 | 2016 Mazda 3 5-Door | msrp_max_usd | 26495 | 23245 |
+| 36534 | 2016 Mazda 3 5-Door | msrp_min_usd | 17845 | 18545 |
+| 36536 | 2016 Mazda 3 5-Door | msrp_min_usd | 24745 | 25445 |
+| 36537 | 2016 Mazda 3 5-Door | msrp_min_usd | 17845 | 25495 |
+| 36607 | 2016 Jeep Cherokee 4WD | msrp_min_usd | 25495 | 38395 |
+| 36618 | 2016 GMC Yukon C1500 XL 2WD | msrp_max_usd | 68025 | 59700 |
+| 36626 | 2016 GMC Yukon K1500 XL 4WD | msrp_max_usd | 71025 | 62700 |
+| 36646 | 2016 Volkswagen Beetle Convertible | msrp_max_usd | 36050 | 30500 |
+| 36674 | 2016 Volkswagen Jetta | msrp_max_usd | 30380 | 25380 |
+| 36674 | 2016 Volkswagen Jetta | msrp_min_usd | 18780 | 21995 |
+| 36675 | 2016 Volkswagen Beetle | msrp_max_usd | 32550 | 25975 |
+| 36677 | 2016 Volkswagen Jetta | msrp_min_usd | 21995 | 28020 |
 | 36690 | 2016 Porsche Macan Turbo | msrp_min_usd | 52600 | 73900 |
+| 36722 | 2016 Volkswagen Beetle Convertible | msrp_min_usd | 25490 | 30890 |
+| 36733 | 2016 Cadillac ATS | msrp_min_usd | 33215 | 35245 |
+| 36741 | 2016 Volkswagen Jetta | msrp_max_usd | 29280 | 20895 |
+| 36796 | 2016 Toyota Camry Hybrid LE | msrp_max_usd | 30140 | 26790 |
+| 36796 | 2016 Toyota Camry Hybrid LE | msrp_min_usd | 27995 | 26790 |
+| 36799 | 2016 Toyota Corolla | msrp_max_usd | 23125 | 17900 |
+| 36800 | 2016 Toyota Corolla | msrp_min_usd | 17900 | 19365 |
+| 36801 | 2016 Toyota Corolla | msrp_min_usd | 17900 | 18735 |
+| 36803 | 2016 Toyota Corolla LE Eco | msrp_min_usd | 19835 | 19135 |
+| 36804 | 2016 Toyota Corolla LE Eco | msrp_min_usd | 19135 | 19835 |
+| 36808 | 2016 Toyota Tundra 2WD | msrp_min_usd | 29140 | 29950 |
+| 36809 | 2016 Toyota Tundra 2WD | msrp_max_usd | 46530 | 33270 |
+| 36818 | 2016 Cadillac ATS | msrp_max_usd | 46110 | 37340 |
+| 36822 | 2016 Volkswagen Jetta | msrp_max_usd | 25380 | 22325 |
+| 36840 | 2016 Fiat 500 | msrp_min_usd | 16995 | 19700 |
 | 36842 | 2016 Fiat 500 Abarth | msrp_min_usd | 19700 | 22575 |
+| 36849 | 2016 Honda Accord | msrp_max_usd | 34680 | 34225 |
+| 36849 | 2016 Honda Accord | msrp_min_usd | 30745 | 31025 |
+| 36851 | 2016 Honda Accord | msrp_max_usd | 30845 | 30670 |
+| 36852 | 2016 Honda Accord | msrp_min_usd | 23005 | 24725 |
 | 36865 | 2016 Aston Martin V8 Vantage S | msrp_max_usd | 148795 | 134295 |
 | 36865 | 2016 Aston Martin V8 Vantage S | msrp_min_usd | 103300 | 134295 |
 | 36868 | 2016 Aston Martin V8 Vantage S | msrp_max_usd | 154495 | 139995 |
 | 36868 | 2016 Aston Martin V8 Vantage S | msrp_min_usd | 109000 | 139995 |
+| 36897 | 2016 Volkswagen Beetle | msrp_min_usd | 19595 | 23995 |
 | 36905 | 2016 Rolls-Royce Phantom | msrp_max_usd | 492425 | 417825 |
 | 36906 | 2016 Rolls-Royce Phantom EWB | msrp_min_usd | 417825 | 492425 |
-| 37006 | 2016 Chevrolet Silverado C15 2WD | msrp_min_usd | 27095 | 36940 |
-| 37011 | 2016 GMC Sierra C15 2WD | msrp_min_usd | 27715 | 37625 |
+| 37000 | 2016 Kia Optima | msrp_max_usd | 36040 | 24140 |
+| 37000 | 2016 Kia Optima | msrp_min_usd | 22140 | 24140 |
+| 37001 | 2016 Kia Optima | msrp_min_usd | 22140 | 29940 |
+| 37003 | 2016 Kia Optima | msrp_max_usd | 36040 | 25140 |
+| 37004 | 2016 Chevrolet Silverado C15 2WD | msrp_min_usd | 27095 | 36940 |
+| 37005 | 2016 Chevrolet Silverado C15 2WD | msrp_max_usd | 50040 | 38290 |
+| 37009 | 2016 GMC Sierra C15 2WD | msrp_min_usd | 27715 | 37625 |
+| 37010 | 2016 GMC Sierra C15 2WD | msrp_max_usd | 51390 | 39535 |
+| 37014 | 2016 Chevrolet Silverado K15 4WD | msrp_min_usd | 31035 | 40090 |
 | 37015 | 2016 Chevrolet Silverado K15 4WD | msrp_max_usd | 53315 | 41865 |
-| 37017 | 2016 Chevrolet Silverado K15 4WD | msrp_min_usd | 31035 | 40090 |
+| 37018 | 2016 GMC Sierra K15 4WD | msrp_min_usd | 35370 | 40775 |
 | 37019 | 2016 GMC Sierra K15 4WD | msrp_max_usd | 54540 | 43505 |
 | 37019 | 2016 GMC Sierra K15 4WD | msrp_min_usd | 35370 | 31655 |
-| 37021 | 2016 GMC Sierra K15 4WD | msrp_min_usd | 35370 | 40775 |
 | 37034 | 2016 Nissan Juke | msrp_max_usd | 28020 | 24830 |
+| 37035 | 2016 Nissan Juke AWD | msrp_max_usd | 30020 | 27230 |
+| 37039 | 2016 Ford F150 Pickup 2WD | msrp_max_usd | 58885 | 42725 |
+| 37039 | 2016 Ford F150 Pickup 2WD | msrp_min_usd | 26540 | 31710 |
+| 37056 | 2016 Jeep Renegade 2WD | msrp_min_usd | 17995 | 24995 |
+| 37075 | 2016 Honda Civic 4Dr | msrp_min_usd | 19440 | 22200 |
+| 37077 | 2016 Honda Civic 4Dr | msrp_max_usd | 26500 | 22040 |
+| 37077 | 2016 Honda Civic 4Dr | msrp_min_usd | 18640 | 19440 |
 | 37078 | 2016 Lexus LS 460 | msrp_max_usd | 78820 | 72520 |
 | 37079 | 2016 Lexus LS 460 AWD | msrp_max_usd | 82305 | 75465 |
 | 37080 | 2016 Lexus LS 460 L | msrp_min_usd | 72520 | 78820 |
 | 37081 | 2016 Lexus LS 460 L AWD | msrp_min_usd | 75465 | 82305 |
 | 37086 | 2016 Toyota RAV4 | msrp_min_usd | 24350 | 29265 |
 | 37087 | 2016 Toyota RAV4 LE/XLE | msrp_max_usd | 31510 | 26270 |
+| 37088 | 2016 Toyota RAV4 AWD | msrp_max_usd | 32910 | 27670 |
+| 37093 | 2016 Honda CR-Z | msrp_max_usd | 25090 | 24440 |
+| 37094 | 2016 Honda CR-Z | msrp_min_usd | 20295 | 20945 |
+| 37099 | 2016 Mitsubishi Lancer | msrp_max_usd | 22495 | 17595 |
+| 37100 | 2016 Mitsubishi Lancer | msrp_max_usd | 23495 | 18595 |
+| 37101 | 2016 Mitsubishi Lancer | msrp_min_usd | 17595 | 22495 |
+| 37102 | 2016 Mitsubishi Lancer | msrp_min_usd | 18595 | 23495 |
+| 37138 | 2016 Chevrolet Malibu | msrp_min_usd | 21625 | 28620 |
+| 37146 | 2016 Chevrolet Malibu | msrp_max_usd | 30920 | 25020 |
 | 37147 | 2016 Lexus GS 200t | msrp_max_usd | 53285 | 45615 |
 | 37149 | 2016 Lexus GS 350 | msrp_max_usd | 54115 | 50000 |
+| 37155 | 2016 Nissan Pathfinder 4WD Platinum | msrp_min_usd | 43300 | 31520 |
+| 37183 | 2016 Buick Encore AWD | msrp_max_usd | 31285 | 28850 |
+| 37183 | 2016 Buick Encore AWD | msrp_min_usd | 25565 | 28850 |
+| 37204 | 2016 Buick Encore | msrp_max_usd | 29785 | 27350 |
+| 37204 | 2016 Buick Encore | msrp_min_usd | 24065 | 27350 |
+| 37253 | 2016 Cadillac CT6 AWD | msrp_min_usd | 55495 | 64395 |
 | 37255 | 2016 Nissan NV200 Cargo Van | msrp_max_usd | 26740 | 21760 |
 | 37255 | 2016 Nissan NV200 Cargo Van | msrp_min_usd | 26740 | 20870 |
+| 37257 | 2016 Mitsubishi Outlander Sport 2WD | msrp_max_usd | 25995 | 20795 |
+| 37258 | 2016 Mitsubishi Outlander Sport 2WD | msrp_min_usd | 20795 | 21295 |
 | 37276 | 2016 Chevrolet Cruze | msrp_max_usd | 23120 | 21120 |
 | 37278 | 2016 Chevrolet Cruze Premier | msrp_min_usd | 19120 | 23120 |
+| 37285 | 2016 Honda Civic 2Dr | msrp_max_usd | 26125 | 19050 |
+| 37288 | 2016 Cadillac CT6 AWD | msrp_max_usd | 87465 | 83465 |
 | 37334 | 2017 BMW 640i Gran Coupe | msrp_max_usd | 91200 | 79800 |
+| 37337 | 2017 BMW M6 Gran Coupe | msrp_max_usd | 113700 | 117500 |
+| 37337 | 2017 BMW M6 Gran Coupe | msrp_min_usd | 113700 | 117500 |
 | 37415 | 2017 Porsche Macan S | msrp_max_usd | 86445 | 54400 |
 | 37416 | 2017 Porsche Macan GTS | msrp_max_usd | 86445 | 67200 |
 | 37416 | 2017 Porsche Macan GTS | msrp_min_usd | 54400 | 67200 |
 | 37434 | 2017 Porsche Macan Turbo | msrp_max_usd | 86445 | 76000 |
 | 37434 | 2017 Porsche Macan Turbo | msrp_min_usd | 54400 | 76000 |
+| 37522 | 2016 Dodge Dart | msrp_max_usd | 22095 | 19495 |
+| 37522 | 2016 Dodge Dart | msrp_min_usd | 16995 | 19495 |
 | 37602 | 2017 Porsche Cayenne Turbo | msrp_max_usd | 159600 | 116500 |
-| 37642 | 2017 Chevrolet Silverado C15 2WD | msrp_max_usd | 51650 | 40375 |
-| 37642 | 2017 Chevrolet Silverado C15 2WD | msrp_min_usd | 27585 | 37430 |
 | 37643 | 2017 Chevrolet Silverado C15 2WD | msrp_max_usd | 51650 | 38980 |
-| 37646 | 2017 GMC Sierra C15 2WD | msrp_max_usd | 52455 | 44840 |
-| 37646 | 2017 GMC Sierra C15 2WD | msrp_min_usd | 28205 | 38115 |
 | 37647 | 2017 GMC Sierra C15 2WD | msrp_max_usd | 52455 | 40025 |
+| 37648 | 2017 GMC Sierra C15 2WD | msrp_max_usd | 52455 | 44840 |
+| 37648 | 2017 GMC Sierra C15 2WD | msrp_min_usd | 28205 | 38115 |
 | 37650 | 2017 Chevrolet Silverado K15 4WD | msrp_max_usd | 54925 | 47475 |
 | 37650 | 2017 Chevrolet Silverado K15 4WD | msrp_min_usd | 31525 | 44815 |
 | 37651 | 2017 Chevrolet Silverado K15 4WD | msrp_max_usd | 54925 | 47475 |
 | 37651 | 2017 Chevrolet Silverado K15 4WD | msrp_min_usd | 31525 | 44815 |
-| 37652 | 2017 Chevrolet Silverado K15 4WD | msrp_max_usd | 54925 | 43950 |
-| 37652 | 2017 Chevrolet Silverado K15 4WD | msrp_min_usd | 31525 | 40580 |
+| 37653 | 2017 Chevrolet Silverado K15 4WD | msrp_max_usd | 54925 | 43950 |
+| 37653 | 2017 Chevrolet Silverado K15 4WD | msrp_min_usd | 31525 | 40580 |
 | 37654 | 2017 Chevrolet Silverado K15 4WD | msrp_max_usd | 54925 | 42555 |
 | 37656 | 2017 GMC Sierra K15 4WD | msrp_min_usd | 32145 | 55305 |
 | 37657 | 2017 GMC Sierra K15 4WD | msrp_min_usd | 32145 | 55305 |
-| 37658 | 2017 GMC Sierra K15 4WD | msrp_max_usd | 55605 | 47990 |
-| 37658 | 2017 GMC Sierra K15 4WD | msrp_min_usd | 32145 | 41265 |
+| 37659 | 2017 GMC Sierra K15 4WD | msrp_max_usd | 55605 | 47990 |
+| 37659 | 2017 GMC Sierra K15 4WD | msrp_min_usd | 32145 | 41265 |
 | 37660 | 2017 GMC Sierra K15 4WD | msrp_max_usd | 55605 | 43995 |
+| 37684 | 2017 GMC Yukon C1500 XL 2WD | msrp_max_usd | 68665 | 60015 |
 | 37693 | 2017 GMC Yukon K1500 XL 4WD | msrp_min_usd | 54230 | 71665 |
+| 37695 | 2017 GMC Yukon K1500 XL 4WD | msrp_max_usd | 71665 | 63015 |
+| 37782 | 2017 Ford Transit Connect Wagon FWD | msrp_max_usd | 28325 | 30325 |
+| 37782 | 2017 Ford Transit Connect Wagon FWD | msrp_min_usd | 25700 | 25695 |
 | 37812 | 2017 Fiat 500 Abarth | msrp_max_usd | 21490 | 19995 |
+| 37944 | 2017 Chevrolet Silverado C15 2WD | msrp_max_usd | 51650 | 40375 |
+| 37944 | 2017 Chevrolet Silverado C15 2WD | msrp_min_usd | 27585 | 37430 |
 | 37957 | 2017 Mercedes-Benz AMG GT S | msrp_min_usd | 111200 | 131200 |
 | 37958 | 2017 Mercedes-Benz AMG GT | msrp_max_usd | 131200 | 111200 |
 | 38105 | 2017 Infiniti Q50S Red Sport  AWD | msrp_min_usd | 40700 | 46650 |
@@ -762,6 +1686,7 @@ None.
 | 38217 | 2017 Nissan NV200 Cargo Van | msrp_max_usd | 28720 | 22230 |
 | 38255 | 2017 Honda Civic 5Dr | msrp_max_usd | 21300 | 19700 |
 | 38258 | 2017 Honda Civic 5Dr Sport | msrp_min_usd | 19700 | 21300 |
+| 38304 | 2017 Jeep Renegade 2WD | msrp_min_usd | 17995 | 25195 |
 | 38329 | 2017 Subaru Impreza 4-Door | msrp_min_usd | 18395 | 19395 |
 | 38330 | 2017 Subaru Impreza Sport 4-Door | msrp_min_usd | 21995 | 22795 |
 | 38345 | 2017 Subaru Impreza 5-Door | msrp_min_usd | 18895 | 19895 |
@@ -779,6 +1704,8 @@ None.
 | 38784 | 2018 Volvo S60 AWD | msrp_max_usd | 60000 | 47550 |
 | 38796 | 2018 Volvo V60 AWD | msrp_max_usd | 61600 | 49100 |
 | 38801 | 2018 Volvo V90 CC AWD | msrp_max_usd | 60500 | 52300 |
+| 38836 | 2018 Ford Transit Connect Wagon FWD | msrp_max_usd | 28530 | 30530 |
+| 38836 | 2018 Ford Transit Connect Wagon FWD | msrp_min_usd | 25905 | 25900 |
 | 38845 | 2018 Mercedes-Benz AMG GT S Coupe | msrp_min_usd | 112400 | 132400 |
 | 38846 | 2018 Mercedes-Benz AMG GT Coupe | msrp_max_usd | 132400 | 112400 |
 | 38881 | 2018 Toyota Camry | msrp_max_usd | 35100 | 34550 |
@@ -790,14 +1717,16 @@ None.
 | 38947 | 2018 Chevrolet Silverado K15 4WD | msrp_max_usd | 55575 | 43205 |
 | 38949 | 2018 GMC Sierra K15 4WD | msrp_max_usd | 56055 | 44445 |
 | 38981 | 2018 Chevrolet Silverado C15 2WD | msrp_min_usd | 28285 | 42240 |
-| 38982 | 2018 Chevrolet Silverado C15 2WD | msrp_max_usd | 52300 | 41025 |
-| 38982 | 2018 Chevrolet Silverado C15 2WD | msrp_min_usd | 28285 | 36180 |
+| 38983 | 2018 Chevrolet Silverado C15 2WD | msrp_max_usd | 52300 | 41025 |
+| 38983 | 2018 Chevrolet Silverado C15 2WD | msrp_min_usd | 28285 | 36180 |
 | 38985 | 2018 GMC Sierra C15 2WD | msrp_min_usd | 28705 | 52605 |
-| 38986 | 2018 GMC Sierra C15 2WD | msrp_max_usd | 52605 | 44990 |
-| 38986 | 2018 GMC Sierra C15 2WD | msrp_min_usd | 28705 | 42530 |
+| 38987 | 2018 GMC Sierra C15 2WD | msrp_max_usd | 52605 | 44990 |
+| 38987 | 2018 GMC Sierra C15 2WD | msrp_min_usd | 28705 | 42530 |
 | 38991 | 2018 GMC Sierra K15 4WD | msrp_min_usd | 32645 | 55755 |
 | 38992 | 2018 GMC Sierra K15 4WD | msrp_min_usd | 32645 | 55755 |
+| 39013 | 2018 GMC Yukon C1500 XL 2WD | msrp_max_usd | 68865 | 59830 |
 | 39021 | 2018 GMC Yukon K1500 XL 4WD | msrp_min_usd | 54780 | 71865 |
+| 39025 | 2018 GMC Yukon K1500 XL 4WD | msrp_max_usd | 71865 | 62830 |
 | 39142 | 2018 Chevrolet Cruze | msrp_max_usd | 23475 | 21450 |
 | 39143 | 2018 Chevrolet Cruze Premier | msrp_min_usd | 19525 | 23475 |
 | 39193 | 2018 Porsche 911 Carrera | msrp_max_usd | 105100 | 103400 |
@@ -807,17 +1736,19 @@ None.
 | 39304 | 2018 Porsche Panamera Turbo | msrp_max_usd | 160000 | 154000 |
 | 39348 | 2018 Honda Civic 5Dr | msrp_max_usd | 21750 | 20150 |
 | 39349 | 2018 Honda Civic 5Dr Sport | msrp_min_usd | 20150 | 21750 |
-| 39359 | 2018 Chevrolet Silverado K15 4WD | msrp_max_usd | 55575 | 48125 |
-| 39359 | 2018 Chevrolet Silverado K15 4WD | msrp_min_usd | 32225 | 39330 |
-| 39360 | 2018 GMC Sierra K15 4WD | msrp_max_usd | 56055 | 48440 |
-| 39360 | 2018 GMC Sierra K15 4WD | msrp_min_usd | 32645 | 40015 |
 | 39369 | 2018 Porsche Macan S | msrp_max_usd | 87700 | 55400 |
 | 39370 | 2018 Porsche Macan GTS | msrp_max_usd | 87700 | 68900 |
 | 39370 | 2018 Porsche Macan GTS | msrp_min_usd | 55400 | 68900 |
+| 39403 | 2018 Chevrolet Silverado K15 4WD | msrp_max_usd | 55575 | 48125 |
+| 39403 | 2018 Chevrolet Silverado K15 4WD | msrp_min_usd | 32225 | 39330 |
+| 39404 | 2018 GMC Sierra K15 4WD | msrp_max_usd | 56055 | 48440 |
+| 39404 | 2018 GMC Sierra K15 4WD | msrp_min_usd | 32645 | 40015 |
 | 39410 | 2018 Mercedes-Benz AMG GT R Coupe | msrp_min_usd | 145000 | 157000 |
 | 39441 | 2018 Rolls-Royce Phantom | msrp_max_usd | 530000 | 450000 |
 | 39442 | 2018 Rolls-Royce Phantom EWB | msrp_min_usd | 450000 | 530000 |
 | 39486 | 2018 Mercedes-Benz AMG GT C Coupe | msrp_max_usd | 157000 | 145000 |
+| 39670 | 2018 Chevrolet City Express Cargo Van | msrp_max_usd | 35500 | 23715 |
+| 39670 | 2018 Chevrolet City Express Cargo Van | msrp_min_usd | 31295 | 22855 |
 | 39671 | 2018 Nissan NV200 Cargo Van | msrp_max_usd | 22780 | 22900 |
 | 39671 | 2018 Nissan NV200 Cargo Van | msrp_min_usd | 21708 | 21900 |
 | 39734 | 2018 Porsche Macan Turbo | msrp_max_usd | 87700 | 77200 |
@@ -834,7 +1765,8 @@ None.
 | 40122 | 2019 Porsche 911 Carrera Cabriolet | msrp_max_usd | 105100 | 103400 |
 | 40173 | 2019 Porsche 911 Carrera | msrp_max_usd | 105100 | 103400 |
 | 40260 | 2019 Chevrolet Silverado LD K15 4WD | msrp_max_usd | 44000 | 42700 |
-| 40314 | 2019 GMC Yukon K1500 XL 4WD | msrp_max_usd | 72500 | 63400 |
+| 40300 | 2019 GMC Yukon C1500 XL 2WD | msrp_max_usd | 69500 | 60400 |
+| 40312 | 2019 GMC Yukon K1500 XL 4WD | msrp_max_usd | 72500 | 63400 |
 | 40316 | 2019 GMC Yukon K1500 XL 4WD | msrp_min_usd | 55400 | 72500 |
 | 40321 | 2019 Ford Mustang | msrp_max_usd | 46595 | 44855 |
 | 40327 | 2019 Ford Mustang Bullitt | msrp_min_usd | 35355 | 46595 |
@@ -843,6 +1775,8 @@ None.
 | 40346 | 2019 Mazda MX-5 | msrp_min_usd | 25730 | 27080 |
 | 40366 | 2019 Porsche 911 Turbo | msrp_max_usd | 203000 | 174100 |
 | 40367 | 2019 Porsche 911 Turbo Cabriolet | msrp_max_usd | 203000 | 174100 |
+| 40395 | 2019 Ram 1500 Classic 2WD | msrp_max_usd | 45500 | 38245 |
+| 40398 | 2019 Ram 1500 Classic 4WD | msrp_max_usd | 49200 | 41845 |
 | 40413 | 2019 Buick Regal AWD | msrp_min_usd | 31770 | 39070 |
 | 40424 | 2019 Chevrolet Silverado K10 4WD | msrp_min_usd | 35500 | 46300 |
 | 40426 | 2019 Chevrolet Silverado K10 4WD TrailBoss | msrp_min_usd | 39500 | 45900 |
@@ -868,8 +1802,11 @@ None.
 | 40725 | 2019 Rolls-Royce Phantom EWB | msrp_min_usd | 450000 | 530000 |
 | 40732 | 2019 Toyota Tacoma 4WD | msrp_max_usd | 45665 | 40865 |
 | 40734 | 2019 Toyota Tacoma 4WD Double Cab Off-Road | msrp_max_usd | 42960 | 35135 |
+| 40904 | 2019 Mercedes-Benz Metris (Cargo Van) | msrp_max_usd | 30700 | 31200 |
+| 40905 | 2019 Mercedes-Benz Metris (Cargo Van, LWB) | msrp_min_usd | 31200 | 26570 |
 | 40922 | 2019 Maserati Levante GTS | msrp_max_usd | 169980 | 119980 |
 | 40923 | 2019 Maserati Levante Trofeo | msrp_min_usd | 119980 | 169980 |
+| 40942 | 2019 Audi A8 L | msrp_max_usd | 96800 | 83800 |
 | 40944 | 2019 Chevrolet Silverado C10 2WD | msrp_max_usd | 53300 | 41500 |
 | 40944 | 2019 Chevrolet Silverado C10 2WD | msrp_min_usd | 32200 | 36900 |
 | 40948 | 2019 GMC Sierra C10 2WD | msrp_max_usd | 55000 | 40500 |
@@ -886,23 +1823,36 @@ None.
 | 40988 | 2019 Lamborghini Huracan | msrp_min_usd | 266325 | 281048 |
 | 40989 | 2019 Lamborghini Huracan Spyder 2WD | msrp_min_usd | 203674 | 223654 |
 | 40990 | 2019 Lamborghini Huracan 2WD | msrp_max_usd | 223654 | 203674 |
+| 41009 | 2019 Audi A6 quattro | msrp_min_usd | 54100 | 58900 |
 | 41061 | 2019 Mercedes-Benz AMG GT S Coupe | msrp_min_usd | 112700 | 132700 |
 | 41062 | 2019 Mercedes-Benz AMG GT Coupe | msrp_max_usd | 132700 | 112700 |
 | 41064 | 2019 Mercedes-Benz AMG GT Roadster | msrp_max_usd | 132700 | 124700 |
+| 41103 | 2019 Chevrolet Silverado C10 2WD | msrp_max_usd | 53300 | 37300 |
+| 41107 | 2019 GMC Sierra C10 2WD | msrp_max_usd | 55000 | 36200 |
+| 41110 | 2019 Chevrolet Silverado K10 4WD | msrp_max_usd | 56600 | 40600 |
+| 41110 | 2019 Chevrolet Silverado K10 4WD | msrp_min_usd | 35500 | 32900 |
+| 41111 | 2019 Chevrolet Silverado K10 4WD TrailBoss | msrp_max_usd | 48600 | 42200 |
+| 41115 | 2019 GMC Sierra K10 4WD | msrp_max_usd | 58300 | 39500 |
 | 41139 | 2019 Mercedes-Benz AMG GT 63 4matic Plus | msrp_max_usd | 159000 | 136500 |
 | 41151 | 2019 Fiat 500 Abarth | msrp_max_usd | 21990 | 20495 |
 | 41151 | 2019 Fiat 500 Abarth | msrp_min_usd | 16245 | 20495 |
 | 41166 | 2019 Toyota Tacoma 4WD TRD PRO | msrp_min_usd | 31575 | 45665 |
 | 41167 | 2019 Toyota Tacoma 4WD TRD PRO | msrp_min_usd | 35135 | 42960 |
+| 41172 | 2019 Chevrolet Blazer FWD | msrp_max_usd | 42700 | 32300 |
 | 41268 | 2019 Porsche Panamera Turbo | msrp_max_usd | 161900 | 151500 |
 | 41308 | 2018 Porsche Macan Turbo Kit | msrp_max_usd | 87700 | 77200 |
 | 41308 | 2018 Porsche Macan Turbo Kit | msrp_min_usd | 55400 | 77200 |
+| 41362 | 2020 Jeep Gladiator Pickup 4WD | msrp_min_usd | 33545 | 45720 |
+| 41363 | 2020 Jeep Gladiator Pickup 4WD | msrp_max_usd | 45720 | 43875 |
+| 41445 | 2020 Land Rover Range Rover Velar P380 | msrp_min_usd | 62200 | 75300 |
 | 41447 | 2020 Jaguar F-Type AWD Coupe | msrp_max_usd | 123600 | 101800 |
 | 41448 | 2020 Jaguar F-Type AWD Convertible | msrp_max_usd | 126700 | 104900 |
+| 41578 | 2020 GMC Yukon C1500 XL 2WD | msrp_max_usd | 69500 | 60400 |
+| 41588 | 2020 GMC Yukon K1500 XL 4WD | msrp_max_usd | 72500 | 63400 |
 | 41590 | 2020 GMC Yukon K1500 XL 4WD | msrp_min_usd | 55400 | 72500 |
+| 41592 | 2019 Audi A6 quattro | msrp_max_usd | 67100 | 57800 |
 | 41595 | 2020 Audi R8 Spyder AWD | msrp_max_usd | 208100 | 182100 |
 | 41595 | 2020 Audi R8 Spyder AWD | msrp_min_usd | 169900 | 182100 |
-| 41632 | 2020 GMC Yukon K1500 XL 4WD | msrp_max_usd | 72500 | 63400 |
 | 41643 | 2020 Jaguar F-Type SVR AWD Coupe | msrp_min_usd | 101800 | 123600 |
 | 41644 | 2020 Jaguar F-Type SVR AWD Convertible | msrp_min_usd | 104900 | 126700 |
 | 41666 | 2020 BMW X3 M | msrp_max_usd | 76900 | 69900 |
@@ -911,6 +1861,7 @@ None.
 | 41669 | 2020 BMW X4 M Competition | msrp_min_usd | 73400 | 80400 |
 | 41731 | 2020 Maserati Ghibli S | msrp_max_usd | 87300 | 80500 |
 | 41731 | 2020 Maserati Ghibli S | msrp_min_usd | 75500 | 80500 |
+| 41765 | 2020 Jeep Wrangler Unlimited 4WD | msrp_min_usd | 31795 | 43450 |
 | 41773 | 2020 BMW X5 xDrive50i | msrp_max_usd | 82150 | 76150 |
 | 41774 | 2020 BMW X5 M50i | msrp_min_usd | 76150 | 82150 |
 | 41776 | 2020 BMW X7 xDrive50i | msrp_max_usd | 99600 | 92600 |
@@ -919,8 +1870,10 @@ None.
 | 41784 | 2020 Maserati Levante S | msrp_min_usd | 77500 | 88000 |
 | 41786 | 2020 Maserati Levante GTS | msrp_max_usd | 171500 | 122000 |
 | 41787 | 2020 Maserati Levante Trofeo | msrp_min_usd | 122000 | 171500 |
+| 41818 | 2020 Chevrolet Silverado 2WD | msrp_max_usd | 53300 | 37300 |
 | 41824 | 2020 Chevrolet Silverado 2WD | msrp_max_usd | 53300 | 41500 |
 | 41824 | 2020 Chevrolet Silverado 2WD | msrp_min_usd | 28300 | 36900 |
+| 41825 | 2020 GMC Sierra 2WD | msrp_max_usd | 55000 | 36200 |
 | 41826 | 2020 GMC Sierra 2WD | msrp_min_usd | 29600 | 44300 |
 | 41833 | 2020 Chevrolet Silverado 4WD | msrp_max_usd | 56800 | 49000 |
 | 41833 | 2020 Chevrolet Silverado 4WD | msrp_min_usd | 35500 | 46300 |
@@ -931,30 +1884,43 @@ None.
 | 41837 | 2020 Chevrolet Silverado 4WD | msrp_min_usd | 35500 | 40200 |
 | 41843 | 2020 Chevrolet Silverado 4WD | msrp_max_usd | 56800 | 44800 |
 | 41843 | 2020 Chevrolet Silverado 4WD | msrp_min_usd | 35500 | 40200 |
+| 41844 | 2020 Chevrolet Silverado 4WD | msrp_max_usd | 56800 | 40600 |
+| 41844 | 2020 Chevrolet Silverado 4WD | msrp_min_usd | 35500 | 32900 |
 | 41848 | 2020 GMC Sierra 4WD | msrp_min_usd | 34200 | 47800 |
 | 41850 | 2020 GMC Sierra 4WD | msrp_max_usd | 58500 | 46300 |
 | 41850 | 2020 GMC Sierra 4WD | msrp_min_usd | 34200 | 41100 |
 | 41857 | 2020 GMC Sierra 4WD | msrp_max_usd | 58500 | 46300 |
 | 41857 | 2020 GMC Sierra 4WD | msrp_min_usd | 34200 | 41100 |
+| 41858 | 2020 GMC Sierra 4WD | msrp_max_usd | 58500 | 39500 |
 | 41891 | 2020 Chevrolet Silverado 2WD | msrp_min_usd | 28300 | 43000 |
+| 41931 | 2020 Mercedes-Benz Metris (Cargo Van) | msrp_max_usd | 31390 | 31910 |
+| 41932 | 2020 Mercedes-Benz Metris (Cargo Van, LWB) | msrp_min_usd | 31910 | 27180 |
+| 41933 | 2020 Mercedes-Benz Metris (Passenger Van) | msrp_max_usd | 33580 | 31350 |
 | 41990 | 2020 BMW M8 Coupe | msrp_max_usd | 146000 | 133000 |
 | 41991 | 2020 BMW M8 Competition Coupe | msrp_min_usd | 133000 | 146000 |
 | 41992 | 2020 BMW M8 Convertible | msrp_max_usd | 155500 | 142500 |
 | 41993 | 2020 BMW M8 Competition Convertible | msrp_min_usd | 142500 | 155500 |
 | 41998 | 2020 Rolls-Royce Dawn | msrp_max_usd | 406500 | 356500 |
+| 42001 | 2020 Audi A6 quattro | msrp_max_usd | 69700 | 64800 |
 | 42002 | 2020 BMW M5 | msrp_max_usd | 110000 | 102700 |
 | 42003 | 2020 BMW M5 Competition | msrp_min_usd | 102700 | 110000 |
-| 42004 | 2020 BMW M8 Gran Coupe | msrp_max_usd | 146000 | 133000 |
+| 42004 | 2020 BMW M8 Gran Coupe | msrp_max_usd | 146000 | 143000 |
+| 42004 | 2020 BMW M8 Gran Coupe | msrp_min_usd | 133000 | 130000 |
 | 42006 | 2020 Rolls-Royce Wraith | msrp_max_usd | 380000 | 330000 |
 | 42020 | 2020 Rolls-Royce Phantom | msrp_max_usd | 535000 | 455000 |
 | 42021 | 2020 Rolls-Royce Phantom EWB | msrp_min_usd | 455000 | 535000 |
 | 42028 | 2020 Rolls-Royce Cullinan | msrp_max_usd | 382000 | 330000 |
 | 42029 | 2020 Rolls-Royce Cullinan Black Badge | msrp_min_usd | 330000 | 382000 |
+| 42061 | 2019 Audi A8 L | msrp_min_usd | 83800 | 96800 |
 | 42062 | 2020 Mercedes-Benz AMG GT C Roadster | msrp_max_usd | 189750 | 162400 |
 | 42084 | 2020 Nissan Pathfinder 4WD | msrp_max_usd | 44910 | 40080 |
 | 42091 | 2020 Mercedes-Benz AMG GT R Roadster | msrp_min_usd | 162400 | 162900 |
 | 42122 | 2020 Mercedes-Benz AMG GT 63 4matic Plus | msrp_max_usd | 161200 | 140250 |
 | 42236 | 2020 BMW M8 Competition Gran Coupe | msrp_min_usd | 133000 | 146000 |
+| 42241 | 2020 Audi A8 L | msrp_min_usd | 85200 | 96800 |
+| 42294 | 2020 Audi A6 quattro | msrp_min_usd | 54900 | 59800 |
+| 42306 | 2020 Audi A8 L | msrp_max_usd | 96800 | 85200 |
+| 42310 | 2020 Audi Q7 | msrp_min_usd | 54800 | 60800 |
 | 42408 | 2020 Porsche 911 Carrera | msrp_max_usd | 113300 | 110200 |
 | 42409 | 2020 Porsche 911 Carrera Cabriolet | msrp_max_usd | 126100 | 110200 |
 | 42438 | 2020 Mazda MX-5 | msrp_max_usd | 34750 | 34425 |
@@ -963,11 +1929,16 @@ None.
 | 42444 | 2020 BMW X5 M Competition | msrp_min_usd | 105100 | 114100 |
 | 42445 | 2020 BMW X6 M | msrp_max_usd | 117600 | 108600 |
 | 42446 | 2020 BMW X6 M Competition | msrp_min_usd | 108600 | 117600 |
+| 42456 | 2020 Jeep Wrangler 4WD | msrp_max_usd | 43450 | 49750 |
+| 42456 | 2020 Jeep Wrangler 4WD | msrp_min_usd | 28295 | 43450 |
 | 42463 | 2020 Cadillac CT4 | msrp_max_usd | 44495 | 38595 |
+| 42490 | 2020 Porsche Cayenne Coupe | msrp_max_usd | 75300 | 88600 |
 | 42503 | 2020 Porsche Macan GTS | msrp_max_usd | 83600 | 71300 |
 | 42504 | 2020 Porsche Macan Turbo | msrp_min_usd | 71300 | 83600 |
 | 42535 | 2021 MINI John Cooper Works Hardtop | msrp_max_usd | 44900 | 32400 |
 | 42589 | 2021 Toyota Corolla XSE | msrp_min_usd | 25170 | 25925 |
+| 42775 | 2021 Audi A7 quattro | msrp_max_usd | 80250 | 78350 |
+| 42794 | 2020 Land Rover Range Rover MHEV | msrp_max_usd | 130300 | 96150 |
 | 42820 | 2021 Rolls-Royce Dawn | msrp_max_usd | 421000 | 370000 |
 | 42821 | 2021 Rolls-Royce Dawn Black Badge | msrp_min_usd | 370000 | 421000 |
 | 42831 | 2021 Rolls-Royce Wraith | msrp_max_usd | 395500 | 344500 |
@@ -976,7 +1947,11 @@ None.
 | 42843 | 2021 Rolls-Royce Phantom EWB | msrp_min_usd | 458000 | 538000 |
 | 42846 | 2021 Rolls-Royce Cullinan | msrp_max_usd | 388000 | 335000 |
 | 42847 | 2021 Rolls-Royce Cullinan Black Badge | msrp_min_usd | 335000 | 388000 |
+| 42980 | 2021 Mercedes-Benz AMG GLS63 4matic Plus | msrp_min_usd | 113950 | 132100 |
+| 43006 | 2021 Ram 1500 2WD | msrp_max_usd | 56950 | 52580 |
+| 43014 | 2021 Ram 1500 4WD | msrp_max_usd | 60450 | 56080 |
 | 43017 | 2021 Ram 1500 4WD | msrp_max_usd | 70325 | 60950 |
+| 43027 | 2021 Audi Q8 | msrp_max_usd | 208100 | 77850 |
 | 43090 | 2021 Chevrolet Silverado 2WD | msrp_min_usd | 29300 | 49400 |
 | 43094 | 2021 GMC Sierra 2WD | msrp_min_usd | 30100 | 47500 |
 | 43096 | 2021 Chevrolet Silverado 4WD | msrp_max_usd | 57700 | 51800 |
@@ -984,18 +1959,25 @@ None.
 | 43099 | 2021 Chevrolet Silverado 4WD | msrp_max_usd | 57700 | 53000 |
 | 43099 | 2021 Chevrolet Silverado 4WD | msrp_min_usd | 33900 | 52700 |
 | 43101 | 2021 Chevrolet Silverado 4WD | msrp_min_usd | 33900 | 57400 |
+| 43103 | 2021 Chevrolet Silverado 4WD TrailBoss | msrp_max_usd | 51800 | 44400 |
+| 43103 | 2021 Chevrolet Silverado 4WD TrailBoss | msrp_min_usd | 48900 | 44100 |
+| 43104 | 2021 Chevrolet Silverado 4WD | msrp_max_usd | 57700 | 42500 |
 | 43109 | 2021 GMC Sierra 4WD | msrp_max_usd | 59600 | 55900 |
 | 43109 | 2021 GMC Sierra 4WD | msrp_min_usd | 37300 | 55900 |
 | 43111 | 2021 GMC Sierra 4WD | msrp_min_usd | 37300 | 50800 |
 | 43113 | 2021 GMC Sierra 4WD | msrp_max_usd | 59600 | 54700 |
 | 43113 | 2021 GMC Sierra 4WD | msrp_min_usd | 37300 | 54700 |
+| 43115 | 2021 GMC Sierra 4WD | msrp_max_usd | 59600 | 40000 |
+| 43115 | 2021 GMC Sierra 4WD | msrp_min_usd | 37300 | 34700 |
 | 43149 | 2021 Cadillac CT4 | msrp_max_usd | 44895 | 38695 |
 | 43180 | 2021 Maserati Ghibli S | msrp_max_usd | 86190 | 79390 |
 | 43180 | 2021 Maserati Ghibli S | msrp_min_usd | 74390 | 79390 |
+| 43185 | 2021 Chevrolet Silverado 2WD | msrp_max_usd | 53900 | 38900 |
 | 43186 | 2021 Chevrolet Silverado 2WD | msrp_max_usd | 53900 | 43900 |
 | 43186 | 2021 Chevrolet Silverado 2WD | msrp_min_usd | 29300 | 40300 |
 | 43187 | 2021 Chevrolet Silverado 2WD | msrp_max_usd | 53900 | 43900 |
 | 43187 | 2021 Chevrolet Silverado 2WD | msrp_min_usd | 29300 | 40300 |
+| 43188 | 2021 GMC Sierra 2WD | msrp_max_usd | 55800 | 36400 |
 | 43189 | 2021 GMC Sierra 2WD | msrp_max_usd | 55800 | 45700 |
 | 43189 | 2021 GMC Sierra 2WD | msrp_min_usd | 30100 | 41400 |
 | 43192 | 2021 Chevrolet Silverado 4WD | msrp_max_usd | 57700 | 47500 |
@@ -1008,10 +1990,13 @@ None.
 | 43218 | 2021 Porsche 718 Cayman | msrp_max_usd | 68900 | 59900 |
 | 43224 | 2021 Porsche 718 Boxster T | msrp_min_usd | 62000 | 71000 |
 | 43226 | 2021 Porsche 718 Cayman T | msrp_min_usd | 59900 | 68900 |
+| 43228 | 2021 Audi A5 quattro | msrp_max_usd | 53450 | 53750 |
+| 43276 | 2021 Audi Q5 | msrp_max_usd | 61700 | 54000 |
 | 43298 | 2021 Toyota Corolla APEX | msrp_max_usd | 25925 | 25170 |
 | 43323 | 2021 Audi R8 2WD | msrp_max_usd | 154900 | 142700 |
 | 43324 | 2021 Audi R8 Spyder 2WD | msrp_min_usd | 142700 | 154900 |
 | 43364 | 2021 Honda Accord Hybrid | msrp_max_usd | 36240 | 32690 |
+| 43380 | 2021 Porsche Cayenne Coupe | msrp_max_usd | 76500 | 89900 |
 | 43382 | 2021 Porsche Cayenne GTS | msrp_max_usd | 127800 | 107300 |
 | 43385 | 2021 Porsche Cayenne Turbo | msrp_min_usd | 107300 | 127800 |
 | 43428 | 2021 Porsche 911 Turbo | msrp_max_usd | 216300 | 183600 |
@@ -1026,6 +2011,8 @@ None.
 | 43522 | 2021 Mercedes-Benz AMG GT C Roadster | msrp_max_usd | 325000 | 165100 |
 | 43522 | 2021 Mercedes-Benz AMG GT C Roadster | msrp_min_usd | 118600 | 165100 |
 | 43565 | 2021 Mercedes-Benz AMG GT 63 4matic Plus | msrp_max_usd | 161900 | 140600 |
+| 43620 | 2021 Mercedes-Benz Metris (Cargo Van) | msrp_max_usd | 32630 | 33155 |
+| 43621 | 2021 Mercedes-Benz Metris (Cargo Van, LWB) | msrp_min_usd | 33155 | 32630 |
 | 43625 | 2021 Mazda MX-5 | msrp_max_usd | 35050 | 34525 |
 | 43626 | 2021 Mazda MX-5 | msrp_min_usd | 26830 | 28180 |
 | 43728 | 2021 Porsche Panamera 4 | msrp_max_usd | 105000 | 91800 |
@@ -1046,6 +2033,11 @@ None.
 | 44076 | 2022 Toyota Corolla XSE | msrp_min_usd | 25570 | 26325 |
 | 44077 | 2022 Toyota Corolla APEX | msrp_max_usd | 26325 | 25570 |
 | 44102 | 2022 Bentley Continental GT V8 Convertible | msrp_max_usd | 319800 | 254100 |
+| 44119 | 2022 Audi A6 quattro | msrp_max_usd | 69500 | 59800 |
+| 44124 | 2022 Audi A6 quattro | msrp_min_usd | 55900 | 59800 |
+| 44154 | 2022 Audi Q7 quattro | msrp_min_usd | 57500 | 62500 |
+| 44186 | 2022 Volvo S60 B5 | msrp_max_usd | 42250 | 43600 |
+| 44187 | 2022 Volvo S60 B5 AWD | msrp_max_usd | 44550 | 45900 |
 | 44233 | 2022 Cadillac CT4 | msrp_max_usd | 45895 | 39795 |
 | 44254 | 2022 Rolls-Royce Cullinan | msrp_max_usd | 394500 | 341500 |
 | 44255 | 2022 Rolls-Royce Cullinan Black Badge | msrp_min_usd | 341500 | 394500 |
@@ -1062,6 +2054,9 @@ None.
 | 44341 | 2022 Maserati Levante Trofeo | msrp_min_usd | 115400 | 153100 |
 | 44375 | 2022 Porsche 911 Turbo | msrp_max_usd | 219800 | 187100 |
 | 44376 | 2022 Porsche 911 Turbo Cabriolet | msrp_max_usd | 219800 | 187100 |
+| 44394 | 2022 Ram 1500 2WD | msrp_max_usd | 62785 | 57770 |
+| 44398 | 2022 Ram 1500 HFE 2WD | msrp_max_usd | 46006 | 38137 |
+| 44400 | 2022 Ram 1500 4WD | msrp_max_usd | 66285 | 61270 |
 | 44402 | 2022 Ram 1500 4WD | msrp_max_usd | 78790 | 66285 |
 | 44427 | 2022 Porsche 911 Targa 4S | msrp_min_usd | 124400 | 137200 |
 | 44429 | 2022 Porsche 911 Targa 4 | msrp_min_usd | 108500 | 121300 |
@@ -1078,6 +2073,9 @@ None.
 | 44577 | 2022 Porsche Panamera Turbo S/Exec/ST | msrp_max_usd | 190200 | 179800 |
 | 44577 | 2022 Porsche Panamera Turbo S/Exec/ST | msrp_min_usd | 130700 | 179800 |
 | 44578 | 2022 Porsche Panamera GTS | msrp_max_usd | 190200 | 130700 |
+| 44640 | 2022 GMC Sierra 4WD | msrp_max_usd | 81900 | 76500 |
+| 44640 | 2022 GMC Sierra 4WD | msrp_min_usd | 40000 | 76500 |
+| 44675 | 2022 Mercedes-Benz AMG GLE53 4matic Plus | msrp_max_usd | 78450 | 74150 |
 | 44727 | 2022 Chevrolet Silverado 2WD | msrp_min_usd | 34600 | 50600 |
 | 44728 | 2022 Chevrolet Silverado 2WD | msrp_max_usd | 59800 | 48400 |
 | 44729 | 2022 Chevrolet Silverado 2WD | msrp_max_usd | 59800 | 48400 |
@@ -1096,6 +2094,9 @@ None.
 | 44749 | 2022 GMC Sierra 4WD | msrp_min_usd | 40000 | 81900 |
 | 44750 | 2022 GMC Sierra 4WD | msrp_max_usd | 81900 | 54500 |
 | 44751 | 2022 GMC Sierra 4WD | msrp_max_usd | 81900 | 54500 |
+| 44912 | 2022 Jeep Wrangler 4dr 4WD | msrp_max_usd | 79595 | 49940 |
+| 44912 | 2022 Jeep Wrangler 4dr 4WD | msrp_min_usd | 34045 | 49940 |
+| 44951 | 2022 Mercedes-Benz Metris (Passenger Van) | msrp_min_usd | 34900 | 38600 |
 | 44993 | 2022 Ford Bronco 4WD | msrp_max_usd | 68500 | 51225 |
 | 44996 | 2022 Ford Bronco Black Diamond 4WD | msrp_max_usd | 40840 | 40045 |
 | 45002 | 2022 Ford Bronco Sasquatch 4WD | msrp_min_usd | 37950 | 38745 |
@@ -1112,12 +2113,16 @@ None.
 | 45169 | 2022 GMC Sierra 4WD | msrp_min_usd | 40000 | 55300 |
 | 45170 | 2022 GMC Sierra 4WD | msrp_max_usd | 81900 | 66600 |
 | 45170 | 2022 GMC Sierra 4WD | msrp_min_usd | 40000 | 55300 |
+| 45217 | 2022 Land Rover New Range Rover P400 MHEV | msrp_max_usd | 104000 | 110000 |
+| 45218 | 2022 Land Rover New Range Rover P400 LWB MHEV | msrp_min_usd | 110000 | 104000 |
 | 45221 | 2023 MINI Cooper Convertible | msrp_min_usd | 28400 | 32400 |
 | 45222 | 2023 MINI Cooper Convertible | msrp_max_usd | 32400 | 28400 |
 | 45227 | 2023 MINI Cooper Hardtop 2 door | msrp_min_usd | 23400 | 27400 |
 | 45228 | 2023 MINI Cooper Hardtop 2 door | msrp_max_usd | 27400 | 23400 |
 | 45229 | 2023 MINI Cooper Hardtop 4 door | msrp_min_usd | 24400 | 28400 |
 | 45230 | 2023 MINI Cooper Hardtop 4 door | msrp_max_usd | 28400 | 24400 |
+| 45233 | 2023 BMW Alpina B8 Gran Coupe | msrp_max_usd | 102500 | 144900 |
+| 45233 | 2023 BMW Alpina B8 Gran Coupe | msrp_min_usd | 102500 | 144900 |
 | 45260 | 2023 MINI Cooper S Convertible | msrp_min_usd | 31900 | 35900 |
 | 45261 | 2023 MINI Cooper S Convertible | msrp_max_usd | 35900 | 31900 |
 | 45267 | 2023 MINI Cooper S Hardtop 2 door | msrp_min_usd | 26900 | 30900 |
@@ -1130,14 +2135,25 @@ None.
 | 45392 | 2023 Maserati Levante GT | msrp_max_usd | 101400 | 90700 |
 | 45393 | 2023 Maserati Levante Modena V8 | msrp_max_usd | 167000 | 127600 |
 | 45394 | 2023 Maserati Levante Trofeo | msrp_min_usd | 127600 | 167000 |
+| 45455 | 2023 Land Rover Range Rover Velar P400 MHEV | msrp_max_usd | 101000 | 79200 |
+| 45459 | 2023 Land Rover New Range Rover P400 LWB MHEV | msrp_min_usd | 107000 | 101000 |
+| 45497 | 2023 BMW M440i Gran Coupe | msrp_max_usd | 57450 | 58250 |
+| 45497 | 2023 BMW M440i Gran Coupe | msrp_min_usd | 57450 | 58250 |
+| 45498 | 2023 BMW M440i xDrive Gran Coupe | msrp_max_usd | 59450 | 60250 |
+| 45498 | 2023 BMW M440i xDrive Gran Coupe | msrp_min_usd | 59450 | 60250 |
 | 45501 | 2023 Cadillac CT4 | msrp_max_usd | 46595 | 40495 |
+| 45629 | 2023 Audi Q7 | msrp_min_usd | 59200 | 64800 |
 | 45653 | 2023 Volkswagen GLI | msrp_max_usd | 32385 | 31585 |
 | 45654 | 2023 Volkswagen GLI | msrp_min_usd | 31585 | 32385 |
+| 45655 | 2023 Audi A6 quattro | msrp_max_usd | 70500 | 60800 |
+| 45657 | 2023 Audi A6 quattro | msrp_min_usd | 56900 | 60800 |
 | 45667 | 2023 Rolls-Royce Ghost | msrp_max_usd | 393500 | 388000 |
 | 45668 | 2023 Rolls-Royce Ghost Extended | msrp_max_usd | 393500 | 388000 |
 | 45669 | 2023 Rolls-Royce Ghost Black Badge | msrp_min_usd | 340500 | 393500 |
 | 45676 | 2023 Rolls-Royce Cullinan | msrp_max_usd | 401500 | 348500 |
 | 45677 | 2023 Rolls-Royce Cullinan Black Badge | msrp_min_usd | 348500 | 401500 |
+| 45684 | 2023 Audi Q5 S-Line quattro | msrp_max_usd | 67000 | 57400 |
+| 45706 | 2023 Audi Q7 | msrp_max_usd | 74400 | 63300 |
 | 45729 | 2023 Porsche Panamera 4S | msrp_min_usd | 97000 | 110900 |
 | 45730 | 2023 Porsche Panamera 4S Executive | msrp_min_usd | 103700 | 122200 |
 | 45731 | 2023 Porsche Panamera 4S ST | msrp_max_usd | 122200 | 117100 |
@@ -1159,16 +2175,17 @@ None.
 | 45789 | 2023 Chevrolet Silverado 4WD | msrp_min_usd | 40900 | 56300 |
 | 45793 | 2023 Chevrolet Silverado 4WD | msrp_min_usd | 40900 | 56300 |
 | 45799 | 2023 Chevrolet Silverado 4WD | msrp_max_usd | 65900 | 58300 |
+| 45800 | 2023 GMC Sierra 4WD | msrp_min_usd | 41700 | 82100 |
 | 45804 | 2023 GMC Sierra 4WD | msrp_max_usd | 82100 | 58100 |
 | 45805 | 2023 GMC Sierra 4WD | msrp_max_usd | 82100 | 69500 |
 | 45805 | 2023 GMC Sierra 4WD | msrp_min_usd | 41700 | 59000 |
 | 45806 | 2023 GMC Sierra 4WD | msrp_max_usd | 82100 | 69500 |
 | 45806 | 2023 GMC Sierra 4WD | msrp_min_usd | 41700 | 59000 |
-| 45808 | 2023 GMC Sierra 4WD | msrp_min_usd | 41700 | 82100 |
-| 45810 | 2023 GMC Sierra 4WD | msrp_min_usd | 41700 | 82100 |
 | 45814 | 2023 GMC Sierra 4WD | msrp_max_usd | 82100 | 58100 |
 | 45834 | 2023 Porsche Macan | msrp_max_usd | 63100 | 57500 |
 | 45836 | 2023 Porsche Macan T | msrp_min_usd | 57500 | 63100 |
+| 45841 | 2023 Jeep Wagoneer 2WD | msrp_max_usd | 71220 | 58995 |
+| 45847 | 2023 Jeep Wagoneer 4WD | msrp_max_usd | 74220 | 61995 |
 | 45887 | 2023 Nissan Pathfinder 4WD | msrp_max_usd | 43140 | 40040 |
 | 45916 | 2023 Porsche 718 Boxster T | msrp_min_usd | 65500 | 74600 |
 | 45966 | 2023 Porsche 718 Boxster | msrp_max_usd | 77500 | 65500 |
@@ -1176,6 +2193,8 @@ None.
 | 45973 | 2023 Porsche 718 Cayman GT4 | msrp_min_usd | 90300 | 106500 |
 | 45979 | 2023 Mercedes-Benz GLC300 4matic Coupe | msrp_min_usd | 49100 | 54700 |
 | 45980 | 2023 Lamborghini Urus S | msrp_max_usd | 260676 | 229268 |
+| 46060 | 2023 Mercedes-Benz Metris (Cargo Van) | msrp_max_usd | 39600 | 40200 |
+| 46061 | 2023 Mercedes-Benz Metris (Cargo Van, LWB) | msrp_min_usd | 40200 | 39600 |
 | 46102 | 2023 Porsche 911 Targa 4S | msrp_min_usd | 130300 | 143100 |
 | 46104 | 2023 Porsche 911 Targa 4 | msrp_min_usd | 113400 | 126200 |
 | 46111 | 2023 Porsche 911 Carrera 4 GTS Cabriolet | msrp_max_usd | 186200 | 162700 |
@@ -1185,36 +2204,58 @@ None.
 | 46191 | 2023 Ford Bronco 4WD | msrp_max_usd | 76580 | 69185 |
 | 46196 | 2023 Ford Bronco Black Diamond 4WD | msrp_max_usd | 46295 | 42240 |
 | 46199 | 2023 Ford Bronco Sasquatch 4WD | msrp_min_usd | 40750 | 41545 |
+| 46224 | 2023 Ram 1500 2WD | msrp_max_usd | 64100 | 59385 |
+| 46225 | 2023 Ram 1500 2WD | msrp_min_usd | 37410 | 43455 |
+| 46227 | 2023 Ram 1500 4WD | msrp_max_usd | 67950 | 63235 |
+| 46228 | 2023 Ram 1500 4WD | msrp_min_usd | 41260 | 47305 |
 | 46318 | 2023 Mercedes-Benz AMG GT 63 4matic Plus | msrp_max_usd | 170350 | 149200 |
 | 46334 | 2023 Mazda MX-5 | msrp_max_usd | 38950 | 36300 |
 | 46334 | 2023 Mazda MX-5 | msrp_min_usd | 28050 | 33550 |
 | 46422 | 2023 Honda Pilot AWD | msrp_max_usd | 52030 | 44350 |
 | 46423 | 2023 Honda Pilot AWD Touring/Elite/Black | msrp_min_usd | 38050 | 48550 |
+| 46497 | 2024 BMW Alpina B8 Gran Coupe | msrp_max_usd | 106300 | 149300 |
+| 46497 | 2024 BMW Alpina B8 Gran Coupe | msrp_min_usd | 106300 | 149300 |
+| 46526 | 2024 BMW M440i Gran Coupe | msrp_max_usd | 61050 | 61450 |
+| 46526 | 2024 BMW M440i Gran Coupe | msrp_min_usd | 61050 | 61450 |
 | 46540 | 2024 Subaru Crosstrek AWD | msrp_max_usd | 32195 | 31095 |
+| 46547 | 2024 BMW X5 M Competition | msrp_min_usd | 72500 | 122300 |
+| 46607 | 2024 Mazda CX-90 4WD | msrp_max_usd | 55950 | 48900 |
+| 46608 | 2024 Mazda CX-90 4WD | msrp_min_usd | 37845 | 49850 |
 | 46743 | 2024 Toyota Grand Highlander LE/XLE | msrp_max_usd | 48110 | 43320 |
 | 46744 | 2024 Toyota Grand Highlander Limited | msrp_min_usd | 43320 | 48110 |
 | 46770 | 2024 Cadillac CT4 | msrp_max_usd | 47095 | 40695 |
 | 46813 | 2024 Chevrolet Silverado 2WD | msrp_min_usd | 36800 | 57200 |
-| 46818 | 2024 GMC Sierra 2WD | msrp_min_usd | 37700 | 66600 |
+| 46816 | 2024 GMC Sierra 2WD | msrp_min_usd | 37700 | 66600 |
 | 46819 | 2024 GMC Sierra 2WD | msrp_max_usd | 66600 | 54800 |
 | 46819 | 2024 GMC Sierra 2WD | msrp_min_usd | 37700 | 54800 |
-| 46830 | 2024 Chevrolet Silverado 4WD | msrp_min_usd | 41400 | 60500 |
-| 46846 | 2024 GMC Sierra 4WD | msrp_min_usd | 42300 | 69900 |
+| 46821 | 2024 Ram 1500 2WD | msrp_max_usd | 66110 | 61395 |
+| 46822 | 2024 Ram 1500 2WD | msrp_min_usd | 39420 | 45465 |
+| 46823 | 2024 Chevrolet Silverado 4WD | msrp_min_usd | 41400 | 60500 |
+| 46839 | 2024 GMC Sierra 4WD | msrp_min_usd | 42300 | 69900 |
 | 46848 | 2024 GMC Sierra 4WD | msrp_max_usd | 82500 | 58400 |
 | 46848 | 2024 GMC Sierra 4WD | msrp_min_usd | 42300 | 57900 |
+| 46853 | 2024 Ram 1500 4WD | msrp_max_usd | 69960 | 65245 |
 | 46895 | 2024 Porsche Macan | msrp_max_usd | 66500 | 60900 |
 | 47014 | 2024 Porsche 911 GT3 | msrp_max_usd | 241300 | 182900 |
 | 47016 | 2024 Porsche 911 GT3 Touring | msrp_max_usd | 241300 | 182900 |
 | 47033 | 2024 Porsche 911 Turbo Cabriolet | msrp_max_usd | 243200 | 210000 |
 | 47057 | 2024 Volkswagen GLI | msrp_max_usd | 32585 | 31785 |
+| 47059 | 2024 Audi A6 quattro | msrp_max_usd | 71700 | 61600 |
+| 47062 | 2024 Audi A6 quattro | msrp_min_usd | 58100 | 62600 |
 | 47111 | 2024 GMC Canyon 4WD | msrp_max_usd | 54300 | 51000 |
 | 47112 | 2024 Chevrolet Silverado 2WD | msrp_max_usd | 62700 | 50700 |
 | 47114 | 2024 GMC Sierra 2WD | msrp_max_usd | 66600 | 53400 |
 | 47122 | 2024 Chevrolet Silverado 4WD | msrp_max_usd | 66500 | 54000 |
 | 47125 | 2024 GMC Sierra 4WD | msrp_max_usd | 82500 | 57000 |
+| 47144 | 2024 Audi Q5 S line quattro | msrp_max_usd | 67700 | 58100 |
+| 47149 | 2024 Lexus RX 350h AWD | msrp_max_usd | 59880 | 69230 |
 | 47159 | 2024 Porsche Macan T | msrp_min_usd | 60900 | 66500 |
+| 47174 | 2024 Audi Q7 quattro | msrp_min_usd | 59500 | 65300 |
+| 47177 | 2024 Audi Q7 quattro | msrp_max_usd | 75100 | 63300 |
 | 47182 | 2024 Honda Pilot AWD | msrp_max_usd | 52480 | 44800 |
 | 47183 | 2024 Honda Pilot AWD Touring/Elite/Black | msrp_min_usd | 39190 | 49000 |
+| 47267 | 2024 Land Rover Range Rover P400 MHEV | msrp_max_usd | 107400 | 113400 |
+| 47268 | 2024 Land Rover Range Rover P400 LWB MHEV | msrp_min_usd | 113400 | 107400 |
 | 47303 | 2024 Porsche 911 Targa 4S | msrp_min_usd | 138600 | 151400 |
 | 47305 | 2024 Porsche 911 Targa 4 | msrp_min_usd | 121700 | 134500 |
 | 47312 | 2024 Porsche 911 Carrera 4 GTS Cabriolet | msrp_max_usd | 200700 | 171000 |
@@ -1226,6 +2267,7 @@ None.
 | 47327 | 2024 Lexus IS 350 AWD | msrp_min_usd | 42085 | 43945 |
 | 47564 | 2024 Mercedes-Benz AMG GT 55 4matic Plus (coupe) | msrp_max_usd | 175900 | 134900 |
 | 47565 | 2024 Mercedes-Benz AMG GT 63 4matic Plus (coupe) | msrp_min_usd | 134900 | 175900 |
+| 47578 | 2024 Mercedes-Benz E450 4matic | msrp_max_usd | 68100 | 74700 |
 | 47594 | 2024 Chevrolet Colorado 4WD | msrp_max_usd | 46800 | 40200 |
 | 47601 | 2024 Toyota Tacoma SR5/Sport/Off-Road/Limited 4WD | msrp_min_usd | 34700 | 39400 |
 | 47644 | 2024 Ford Bronco 4WD | msrp_max_usd | 51385 | 40370 |
@@ -1237,14 +2279,22 @@ None.
 | 47692 | 2023 Porsche Panamera Turbo S Executive | msrp_min_usd | 135200 | 186400 |
 | 47693 | 2023 Porsche Panamera Turbo S ST | msrp_max_usd | 196800 | 186400 |
 | 47693 | 2023 Porsche Panamera Turbo S ST | msrp_min_usd | 135200 | 186400 |
+| 47715 | 2025 BMW Alpina B8 Gran Coupe | msrp_max_usd | 106300 | 151500 |
+| 47715 | 2025 BMW Alpina B8 Gran Coupe | msrp_min_usd | 106300 | 151500 |
+| 47723 | 2025 Ram 1500 2WD | msrp_max_usd | 60030 | 47685 |
+| 47726 | 2025 Ram 1500 4WD | msrp_max_usd | 87075 | 51535 |
 | 47754 | 2025 Honda Pilot AWD Touring/Elite/Black | msrp_max_usd | 54280 | 52780 |
 | 47754 | 2025 Honda Pilot AWD Touring/Elite/Black | msrp_min_usd | 42000 | 49300 |
+| 47804 | 2025 Audi Q7 | msrp_max_usd | 77900 | 64300 |
+| 47805 | 2025 Audi Q7 | msrp_min_usd | 60500 | 65800 |
+| 48133 | 2025 Mazda CX-70 4WD | msrp_min_usd | 40445 | 52450 |
+| 48293 | 2025 Mazda CX-70 4WD | msrp_max_usd | 55950 | 48900 |
 | 48455 | 2024 Volkswagen GLI | msrp_min_usd | 28085 | 28885 |
 
 ### Trims
 
-- New trims: 24099
-- Trims no longer listed: 0
+- New trims: 31008
+- Trims no longer listed: 3
 - Changed MSRPs: 0
 
 ## New EPA IDs awaiting matches
@@ -1257,13 +2307,13 @@ None.
 
 | Powertrain | Records | Price | MSRP or interval | Total range, plug-ins | Charge-depleting range | All-electric range | Fuel range, others | Horsepower | Battery kWh |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| bev | 1,693 | 1,366 | 932 | 1,693 | 0 | 1,693 | 0 | 397 | 524 |
+| bev | 1,693 | 1,366 | 935 | 1,693 | 0 | 1,693 | 0 | 412 | 524 |
 | cng | 60 | 15 | 15 | 0 | 0 | 0 | 0 | 15 | 0 |
-| diesel | 1,326 | 434 | 434 | 0 | 0 | 0 | 257 | 265 | 0 |
+| diesel | 1,326 | 434 | 434 | 0 | 0 | 0 | 271 | 279 | 0 |
 | fcev | 43 | 31 | 31 | 0 | 0 | 0 | 0 | 29 | 0 |
-| flex | 1,539 | 1,213 | 1,213 | 0 | 0 | 0 | 591 | 717 | 0 |
-| gasoline | 43,626 | 24,978 | 24,978 | 0 | 0 | 0 | 19,996 | 20,126 | 0 |
-| hev | 1,963 | 1,507 | 1,507 | 0 | 0 | 0 | 658 | 671 | 0 |
+| flex | 1,539 | 1,227 | 1,227 | 0 | 0 | 0 | 667 | 808 | 0 |
+| gasoline | 43,626 | 25,463 | 25,463 | 0 | 0 | 0 | 21,225 | 21,301 | 0 |
+| hev | 1,963 | 1,542 | 1,542 | 0 | 0 | 0 | 674 | 1,186 | 0 |
 | other | 30 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | phev | 464 | 416 | 388 | 464 | 464 | 420 | 0 | 259 | 59 |
 
@@ -1277,42 +2327,42 @@ None.
 | 1987 | 1,247 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1988 | 1,130 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1989 | 1,153 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 1990 | 1,078 | 323 | 323 | 0 | 0 | 0 | 300 | 299 | 0 |
-| 1991 | 1,132 | 318 | 318 | 0 | 0 | 0 | 307 | 307 | 0 |
-| 1992 | 1,121 | 341 | 341 | 0 | 0 | 0 | 324 | 330 | 0 |
-| 1993 | 1,093 | 334 | 334 | 0 | 0 | 0 | 320 | 320 | 0 |
-| 1994 | 982 | 329 | 329 | 0 | 0 | 0 | 314 | 308 | 0 |
-| 1995 | 967 | 354 | 354 | 0 | 0 | 0 | 332 | 336 | 0 |
-| 1996 | 773 | 287 | 287 | 0 | 0 | 0 | 277 | 266 | 0 |
-| 1997 | 762 | 256 | 256 | 0 | 0 | 0 | 238 | 249 | 0 |
-| 1998 | 812 | 284 | 284 | 3 | 0 | 3 | 261 | 270 | 0 |
-| 1999 | 852 | 311 | 311 | 7 | 0 | 7 | 299 | 305 | 0 |
-| 2000 | 840 | 119 | 119 | 4 | 0 | 4 | 116 | 114 | 0 |
-| 2001 | 911 | 660 | 660 | 5 | 0 | 5 | 610 | 615 | 0 |
-| 2002 | 975 | 729 | 728 | 2 | 0 | 2 | 670 | 686 | 0 |
-| 2003 | 1,044 | 735 | 735 | 1 | 0 | 1 | 686 | 693 | 0 |
-| 2004 | 1,122 | 821 | 821 | 0 | 0 | 0 | 753 | 760 | 0 |
-| 2005 | 1,166 | 846 | 846 | 0 | 0 | 0 | 763 | 805 | 0 |
-| 2006 | 1,104 | 801 | 801 | 0 | 0 | 0 | 739 | 779 | 0 |
-| 2007 | 1,126 | 813 | 813 | 0 | 0 | 0 | 764 | 783 | 0 |
-| 2008 | 1,187 | 942 | 942 | 1 | 0 | 1 | 832 | 844 | 0 |
-| 2009 | 1,181 | 949 | 949 | 0 | 0 | 0 | 856 | 857 | 0 |
-| 2010 | 1,106 | 1,038 | 1,038 | 0 | 0 | 0 | 772 | 766 | 0 |
-| 2011 | 1,126 | 1,086 | 1,086 | 5 | 1 | 5 | 706 | 718 | 0 |
-| 2012 | 1,146 | 1,093 | 1,091 | 11 | 3 | 11 | 687 | 694 | 0 |
-| 2013 | 1,180 | 1,134 | 1,133 | 18 | 4 | 18 | 693 | 723 | 0 |
-| 2014 | 1,222 | 1,169 | 1,168 | 25 | 10 | 25 | 688 | 715 | 0 |
-| 2015 | 1,281 | 1,221 | 1,217 | 30 | 12 | 30 | 694 | 720 | 0 |
-| 2016 | 1,264 | 1,192 | 1,186 | 49 | 18 | 49 | 693 | 722 | 0 |
-| 2017 | 1,296 | 1,235 | 1,234 | 49 | 19 | 49 | 901 | 931 | 0 |
-| 2018 | 1,350 | 1,286 | 1,285 | 58 | 34 | 58 | 966 | 1,007 | 0 |
-| 2019 | 1,347 | 1,258 | 1,255 | 71 | 36 | 71 | 933 | 956 | 0 |
-| 2020 | 1,258 | 1,178 | 1,175 | 83 | 45 | 83 | 862 | 911 | 0 |
-| 2021 | 1,286 | 1,208 | 1,200 | 101 | 50 | 99 | 811 | 891 | 0 |
-| 2022 | 1,321 | 1,232 | 1,216 | 133 | 44 | 130 | 819 | 944 | 0 |
-| 2023 | 1,330 | 1,259 | 1,226 | 188 | 44 | 184 | 778 | 925 | 118 |
-| 2024 | 1,277 | 1,167 | 1,070 | 289 | 23 | 288 | 614 | 777 | 180 |
-| 2025 | 1,273 | 1,003 | 819 | 393 | 67 | 385 | 124 | 153 | 218 |
+| 1990 | 1,078 | 346 | 346 | 0 | 0 | 0 | 319 | 317 | 0 |
+| 1991 | 1,132 | 334 | 334 | 0 | 0 | 0 | 322 | 323 | 0 |
+| 1992 | 1,121 | 360 | 360 | 0 | 0 | 0 | 341 | 349 | 0 |
+| 1993 | 1,093 | 350 | 350 | 0 | 0 | 0 | 335 | 336 | 0 |
+| 1994 | 982 | 347 | 347 | 0 | 0 | 0 | 331 | 326 | 0 |
+| 1995 | 967 | 375 | 375 | 0 | 0 | 0 | 350 | 357 | 0 |
+| 1996 | 773 | 301 | 301 | 0 | 0 | 0 | 290 | 280 | 0 |
+| 1997 | 762 | 271 | 271 | 0 | 0 | 0 | 253 | 264 | 0 |
+| 1998 | 812 | 292 | 292 | 3 | 0 | 3 | 267 | 275 | 0 |
+| 1999 | 852 | 322 | 322 | 7 | 0 | 7 | 310 | 316 | 0 |
+| 2000 | 840 | 125 | 125 | 4 | 0 | 4 | 122 | 120 | 0 |
+| 2001 | 911 | 702 | 702 | 5 | 0 | 5 | 648 | 657 | 0 |
+| 2002 | 975 | 774 | 773 | 2 | 0 | 2 | 712 | 731 | 0 |
+| 2003 | 1,044 | 792 | 792 | 1 | 0 | 1 | 737 | 749 | 0 |
+| 2004 | 1,122 | 857 | 857 | 0 | 0 | 0 | 783 | 789 | 0 |
+| 2005 | 1,166 | 878 | 878 | 0 | 0 | 0 | 790 | 830 | 0 |
+| 2006 | 1,104 | 835 | 835 | 0 | 0 | 0 | 769 | 812 | 0 |
+| 2007 | 1,126 | 844 | 844 | 0 | 0 | 0 | 791 | 812 | 0 |
+| 2008 | 1,187 | 959 | 959 | 1 | 0 | 1 | 856 | 872 | 0 |
+| 2009 | 1,181 | 961 | 961 | 0 | 0 | 0 | 869 | 872 | 0 |
+| 2010 | 1,106 | 1,038 | 1,038 | 0 | 0 | 0 | 779 | 778 | 0 |
+| 2011 | 1,126 | 1,088 | 1,088 | 5 | 1 | 5 | 824 | 830 | 0 |
+| 2012 | 1,146 | 1,103 | 1,101 | 11 | 3 | 11 | 809 | 816 | 0 |
+| 2013 | 1,180 | 1,143 | 1,142 | 18 | 4 | 18 | 820 | 839 | 0 |
+| 2014 | 1,222 | 1,176 | 1,175 | 25 | 10 | 25 | 825 | 851 | 0 |
+| 2015 | 1,281 | 1,227 | 1,223 | 30 | 12 | 30 | 868 | 892 | 0 |
+| 2016 | 1,264 | 1,205 | 1,199 | 49 | 18 | 49 | 850 | 875 | 0 |
+| 2017 | 1,296 | 1,234 | 1,233 | 49 | 19 | 49 | 916 | 946 | 0 |
+| 2018 | 1,350 | 1,287 | 1,287 | 58 | 34 | 58 | 976 | 1,019 | 0 |
+| 2019 | 1,347 | 1,260 | 1,257 | 71 | 36 | 71 | 946 | 993 | 0 |
+| 2020 | 1,258 | 1,180 | 1,177 | 83 | 45 | 83 | 871 | 958 | 0 |
+| 2021 | 1,286 | 1,209 | 1,202 | 101 | 50 | 99 | 816 | 966 | 0 |
+| 2022 | 1,321 | 1,234 | 1,219 | 133 | 44 | 130 | 821 | 1,037 | 0 |
+| 2023 | 1,330 | 1,262 | 1,229 | 188 | 44 | 184 | 781 | 1,030 | 118 |
+| 2024 | 1,277 | 1,170 | 1,073 | 289 | 23 | 288 | 616 | 890 | 180 |
+| 2025 | 1,273 | 1,004 | 820 | 393 | 67 | 385 | 124 | 182 | 218 |
 | 2026 | 1,197 | 568 | 497 | 367 | 32 | 363 | 0 | 0 | 60 |
 | 2027 | 851 | 82 | 52 | 264 | 22 | 242 | 0 | 0 | 7 |
 
@@ -1322,99 +2372,99 @@ None.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | AM General | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ASC Incorporated | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Acura | 441 | 374 | 374 | 6 | 0 | 6 | 354 | 346 | 2 |
+| Acura | 441 | 375 | 375 | 6 | 0 | 6 | 354 | 347 | 2 |
 | Alfa Romeo | 103 | 56 | 56 | 2 | 2 | 2 | 52 | 52 | 2 |
 | American Motors Corporation | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Aston Martin | 199 | 122 | 122 | 2 | 2 | 1 | 102 | 96 | 0 |
-| Audi | 1,397 | 1,151 | 1,120 | 98 | 13 | 96 | 734 | 829 | 42 |
+| Aston Martin | 199 | 131 | 131 | 2 | 2 | 1 | 108 | 103 | 0 |
+| Audi | 1,397 | 1,156 | 1,125 | 98 | 13 | 96 | 747 | 959 | 42 |
 | Aurora Cars Ltd | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Autokraft Limited | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Avanti Motor Corporation | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Azure Dynamics | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
-| BMW | 2,739 | 1,961 | 1,892 | 244 | 76 | 239 | 1,290 | 1,355 | 66 |
+| BMW | 2,739 | 1,963 | 1,894 | 244 | 76 | 239 | 1,356 | 1,499 | 66 |
 | BMW Alpina | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | BYD | 7 | 1 | 0 | 7 | 0 | 7 | 0 | 0 | 0 |
-| Bentley | 196 | 160 | 160 | 21 | 21 | 14 | 124 | 109 | 3 |
+| Bentley | 196 | 160 | 160 | 21 | 21 | 14 | 126 | 111 | 3 |
 | Bertone | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Bill Dovell Motor Car Company | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Bitter Gmbh and Co. Kg | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Bugatti | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Bugatti | 22 | 2 | 2 | 0 | 0 | 0 | 2 | 2 | 0 |
 | Bugatti Rimac | 4 | 1 | 0 | 4 | 0 | 4 | 0 | 0 | 0 |
-| Buick | 733 | 386 | 386 | 0 | 0 | 0 | 319 | 323 | 0 |
+| Buick | 733 | 390 | 390 | 0 | 0 | 0 | 335 | 346 | 0 |
 | CCC Engineering | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | CODA Automotive | 2 | 2 | 1 | 2 | 0 | 2 | 0 | 0 | 0 |
 | CX Automotive | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Cadillac | 837 | 589 | 584 | 44 | 6 | 44 | 429 | 401 | 4 |
-| Chevrolet | 4,620 | 2,081 | 2,072 | 67 | 9 | 67 | 1,330 | 1,484 | 14 |
-| Chrysler | 769 | 399 | 399 | 10 | 10 | 10 | 318 | 309 | 2 |
+| Cadillac | 837 | 597 | 592 | 44 | 6 | 44 | 476 | 451 | 4 |
+| Chevrolet | 4,620 | 2,138 | 2,129 | 67 | 9 | 67 | 1,461 | 1,605 | 14 |
+| Chrysler | 769 | 414 | 414 | 10 | 10 | 10 | 339 | 323 | 2 |
 | Consulier Industries Inc | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Dabryan Coach Builders Inc | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Dacia | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Daewoo | 67 | 14 | 14 | 0 | 0 | 0 | 14 | 14 | 0 |
 | Daihatsu | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Dodge | 2,730 | 975 | 965 | 25 | 2 | 25 | 750 | 786 | 4 |
+| Dodge | 2,730 | 994 | 984 | 25 | 2 | 25 | 784 | 818 | 4 |
 | E. P. Dutton, Inc. | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Eagle | 161 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Environmental Rsch and Devp Corp | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Evans Automobiles | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Excalibur Autos | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Federal Coach | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Ferrari | 299 | 128 | 114 | 18 | 18 | 18 | 59 | 67 | 2 |
-| Fiat | 84 | 80 | 78 | 13 | 0 | 13 | 40 | 41 | 4 |
+| Ferrari | 299 | 158 | 144 | 18 | 18 | 18 | 91 | 97 | 2 |
+| Fiat | 84 | 80 | 78 | 13 | 0 | 13 | 46 | 45 | 4 |
 | Fisker | 4 | 4 | 2 | 4 | 1 | 4 | 0 | 0 | 0 |
-| Ford | 3,979 | 1,964 | 1,947 | 92 | 21 | 90 | 1,160 | 1,383 | 6 |
-| GMC | 2,916 | 1,238 | 1,228 | 23 | 0 | 23 | 819 | 910 | 18 |
+| Ford | 3,979 | 2,032 | 2,015 | 92 | 21 | 90 | 1,280 | 1,500 | 6 |
+| GMC | 2,916 | 1,259 | 1,249 | 23 | 0 | 23 | 861 | 963 | 18 |
 | General Motors | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Genesis | 171 | 144 | 144 | 27 | 0 | 27 | 102 | 117 | 14 |
+| Genesis | 171 | 144 | 144 | 27 | 0 | 27 | 102 | 119 | 14 |
 | Geo | 147 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Goldacre | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Grumman Allied Industries | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Grumman Olson | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Honda | 1,249 | 914 | 914 | 21 | 5 | 21 | 756 | 766 | 3 |
+| Honda | 1,249 | 940 | 940 | 21 | 5 | 21 | 803 | 839 | 3 |
 | Hummer | 19 | 15 | 15 | 0 | 0 | 0 | 15 | 15 | 0 |
-| Hyundai | 1,128 | 944 | 935 | 79 | 16 | 79 | 721 | 737 | 37 |
+| Hyundai | 1,128 | 945 | 936 | 79 | 16 | 79 | 778 | 798 | 37 |
 | INEOS Automotive | 8 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Import Foreign Auto Sales Inc | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Import Trade Services | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Infiniti | 493 | 457 | 457 | 0 | 0 | 0 | 393 | 384 | 0 |
+| Infiniti | 493 | 458 | 458 | 0 | 0 | 0 | 413 | 401 | 0 |
 | Isis Imports Ltd | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Isuzu | 434 | 200 | 200 | 0 | 0 | 0 | 188 | 195 | 0 |
+| Isuzu | 434 | 210 | 210 | 0 | 0 | 0 | 198 | 205 | 0 |
 | J.K. Motors | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | JBA Motorcars, Inc. | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Jaguar | 543 | 380 | 377 | 7 | 0 | 7 | 320 | 268 | 4 |
-| Jeep | 1,183 | 643 | 641 | 18 | 11 | 18 | 435 | 444 | 8 |
+| Jaguar | 543 | 439 | 436 | 7 | 0 | 7 | 386 | 342 | 4 |
+| Jeep | 1,183 | 644 | 642 | 18 | 11 | 18 | 457 | 474 | 8 |
 | Kandi | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
 | Karma | 5 | 3 | 2 | 5 | 5 | 5 | 0 | 2 | 0 |
 | Kenyon Corporation Of America | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Kia | 918 | 815 | 814 | 84 | 22 | 80 | 590 | 629 | 26 |
+| Kia | 918 | 817 | 817 | 84 | 22 | 80 | 657 | 705 | 26 |
 | Koenigsegg | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Laforza Automobile Inc | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Lambda Control Systems | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Lamborghini | 169 | 120 | 119 | 4 | 4 | 2 | 98 | 85 | 0 |
-| Land Rover | 413 | 330 | 326 | 11 | 11 | 9 | 218 | 195 | 0 |
-| Lexus | 787 | 649 | 649 | 32 | 6 | 32 | 587 | 594 | 5 |
-| Lincoln | 441 | 375 | 375 | 9 | 9 | 9 | 299 | 330 | 1 |
+| Land Rover | 413 | 334 | 330 | 11 | 11 | 9 | 229 | 254 | 0 |
+| Lexus | 787 | 664 | 664 | 32 | 6 | 32 | 601 | 608 | 5 |
+| Lincoln | 441 | 375 | 375 | 9 | 9 | 9 | 304 | 335 | 1 |
 | London Coach Co Inc | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | London Taxi | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Lordstown | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 1 |
 | Lotus | 71 | 34 | 34 | 0 | 0 | 0 | 24 | 21 | 0 |
 | Lucid | 72 | 64 | 15 | 72 | 0 | 72 | 0 | 7 | 13 |
-| MINI | 561 | 476 | 472 | 18 | 6 | 18 | 175 | 170 | 4 |
+| MINI | 561 | 483 | 481 | 18 | 6 | 18 | 193 | 191 | 4 |
 | Mahindra | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Maserati | 255 | 137 | 133 | 16 | 0 | 16 | 109 | 95 | 2 |
+| Maserati | 255 | 145 | 141 | 16 | 0 | 16 | 117 | 101 | 2 |
 | Maybach | 31 | 31 | 31 | 0 | 0 | 0 | 31 | 9 | 0 |
-| Mazda | 1,166 | 662 | 662 | 7 | 5 | 7 | 551 | 565 | 3 |
+| Mazda | 1,166 | 681 | 681 | 7 | 5 | 7 | 616 | 632 | 3 |
 | McLaren Automotive | 48 | 23 | 21 | 3 | 3 | 3 | 0 | 0 | 1 |
 | Mcevoy Motors | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Mercedes-Benz | 2,132 | 1,685 | 1,684 | 114 | 28 | 114 | 1,117 | 1,146 | 45 |
-| Mercury | 609 | 268 | 268 | 0 | 0 | 0 | 256 | 247 | 0 |
+| Mercedes-Benz | 2,132 | 1,705 | 1,704 | 114 | 28 | 114 | 1,191 | 1,354 | 45 |
+| Mercury | 609 | 281 | 281 | 0 | 0 | 0 | 268 | 260 | 0 |
 | Merkur | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Mini | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Mitsubishi | 1,152 | 646 | 646 | 15 | 9 | 14 | 563 | 564 | 3 |
+| Mitsubishi | 1,152 | 658 | 658 | 15 | 9 | 14 | 618 | 623 | 3 |
 | Mobility Ventures LLC | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Morgan | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Nissan | 1,758 | 1,076 | 1,072 | 57 | 0 | 57 | 861 | 922 | 26 |
-| Oldsmobile | 462 | 130 | 130 | 0 | 0 | 0 | 122 | 129 | 0 |
+| Nissan | 1,758 | 1,079 | 1,075 | 57 | 0 | 57 | 898 | 953 | 26 |
+| Oldsmobile | 462 | 133 | 133 | 0 | 0 | 0 | 124 | 131 | 0 |
 | PAS Inc - GMC | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PAS, Inc | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Pagani | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1423,14 +2473,14 @@ None.
 | Panther Car Company Limited | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Peugeot | 98 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Pininfarina | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Plymouth | 526 | 73 | 73 | 1 | 0 | 1 | 70 | 71 | 0 |
+| Plymouth | 526 | 79 | 79 | 1 | 0 | 1 | 75 | 76 | 0 |
 | Polestar | 36 | 35 | 15 | 36 | 2 | 36 | 0 | 11 | 24 |
-| Pontiac | 893 | 291 | 291 | 0 | 0 | 0 | 266 | 258 | 0 |
-| Porsche | 1,670 | 1,186 | 1,170 | 198 | 72 | 187 | 575 | 625 | 19 |
+| Pontiac | 893 | 292 | 292 | 0 | 0 | 0 | 267 | 259 | 0 |
+| Porsche | 1,670 | 1,220 | 1,204 | 198 | 72 | 187 | 625 | 660 | 19 |
 | Quantum Technologies | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Qvale | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | RUF Automobile | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Ram | 181 | 158 | 158 | 0 | 0 | 0 | 51 | 92 | 0 |
+| Ram | 181 | 158 | 158 | 0 | 0 | 0 | 53 | 118 | 0 |
 | Red Shift Ltd. | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Renault | 56 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Rivian | 187 | 156 | 39 | 187 | 0 | 187 | 0 | 20 | 77 |
@@ -1440,46 +2490,46 @@ None.
 | S and S Coach Company  E.p. Dutton | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | SRT | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | STI | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Saab | 432 | 201 | 201 | 0 | 0 | 0 | 175 | 149 | 0 |
+| Saab | 432 | 204 | 204 | 0 | 0 | 0 | 189 | 163 | 0 |
 | Saleen | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Saleen Performance | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Saturn | 278 | 94 | 94 | 0 | 0 | 0 | 84 | 77 | 0 |
+| Saturn | 278 | 129 | 129 | 0 | 0 | 0 | 117 | 116 | 0 |
 | Scion | 84 | 82 | 82 | 1 | 0 | 1 | 76 | 82 | 0 |
 | Shelby | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Spyker | 13 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
 | Sterling | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Subaru | 1,066 | 610 | 610 | 24 | 4 | 24 | 483 | 499 | 9 |
+| Subaru | 1,066 | 610 | 610 | 24 | 4 | 24 | 500 | 515 | 9 |
 | Superior Coaches Div E.p. Dutton | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Suzuki | 515 | 351 | 351 | 0 | 0 | 0 | 310 | 345 | 0 |
+| Suzuki | 515 | 351 | 351 | 0 | 0 | 0 | 318 | 348 | 0 |
 | TVR Engineering Ltd | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Tecstar, LP | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Tesla | 197 | 172 | 140 | 197 | 0 | 197 | 0 | 14 | 32 |
 | Texas Coach Company | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Toyota | 2,681 | 1,804 | 1,795 | 59 | 21 | 59 | 1,502 | 1,557 | 11 |
+| Toyota | 2,681 | 1,809 | 1,800 | 59 | 21 | 59 | 1,544 | 1,607 | 11 |
 | VPG | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Vector | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Vinfast | 13 | 7 | 5 | 13 | 0 | 13 | 0 | 2 | 3 |
 | Vixen Motor Company | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Volga Associated Automobile | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Volkswagen | 1,374 | 1,008 | 1,008 | 36 | 0 | 36 | 878 | 879 | 12 |
-| Volvo | 977 | 671 | 670 | 89 | 44 | 82 | 514 | 544 | 23 |
+| Volkswagen | 1,374 | 1,008 | 1,008 | 36 | 0 | 36 | 903 | 903 | 12 |
+| Volvo | 977 | 676 | 675 | 89 | 44 | 82 | 524 | 583 | 23 |
 | Wallace Environmental | 32 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Yugo | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | smart | 38 | 33 | 32 | 16 | 0 | 16 | 8 | 12 | 0 |
 
 ## Trims by powertrain
 
-[trims.parquet](output/trims.parquet) has 50,886 trims for 23,386 vehicles. Every trim has an MSRP.
+[trims.parquet](output/trims.parquet) has 57,792 trims for 26,149 vehicles. Every trim has an MSRP.
 
 | Powertrain | Vehicles | With trims | Trims | Horsepower | Curb weight | Battery kWh |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| bev | 1,693 | 787 | 1,070 | 612 | 577 | 122 |
+| bev | 1,693 | 800 | 1,098 | 642 | 607 | 122 |
 | cng | 60 | 15 | 22 | 22 | 21 | 0 |
-| diesel | 1,326 | 204 | 356 | 340 | 318 | 0 |
+| diesel | 1,326 | 221 | 393 | 389 | 366 | 0 |
 | fcev | 43 | 24 | 24 | 23 | 23 | 0 |
-| flex | 1,539 | 851 | 3,598 | 3,562 | 2,245 | 0 |
-| gasoline | 43,626 | 20,211 | 43,270 | 42,362 | 38,439 | 0 |
-| hev | 1,963 | 1,006 | 2,002 | 1,766 | 1,687 | 0 |
+| flex | 1,539 | 1,009 | 4,095 | 4,059 | 3,116 | 0 |
+| gasoline | 43,626 | 22,497 | 49,053 | 48,237 | 44,099 | 0 |
+| hev | 1,963 | 1,295 | 2,563 | 2,464 | 2,315 | 0 |
 | other | 30 | 0 | 0 | 0 | 0 | 0 |
 | phev | 464 | 288 | 544 | 488 | 463 | 0 |
 
@@ -1493,42 +2543,42 @@ None.
 | 1987 | 1,247 | 0 | 0 | 0 | 0 | 0 |
 | 1988 | 1,130 | 0 | 0 | 0 | 0 | 0 |
 | 1989 | 1,153 | 0 | 0 | 0 | 0 | 0 |
-| 1990 | 1,078 | 274 | 513 | 513 | 397 | 0 |
-| 1991 | 1,132 | 266 | 472 | 472 | 372 | 0 |
-| 1992 | 1,121 | 285 | 504 | 504 | 383 | 0 |
-| 1993 | 1,093 | 276 | 460 | 455 | 413 | 0 |
-| 1994 | 982 | 281 | 487 | 484 | 406 | 0 |
-| 1995 | 967 | 301 | 541 | 541 | 531 | 0 |
-| 1996 | 773 | 250 | 402 | 402 | 368 | 0 |
-| 1997 | 762 | 231 | 408 | 408 | 360 | 0 |
-| 1998 | 812 | 251 | 405 | 405 | 362 | 0 |
-| 1999 | 852 | 282 | 430 | 430 | 397 | 0 |
-| 2000 | 840 | 108 | 161 | 161 | 154 | 0 |
-| 2001 | 911 | 602 | 1,238 | 1,238 | 1,212 | 0 |
-| 2002 | 975 | 675 | 1,383 | 1,383 | 1,370 | 0 |
-| 2003 | 1,044 | 670 | 1,357 | 1,357 | 1,283 | 0 |
-| 2004 | 1,122 | 759 | 1,604 | 1,604 | 1,565 | 0 |
-| 2005 | 1,166 | 751 | 1,612 | 1,606 | 1,569 | 0 |
-| 2006 | 1,104 | 732 | 1,480 | 1,480 | 1,433 | 0 |
-| 2007 | 1,126 | 735 | 1,631 | 1,631 | 1,565 | 0 |
-| 2008 | 1,187 | 911 | 2,210 | 2,208 | 1,693 | 0 |
-| 2009 | 1,181 | 897 | 2,019 | 2,019 | 1,722 | 0 |
-| 2010 | 1,106 | 869 | 1,861 | 1,801 | 1,520 | 0 |
-| 2011 | 1,126 | 585 | 1,339 | 1,337 | 1,040 | 0 |
-| 2012 | 1,146 | 671 | 1,519 | 1,428 | 1,138 | 0 |
-| 2013 | 1,180 | 668 | 1,589 | 1,488 | 1,117 | 0 |
-| 2014 | 1,222 | 667 | 1,585 | 1,476 | 1,362 | 0 |
-| 2015 | 1,281 | 693 | 1,672 | 1,544 | 1,270 | 0 |
-| 2016 | 1,264 | 673 | 1,579 | 1,480 | 1,309 | 0 |
-| 2017 | 1,296 | 1,083 | 2,601 | 2,521 | 2,191 | 0 |
-| 2018 | 1,350 | 1,176 | 2,764 | 2,683 | 2,283 | 0 |
-| 2019 | 1,347 | 1,128 | 2,688 | 2,622 | 2,441 | 0 |
-| 2020 | 1,258 | 1,041 | 2,454 | 2,400 | 2,106 | 0 |
-| 2021 | 1,286 | 1,048 | 2,424 | 2,359 | 2,161 | 0 |
-| 2022 | 1,321 | 1,067 | 2,453 | 2,386 | 2,211 | 0 |
-| 2023 | 1,330 | 1,039 | 2,404 | 2,328 | 2,184 | 0 |
-| 2024 | 1,277 | 852 | 1,839 | 1,741 | 1,636 | 2 |
-| 2025 | 1,273 | 361 | 539 | 280 | 249 | 49 |
+| 1990 | 1,078 | 297 | 566 | 566 | 434 | 0 |
+| 1991 | 1,132 | 282 | 505 | 505 | 393 | 0 |
+| 1992 | 1,121 | 304 | 539 | 539 | 401 | 0 |
+| 1993 | 1,093 | 291 | 483 | 478 | 427 | 0 |
+| 1994 | 982 | 299 | 512 | 509 | 422 | 0 |
+| 1995 | 967 | 322 | 578 | 578 | 568 | 0 |
+| 1996 | 773 | 263 | 419 | 419 | 384 | 0 |
+| 1997 | 762 | 245 | 427 | 427 | 377 | 0 |
+| 1998 | 812 | 259 | 421 | 421 | 374 | 0 |
+| 1999 | 852 | 293 | 453 | 453 | 413 | 0 |
+| 2000 | 840 | 114 | 167 | 167 | 158 | 0 |
+| 2001 | 911 | 644 | 1,308 | 1,308 | 1,277 | 0 |
+| 2002 | 975 | 720 | 1,451 | 1,451 | 1,438 | 0 |
+| 2003 | 1,044 | 727 | 1,448 | 1,448 | 1,372 | 0 |
+| 2004 | 1,122 | 800 | 1,744 | 1,744 | 1,705 | 0 |
+| 2005 | 1,166 | 797 | 1,739 | 1,728 | 1,679 | 0 |
+| 2006 | 1,104 | 788 | 1,663 | 1,663 | 1,615 | 0 |
+| 2007 | 1,126 | 789 | 1,857 | 1,857 | 1,789 | 0 |
+| 2008 | 1,187 | 931 | 2,240 | 2,238 | 1,769 | 0 |
+| 2009 | 1,181 | 923 | 2,121 | 2,121 | 1,823 | 0 |
+| 2010 | 1,106 | 889 | 1,945 | 1,888 | 1,606 | 0 |
+| 2011 | 1,126 | 880 | 1,971 | 1,969 | 1,597 | 0 |
+| 2012 | 1,146 | 959 | 2,213 | 2,132 | 1,855 | 0 |
+| 2013 | 1,180 | 968 | 2,277 | 2,187 | 1,854 | 0 |
+| 2014 | 1,222 | 988 | 2,380 | 2,297 | 2,106 | 0 |
+| 2015 | 1,281 | 1,054 | 2,597 | 2,505 | 2,279 | 0 |
+| 2016 | 1,264 | 1,020 | 2,538 | 2,466 | 2,262 | 0 |
+| 2017 | 1,296 | 1,097 | 2,651 | 2,571 | 2,305 | 0 |
+| 2018 | 1,350 | 1,189 | 2,816 | 2,735 | 2,427 | 0 |
+| 2019 | 1,347 | 1,149 | 2,751 | 2,686 | 2,536 | 0 |
+| 2020 | 1,258 | 1,066 | 2,521 | 2,475 | 2,195 | 0 |
+| 2021 | 1,286 | 1,077 | 2,494 | 2,445 | 2,276 | 0 |
+| 2022 | 1,321 | 1,109 | 2,577 | 2,537 | 2,410 | 0 |
+| 2023 | 1,330 | 1,077 | 2,505 | 2,462 | 2,294 | 0 |
+| 2024 | 1,277 | 932 | 2,080 | 2,022 | 1,901 | 2 |
+| 2025 | 1,273 | 379 | 576 | 327 | 289 | 49 |
 | 2026 | 1,197 | 177 | 194 | 0 | 0 | 61 |
 | 2027 | 851 | 51 | 65 | 0 | 0 | 10 |
 
@@ -1536,52 +2586,55 @@ None.
 
 | Powertrain | Method | Quality | Records |
 | --- | --- | --- | ---: |
+| bev | alias | exact | 15 |
 | bev | base_rating | exact | 319 |
 | bev | crosswalk | exact | 8 |
-| bev | curated | reviewed | 276 |
+| bev | curated | reviewed | 273 |
 | bev | drive_label | exact | 8 |
-| bev | epa_id | exact | 631 |
+| bev | epa_id | exact | 619 |
 | bev | model | exact | 112 |
 | bev | model | unconfirmed | 3 |
 | bev | trim | partial | 9 |
 | cng | base_rating | exact | 15 |
 | diesel | alias | exact | 10 |
-| diesel | base_rating | exact | 66 |
-| diesel | base_rating | partial | 8 |
-| diesel | drive_label | exact | 2 |
-| diesel | epa_id | exact | 168 |
-| diesel | model | exact | 100 |
-| diesel | model | partial | 19 |
-| diesel | model | unconfirmed | 61 |
+| diesel | base_rating | exact | 81 |
+| diesel | base_rating | partial | 4 |
+| diesel | drive_label | exact | 5 |
+| diesel | epa_id | exact | 154 |
+| diesel | model | exact | 115 |
+| diesel | model | partial | 15 |
+| diesel | model | unconfirmed | 50 |
 | fcev | base_rating | exact | 19 |
 | fcev | epa_id | exact | 2 |
 | fcev | model | exact | 4 |
 | fcev | model | partial | 5 |
 | fcev | model | unconfirmed | 1 |
-| flex | alias | exact | 129 |
-| flex | base_rating | exact | 340 |
-| flex | base_rating | partial | 42 |
+| flex | alias | exact | 137 |
+| flex | base_rating | exact | 373 |
+| flex | base_rating | partial | 20 |
 | flex | drive_label | exact | 5 |
-| flex | epa_id | exact | 416 |
-| flex | model | exact | 207 |
-| flex | model | partial | 52 |
-| flex | model | unconfirmed | 22 |
-| gasoline | alias | exact | 1,159 |
-| gasoline | base_rating | exact | 5,756 |
-| gasoline | base_rating | partial | 620 |
-| gasoline | drive_label | exact | 590 |
-| gasoline | epa_id | exact | 2,975 |
-| gasoline | model | exact | 11,309 |
-| gasoline | model | partial | 1,489 |
-| gasoline | model | unconfirmed | 1,080 |
-| hev | alias | exact | 44 |
-| hev | base_rating | exact | 196 |
-| hev | base_rating | partial | 32 |
-| hev | drive_label | exact | 26 |
-| hev | epa_id | exact | 797 |
-| hev | model | exact | 353 |
-| hev | model | partial | 10 |
-| hev | model | unconfirmed | 49 |
+| flex | epa_id | exact | 351 |
+| flex | fuel_label | exact | 75 |
+| flex | model | exact | 220 |
+| flex | model | partial | 27 |
+| flex | model | unconfirmed | 19 |
+| gasoline | alias | exact | 1,636 |
+| gasoline | base_rating | exact | 6,274 |
+| gasoline | base_rating | partial | 300 |
+| gasoline | drive_label | exact | 656 |
+| gasoline | epa_id | exact | 2,607 |
+| gasoline | fuel_label | exact | 73 |
+| gasoline | model | exact | 12,444 |
+| gasoline | model | partial | 665 |
+| gasoline | model | unconfirmed | 808 |
+| hev | alias | exact | 60 |
+| hev | base_rating | exact | 528 |
+| hev | base_rating | partial | 8 |
+| hev | drive_label | exact | 116 |
+| hev | epa_id | exact | 343 |
+| hev | model | exact | 471 |
+| hev | model | partial | 5 |
+| hev | model | unconfirmed | 11 |
 | other | epa_id | exact | 1 |
 | phev | base_rating | exact | 166 |
 | phev | crosswalk | exact | 17 |
@@ -1595,21 +2648,22 @@ None.
 
 ## Ambiguous CarSheet links
 
-12,121 records match several CarSheet trims. The 20 widest selected intervals follow.
+12,496 records match several CarSheet trims. The 20 widest selected intervals follow.
 
 | Powertrain | Records |
 | --- | ---: |
-| bev | 147 |
+| bev | 158 |
 | cng | 7 |
-| diesel | 142 |
+| diesel | 144 |
 | fcev | 5 |
-| flex | 528 |
-| gasoline | 10,804 |
-| hev | 357 |
+| flex | 588 |
+| gasoline | 10,895 |
+| hev | 568 |
 | phev | 131 |
 
 | ID | Vehicle | Trims | MSRP |
 | --- | --- | ---: | --- |
+| 24169 | 2008 Bugatti Veyron | 2 | $1,500,000–$2,065,902 |
 | 37568 | 2017 Lamborghini Aventador Roadster | 3 | $399,500–$535,500 |
 | 33617 | 2014 Lamborghini Aventador Roadster | 2 | $441,600–$548,800 |
 | 35254 | 2015 Lamborghini Aventador Roadster | 2 | $441,600–$548,800 |
@@ -1629,41 +2683,68 @@ None.
 | 39281 | 2018 Porsche 911 Turbo | 3 | $161,800–$257,500 |
 | 39282 | 2018 Porsche 911 Turbo Cabriolet | 3 | $161,800–$257,500 |
 | 47347 | 2024 Bentley Flying Spur | 5 | $214,900–$308,200 |
-| 45390 | 2023 Land Rover New Range Rover Sport | 9 | $118,700–$211,200 |
 
 ## Unexplained price differences
 
 | ID | Vehicle | Prices |
 | --- | --- | --- |
+| 30025 | 2011 BMW 335ci xDrive | carsheet $44,050–$46,000, epa_listing $46,875 |
+| 33481 | 2014 BMW Z4 sDrive35i | carsheet $65,800, epa_listing $56,950 |
+| 35444 | 2015 BMW 335i xDrive Gran Turismo | carsheet $45,750, epa_listing $47,250 |
+| 36085 | 2016 BMW 640i Gran Coupe | carsheet $77,300, epa_listing $79,500 |
 | 45133 | 2022 BMW i4 eDrive40 Gran Coupe (18 inch wheels) | carsheet $55,400, epa_listing $55,400, driveclean $64,820 |
+| 45497 | 2023 BMW M440i Gran Coupe | carsheet $58,250, epa_listing $57,450 |
+| 45498 | 2023 BMW M440i xDrive Gran Coupe | carsheet $60,250, epa_listing $59,450 |
+| 46526 | 2024 BMW M440i Gran Coupe | carsheet $61,450, epa_listing $61,050 |
 | 46921 | 2024 BMW i4 eDrive40 Gran Coupe (18 inch Wheels) | carsheet $57,300, driveclean $58,750, insideevs $57,300 |
 | 46922 | 2024 BMW i4 eDrive40 Gran Coupe (19 inch Wheels) | driveclean $60,400, insideevs $57,900 |
 | 46930 | 2024 BMW i7 eDrive50 Sedan (20 inch Wheels) | driveclean $110,900, insideevs $107,000 |
 | 47703 | 2025 BMW M8 Competition Convertible | carsheet $148,800, epa_listing $150,000 |
 | 49757 | 2026 BMW M5 Sedan | epa_listing $123,300, driveclean $121,900 |
 | 50188 | 2026 BMW i4 eDrive40 Gran Coupe (18 inch wheels) | evcompare $57,900, epa_listing $57,900, driveclean $58,700 |
+| 30383 | 2011 Cadillac CTS | carsheet $62,360, epa_listing $36,220–$48,675 |
+| 31025 | 2011 Cadillac CTS Wagon | carsheet $62,360, epa_listing $39,340–$50,140 |
+| 31367 | 2012 Cadillac CTS | carsheet $63,215, epa_listing $35,915–$48,290 |
+| 31417 | 2012 Cadillac CTS Wagon | carsheet $63,215, epa_listing $39,015–$49,750 |
+| 32401 | 2013 Cadillac CTS | carsheet $63,215, epa_listing $38,905–$48,290 |
+| 32411 | 2013 Cadillac CTS Wagon | carsheet $63,215, epa_listing $39,205–$49,750 |
 | 48691 | 2025 Cadillac LYRIQ | evcompare $58,590, epa_listing $58,595–$67,495 |
 | 31902 | 2012 Chevrolet Captiva FWD | carsheet $23,435–$24,505, epa_listing $26,487–$32,874 |
 | 32168 | 2012 Chevrolet Captiva FWD | carsheet $26,585, epa_listing $26,487 |
+| 33316 | 2013 Chevrolet Sonic RS | carsheet $20,185, epa_listing $20,995–$22,280 |
+| 39670 | 2018 Chevrolet City Express Cargo Van | carsheet $22,855–$23,715, epa_listing $31,295–$35,500 |
+| 43103 | 2021 Chevrolet Silverado 4WD TrailBoss | carsheet $44,100–$44,400, epa_listing $48,900–$51,800 |
 | 49953 | 2026 Chevrolet Equinox EV FWD | evcompare $34,995, epa_listing $35,100–$44,200 |
 | 48656 | 2025 Chrysler Pacifica Hybrid | epa_listing $51,055–$59,785, driveclean $51,055, afdc $51,250 |
+| 35497 | 2015 Dodge Dart GT | carsheet $21,645, epa_listing $20,995 |
 | 45179 | 2022 Ferrari SF90 Spider | driveclean $573,956, cars_com $568,956 |
 | 45398 | 2022 Ferrari 296 GTB | driveclean $322,286, cars_com $321,400 |
 | 48660 | 2025 Ferrari SF90 Spider | cars_com $590,000, cargurus $572,439 |
+| 34001 | 2014 Ford Focus FWD | carsheet $24,115, epa_listing $16,810–$24,065 |
+| 35965 | 2015 Ford Focus FWD | carsheet $24,370, epa_listing $17,170–$23,670 |
 | 48602 | 2025 Ford Escape FWD | carsheet $27,995–$28,990, epa_listing $29,515–$30,360 |
 | 48608 | 2025 Ford Escape AWD | carsheet $29,395–$30,390, epa_listing $30,915–$36,905 |
 | 48344 | 2025 GMC Hummer EV Pickup 3X | evcompare $104,700, epa_listing $96,550–$104,650 |
 | 48348 | 2025 GMC Hummer EV SUV 3X | evcompare $105,300, epa_listing $96,550–$104,650 |
+| 30588 | 2011 Honda CR-Z | carsheet $19,995–$23,355, epa_listing $19,345 |
+| 34774 | 2014 Honda Civic HF | carsheet $19,940, epa_listing $24,240 |
 | 47495 | 2024 Hyundai Tucson Plug-in Hybrid | carsheet $38,725–$45,450, epa_listing $38,725–$45,450, afdc $38,475 |
 | 48364 | 2025 Hyundai Ioniq 6 Standard Range | evcompare $37,750, epa_listing $37,850 |
 | 30851 | 2011 Infiniti G25 | carsheet $32,000–$33,400, epa_listing $30,995 |
+| 30887 | 2011 Infiniti FX35 RWD | carsheet $42,600, epa_listing $43,495 |
+| 30904 | 2011 Infiniti FX35 AWD | carsheet $44,050, epa_listing $44,945 |
+| 30905 | 2011 Infiniti FX50 AWD | carsheet $57,600, epa_listing $58,495 |
 | 47717 | 2025 Kia K5 AWD | carsheet $29,590, epa_listing $29,790 |
 | 47719 | 2025 Kia K5 | carsheet $26,990, epa_listing $27,190–$34,960 |
 | 50029 | 2026 Lucid Gravity GT w/20F21R wheels (3R) | evcompare $98,900, driveclean $94,900 |
 | 50221 | 2026 Lucid Gravity Touring w/20F21R wheels | manufacturer $79,900, evcompare $81,525, driveclean $79,900 |
+| 30804 | 2011 Mercedes-Benz GL550 4matic | carsheet $84,450, epa_listing $85,325 |
+| 32770 | 2013 Mercedes-Benz C63 AMG Black Series Coupe | carsheet $62,330, epa_listing $59,800 |
+| 33668 | 2014 Mercedes-Benz E350 4matic | carsheet $54,700, epa_listing $54,400 |
 | 42209 | 2019 Mercedes-Benz S560e | manufacturer $109,750, cars_com $106,400 |
 | 47279 | 2023 Mercedes-Benz S580e 4matic | manufacturer $122,550, carsheet $120,500, epa_listing $120,500, driveclean $122,550, afdc $124,000 |
 | 37255 | 2016 Nissan NV200 Cargo Van | carsheet $20,870–$21,760, epa_listing $26,740 |
+| 30258 | 2011 Porsche 911 Carrera S | carsheet $77,800–$90,500, epa_listing $91,450 |
 | 50235 | 2026 Porsche Taycan 4 Perf Battery Plus | manufacturer $115,990, driveclean $115,780 |
 | 47000 | 2023 Rivian R1T 21 inch Dual Large | driveclean $83,500, insideevs $79,000 |
 | 47001 | 2023 Rivian R1T 21 inch Performance Dual Large | driveclean $92,000, insideevs $84,000 |

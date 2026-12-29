@@ -452,7 +452,7 @@ test_that("saved DriveClean pages fill gaps without prices from other vehicles",
   expect_equal(listed(47480), 420000)
 })
 
-test_that("MINI, Soul EV and Charger Daytona starting prices stay out of the bounds", {
+test_that("MINI, Soul EV and Charger Daytona starting prices agree with any trims", {
   out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   cars <- filter(out, id %in% c(39322, 42634, 43953, 43965)) |> arrange(id)
   expect_equal(cars$listed_msrp_usd, c(32250, 29900, 29900, 41500))
@@ -461,7 +461,10 @@ test_that("MINI, Soul EV and Charger Daytona starting prices stay out of the bou
   charger <- filter(out, id %in% 48782:48786) |> arrange(id)
   expect_equal(charger$listed_msrp_usd, rep(c(59595, 73190), c(3, 2)))
   expect_equal(unique(charger$listed_msrp_source), "carscoops")
-  expect_true(all(is.na(c(cars$msrp_min_usd, charger$msrp_min_usd))))
+  expect_true(all(is.na(charger$msrp_min_usd)))
+  # CarSheet names three trims of the 2018 Soul EV, and the first costs the same.
+  expect_equal(cars$msrp_min_usd, c(32250, 29900, 29900, NA))
+  expect_equal(cars$msrp_max_usd[1], 35950)
 })
 
 test_that("the second conflict review fills gaps with starting prices only", {

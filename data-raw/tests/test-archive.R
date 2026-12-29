@@ -207,9 +207,8 @@ test_that("archived prices fill gaps only and keep a link to the saved page", {
   wrong <- c(30042, 38564, 38565, 39920, 44055, 44056)
   expect_setequal(archive_targets(out)$id, wrong)
   expect_false(anyNA(filter(out, id %in% wrong)$epa_listing_min_usd))
-  # A model alias can name the trims of a listed vehicle. Their prices come first.
-  aliased <- out$msrp_source == "carsheet" & out$carsheet_match %in% "alias"
-  expect_true(all(aliased | out$msrp_source %in% "epa_listing" | out$id %in% wrong))
+  # CarSheet now names the trims of some listed vehicles. Their prices come first.
+  expect_true(all(out$msrp_source %in% c("carsheet", "epa_listing") | out$id %in% wrong))
   saab <- filter(out, id == 31193)
   expect_equal(c(saab$msrp_min_usd, saab$msrp_max_usd), c(32395, 37115))
 })

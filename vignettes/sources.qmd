@@ -42,7 +42,7 @@ FuelEconomy.gov shows an MSRP for many vehicles from model year 2010 onward. The
 site was offline in December 2026, so we read copies of its pages in the
 [End of Term Web Archive](https://eotarchive.org/data/), which saves US government
 websites. The Internet Archive's [Wayback Machine](https://web.archive.org/) has newer
-copies, from August 2025 to December 2026. Apart from Car and Driver, they are the only price for 4,366
+copies, from August 2025 to December 2026. Apart from Car and Driver, they are the only price for 3,740
 gasoline, hybrid, diesel and flex-fuel vehicles.
 
 The source of these prices is FuelEconomy.gov. The archives are where we read them.

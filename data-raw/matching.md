@@ -133,7 +133,7 @@ without changing an existing trim.
 
 **EPA's 2011 listings include delivery for many models.** They equal the prices in the
 [Car and Driver data](https://github.com/jhelvy/car-and-driver), which include delivery,
-for 153 of the 256 vehicles from 2011 priced only by EPA. Almost none do in other years.
+for 120 of the 207 vehicles from 2011 priced only by EPA. Almost none do in other years.
 Those prices are unchanged for now, and `msrp_includes_delivery` is `TRUE`. Fourteen that conflict with CarSheet are explained in
 [price-review.csv](price-review.csv).
 
@@ -162,7 +162,54 @@ other source does.
   against 95% for CarSheet. The misses were often another version, such as a Sport with a larger engine.
   So a trim more than 10% outside EPA's interval is dropped, except in 2011.
 
-Car and Driver gives 6,609 trims and the only price for 240 vehicles.
+Car and Driver gives 5,506 trims and the only price for 214 vehicles.
+
+### Window sticker ratings for 2011 to 2016
+
+EPA changed the formula behind its MPG ratings in model year 2017. Its data file restates 2011 to 2016
+with the new formula, but CarSheet and Car and Driver kept the window sticker's numbers. Highway MPG
+was often 1 higher then, so thousands of correct matches looked wrong.
+
+EPA's file has the laboratory values, `UCity` and `UHighway`, so we can work out the old rating:
+
+| | City | Highway |
+| --- | --- | --- |
+| Until 2016 | 1 / (0.003259 + 1.1805 / `UCity`) | 1 / (0.001376 + 1.3466 / `UHighway`) |
+| From 2017 | 1 / (0.004091 + 1.1601 / `UCity`) | 1 / (0.003191 + 1.2945 / `UHighway`) |
+
+Some carmakers set a different rating. Use the old formula only where the new one gives EPA's current
+rating. That holds for 5,827 of the 7,077 vehicles. A trim can match either rating, and `vehicles` keeps EPA's current one.
+
+- **Car and Driver.** Where the two ratings differ and only one EPA ID fits, 91% of its trims have the
+  old rating and 18% the current city and highway rating. Where the formula doesn't apply, 88% have the current one.
+- **Other years.** The old formula fits about 6% of CarSheet's trims from 2017 to 2019, against 46%
+  to 60% from 2011 to 2016.
+- **Engine size.** Car and Driver gives the size of 2,722 newly matched CarSheet trims. It equals EPA's for 99.4%,
+  against 99.1% for matches from 2017 to 2019.
+
+Three published trims moved to the vehicle they belong to. The 2012 and 2013 S65 AMG were under the
+S600, and the 2016 Cayenne Turbo S was under the Cayenne Turbo.
+
+### Remaining CarSheet rows
+
+We went through the rest of CarSheet's 65,310 rows in December 2026. About 9,900 are heavy-duty
+pickups and vans. Of the other 55,399, 94% now link to an EPA vehicle, and 90% to one that lists trims.
+
+- **Similar names.** Fuzzy matching finds a name for every row, but not always the right one. For 4,000 rows
+  with a known answer, the closest EPA name of the same year and make was right for 36%. Requiring the
+  same drive, gearbox and cylinders raised that to 75%. It also pairs the Cadillac DeVille with the Seville. So
+  we use it to suggest [aliases](model-aliases.csv), and add the ones that name the same car.
+- **Blank powertrains.** CarSheet leaves mild hybrids blank. They match a hybrid or gasoline car with the same
+  three ratings.
+- **Fuel labels.** The sources disagree on which cars can use E85. A `fuel_label` match needs all three
+  ratings and a price within 10% of EPA's interval.
+- **Bodies.** EPA's Gran Coupe is CarSheet's sedan. EPA's wagon can be a minivan or hatchback, and its
+  coupe can be an SUV such as the GLE Coupe.
+- **Cabs.** Pickups can have two trims with the same name and wheelbase. If Car and Driver doesn't name
+  the cab, the label adds rear legroom.
+
+Of the new CarSheet trims that can be compared with EPA's price interval, 98% are inside it, or 88% if `shared`.
+The published ones were at 93%. The largest groups still without a match are Escalade ESVs and Ford and Ram vans.
 
 ## PHEV range matching
 

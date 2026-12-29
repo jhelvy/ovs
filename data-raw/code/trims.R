@@ -8,14 +8,17 @@ trim_label <- function(trim, base_model) {
 }
 
 # CarSheet gives the cabs, bodies and wheelbases of a trim one name. Add what
-# differs, one detail at a time, until the names of a vehicle are distinct.
-label_repeats <- function(rows) {
+# differs, one detail at a time, until the names of a vehicle are distinct. Rear
+# legroom separates cabs with one wheelbase. Car and Driver names the cab, so use
+# its trims instead (`named`) if they have prices without delivery.
+label_repeats <- function(rows, named = integer()) {
   rows <- rows |>
     mutate(
       doors = str_c(num_doors, "-door"),
-      wheelbase = str_c(wheelbase_in, "-in. wheelbase")
+      wheelbase = str_c(wheelbase_in, "-in. wheelbase"),
+      legroom = if_else(id %in% named, NA, str_c(rear_legroom_in, "-in. rear legroom"))
     )
-  for (detail in c("body_style", "doors", "model", "wheelbase")) {
+  for (detail in c("body_style", "doors", "model", "wheelbase", "legroom")) {
     rows <- rows |>
       mutate(
         distinct = n_distinct(.data[[detail]]) > 1 & !anyNA(.data[[detail]]),
@@ -56,11 +59,11 @@ find_trims <- function(vehicles, cars, evs, manufacturer, cad) {
   carsheet <- unpack("carsheet_ids") |>
     mutate(shared = n() > 1, .by = source_id) |>
     inner_join(select(cars, carsheet_id, trim, msrp, horsepower, curb_weight_lbs, model,
-                      body_style, num_doors, wheelbase_in),
+                      body_style, num_doors, wheelbase_in, rear_legroom_in),
                join_by(source_id == carsheet_id)) |>
     mutate(eligible = all(exact), .by = id) |>
     mutate(key = name_key(trim)) |>
-    label_repeats()
+    label_repeats(named = setdiff(cad$id, cad$id[cad$msrp_includes_delivery]))
   models <- select(vehicles, id, baseModel)
   evcompare <- unpack("evcompare_ids") |>
     inner_join(select(evs, id, trim, msrp, usableKwh), join_by(source_id == id)) |>

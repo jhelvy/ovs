@@ -98,7 +98,7 @@ vehicles,battery_pack,character,,"Battery pack name. A Tesla number is a badge, 
 vehicles,motor_count,integer,,Number of electric motors. Filled for a few makes.,Model name
 vehicles,wheel_size_in,integer,inches,Wheel diameter. Missing if EPA groups several sizes.,Model name
 vehicles,performance_variant,logical,,TRUE if the vehicle is a performance version. Filled for a few makes.,Model name
-vehicles,carsheet_match,character,,"Rule that linked the CarSheet trims: model, base_rating, drive_label, alias, reviewed or reviewed_phev. Missing if none matched.",Open Vehicle Specs
+vehicles,carsheet_match,character,,"Rule that linked the CarSheet trims: model, base_rating, drive_label, alias, fuel_label, reviewed or reviewed_phev. Missing if none matched.",Open Vehicle Specs
 vehicles,carsheet_ids,character,,"CarSheet IDs, separated by a vertical bar. Look them up in carsheet_id in the source file.",CarSheet
 vehicles,carsheet_trim,character,,"CarSheet trim, if the matches agree.",CarSheet
 vehicles,carsheet_msrp_min_usd,numeric,USD,Lowest CarSheet MSRP.,CarSheet
@@ -145,7 +145,7 @@ vehicles,all_electric_range_mi,numeric,miles,"Electric-only range. The best fiel
 vehicles,car_and_driver_min_usd,numeric,USD,Lowest Car and Driver price of the linked trims. Net of delivery where the fee is confirmed.,Car and Driver
 vehicles,car_and_driver_max_usd,numeric,USD,Highest Car and Driver price of the linked trims. Net of delivery where the fee is confirmed.,Car and Driver
 vehicles,msrp_includes_delivery,logical,,"TRUE if the selected price is known or likely to include the delivery fee, which is not part of MSRP. Missing if there is no price.",Open Vehicle Specs
-vehicles,match_method,character,,"How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label, alias or trim.",Open Vehicle Specs
+vehicles,match_method,character,,"How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label, alias, fuel_label or trim.",Open Vehicle Specs
 vehicles,match_quality,character,,"exact, reviewed, partial or unconfirmed, by how well the source agrees with EPA's ratings.",Open Vehicle Specs
 vehicles,msrp_type,character,,"trim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only).",Open Vehicle Specs
 vehicles,msrp_n_sources,integer,,Number of sources that give the selected price. They are not always independent.,Open Vehicle Specs

@@ -5,7 +5,7 @@
 \alias{trims}
 \title{Trims in the Open Vehicle Specs data}
 \format{
-A data frame with 50,886 rows and 10 columns.\tabular{llll}{
+A data frame with 57,792 rows and 10 columns.\tabular{llll}{
    Variable \tab Unit \tab Description \tab Source \cr
    \code{ovs_id} \tab  \tab Permanent ID of the trim. Unique in this table. \tab Open Vehicle Specs \cr
    \code{id} \tab  \tab EPA vehicle ID. Joins to the vehicles table. \tab EPA \cr
