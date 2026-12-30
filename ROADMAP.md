@@ -380,12 +380,17 @@ and 1,422 plug-ins (94.1%) have a price.
   vehicles.
 - [x] Match CarSheet and Car and Driver on the [window sticker ratings of 2011 to
   2016](data-raw/matching.md#window-sticker-ratings-for-2011-to-2016) and add [150 more model
-  aliases](data-raw/matching.md#remaining-carsheet-rows). There are now 57,792 trims on 26,149 vehicles.
+  aliases](data-raw/matching.md#remaining-carsheet-rows). That gave 57,792 trims on 26,149
+  vehicles.
+- [x] Record the source of each trim in `source_id`.
+- [ ] Add 2025 and 2026 trims from [carmakers' price lists](data-raw/matching.md#prices-for-2026-and-2027).
+  Honda, Mazda, Nissan and Subaru are done, which gave 58,084 trims on 26,266 vehicles. That covers 33%
+  of vehicles from 2025 and 21% from 2026.
 - [ ] Confirm the delivery fees behind the prices flagged by `msrp_includes_delivery` and remove them.
   There are 120 EPA prices from 2011 and 1,381 Car and Driver trims.
-- [ ] Review the 70 flagged conflicts and 375 plug-in gaps as evidence appears. Through model
+- [ ] Review the 71 flagged conflicts and 374 plug-in gaps as evidence appears. Through model
   year 2025 there are 83 gaps, and many of those cars were leased or sold only to fleets.
-  The other 292 are from 2026 and 2027.
+  The other 291 are from 2026 and 2027.
 - [ ] Check DriveClean again for the 14 models from 2027 that had no details yet. CarSheet is no
   longer being updated, so it will not fill these years.
 

@@ -10,12 +10,12 @@ records, and where they disagree.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,693 | 932 | 434 | 1,366 | 327 |
+| Battery electric | 1,693 | 933 | 434 | 1,367 | 326 |
 | Plug-in hybrid | 464 | 388 | 28 | 416 | 48 |
-| Combined | 2,157 | 1,320 | 462 | 1,782 | 375 |
+| Combined | 2,157 | 1,321 | 462 | 1,783 | 374 |
 
 Most of the gaps are recent. Through model year 2025, 1,443 of 1,526 plug-ins (95%)
-have a price. For 2026 it is 257 of 367, and for 2027 it is 82 of 264.
+have a price. For 2026 it is 258 of 367, and for 2027 it is 82 of 264.
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
@@ -32,7 +32,7 @@ Preferring CarSheet's [longer model names](https://github.com/jhelvy/ovs/blob/ma
 allowing for different AWD and 4WD labels filled three.
 The November 2026 EPA update added 646 plug-ins. EV Compare,
 [carmakers' announcements](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#prices-for-2026-and-2027) and
-[archived EPA listings](sources.qmd#archived-epa-listings) priced 243 of them,
+[archived EPA listings](sources.qmd#archived-epa-listings) priced 244 of them,
 and [DriveClean pages for 2026 and 2027](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#driveclean-pages-for-2026-and-2027) another 100 so far.
 We also withdrew four disputed BMW prices and
 one Volvo price announced before the US launch.
@@ -58,10 +58,10 @@ Of those, 24 have no price either. All 24 are from 2025 or later.
 | Vehicles priced only by Car and Driver | 214 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
 | CarSheet candidates under the reviewed BEV rule | 9 |
-| At least one price or price interval excluding listed prices | 30,036 |
-| Any price including listed prices | 30,495 |
-| One price | 14,511 |
-| Different low and high prices | 15,525 |
+| At least one price or price interval excluding listed prices | 30,077 |
+| Any price including listed prices | 30,536 |
+| One price | 14,540 |
+| Different low and high prices | 15,537 |
 | EPA battery electric range | 1,693 |
 | EPA plug-in hybrid charge-depleting range | 464 |
 
@@ -69,8 +69,8 @@ The seven CarSheet categories are mutually exclusive. EV Compare can overlap any
 Coverage measures how often a rule found candidates. It does not measure
 match accuracy. Counts give each configuration equal weight, regardless of sales.
 
-Of the 20,063 vehicles from model years 2010 to 2025, 18,820 (94%) have a price. So do
-568 of 1,197 (47%) from 2026 and 82 of 851 (10%) from 2027. [Archived EPA
+Of the 20,063 vehicles from model years 2010 to 2025, 18,827 (94%) have a price. So do
+602 of 1,197 (50%) from 2026 and 82 of 851 (10%) from 2027. [Archived EPA
 listings](sources.qmd#archived-epa-listings) supply many of these prices, but show none for older
 vehicles, where 11,025 of 28,633 (39%) have one.
 
@@ -94,24 +94,24 @@ never counts as agreement. The rules live in [quality.R](https://github.com/jhel
 
 | Among 2,157 plug-ins | `TRUE` | `FALSE` | Missing |
 | --- | ---: | ---: | ---: |
-| `msrp_conflict` | 31 | 653 | 1,473 |
+| `msrp_conflict` | 32 | 656 | 1,469 |
 | `range_conflict` | 16 | 993 | 1,148 |
-| `manually_reviewed` | 890 | 892 | 375 |
+| `manually_reviewed` | 895 | 888 | 374 |
 
-Across all powertrains, 28,228 of 30,495 prices have an `exact` match, 300
+Across all powertrains, 28,152 of 30,536 prices have an `exact` match, 417
 are `reviewed`, 1,072 are `partial` and 895 are `unconfirmed`.
-Only 1,493 other vehicles have a second price source, and 39 of those prices conflict.
+Only 1,565 other vehicles have a second price source, and 39 of those prices conflict.
 `msrp_conflict` is missing for the rest. As a check, we compared 206 archived EPA prices
 with prices we already had. 199 overlapped. EPA listings often give one price or interval for the whole
 model, so it may not describe a particular engine or trim.
 
 ## Price differences
 
-Prices disagree on 203 vehicles, 132 of them plug-ins. The [price review](https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv)
-explains 133 of them, 52 as `destination` fees, 43 as `price_date`, 21 as
+Prices disagree on 205 vehicles, 133 of them plug-ins. The [price review](https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv)
+explains 134 of them, 52 as `destination` fees, 44 as `price_date`, 21 as
 `options` and 17 as `trim` coverage. Each entry records the lowest and
 highest observed price. The build stops if those prices change, so an old
-explanation cannot hide a new difference. The other 70 stay flagged. They
+explanation cannot hide a new difference. The other 71 stay flagged. They
 range from $5 on the 2025 Lyriq (48691) to $16,000 on the 2024 Model X
 (47915). Newer archived EPA listings added 16 of them, and we have
 not explained those yet. A flag does not identify which source is wrong.
