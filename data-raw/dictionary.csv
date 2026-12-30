@@ -160,5 +160,6 @@ trims,horsepower,numeric,hp,Horsepower.,CarSheet or Car and Driver
 trims,curb_weight_lbs,numeric,pounds,Curb weight.,CarSheet or Car and Driver
 trims,battery_kwh,numeric,kWh,Usable battery energy.,EV Compare
 trims,sources,character,,"Sources for the row, separated by a vertical bar: manufacturer, evcompare, carsheet, epa_listing or car_and_driver. The first supplies the name and price.",Open Vehicle Specs
+trims,source_id,character,,"Record in the first source listed: the CarSheet or EV Compare ID, or the URL of the manufacturer, FuelEconomy.gov or Car and Driver page. If several records give the same name and price, this is one of them.",Open Vehicle Specs
 trims,msrp_includes_delivery,logical,,"TRUE if the price is known or likely to include the delivery fee, which is not part of MSRP.",Open Vehicle Specs
 trims,shared,logical,,"TRUE if the source trim fits several EPA IDs equally well and is listed under each one.",Open Vehicle Specs

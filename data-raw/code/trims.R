@@ -42,7 +42,8 @@ listed_trims <- function(vehicles, cars, manufacturer) {
   vehicles |>
     filter(msrp_source %in% "epa_listing", !is.na(msrp_usd), year != 2011) |>
     named_versions(bind_rows(cars[c("make", "trim")], manufacturer[c("make", "trim")])) |>
-    inner_join(select(vehicles, id, msrp = msrp_usd), join_by(id))
+    inner_join(select(vehicles, id, msrp = msrp_usd), join_by(id)) |>
+    mutate(source_id = str_c("https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=", id))
 }
 
 # One source must name every trim it links to the EPA ID without repeating a
@@ -71,7 +72,7 @@ find_trims <- function(vehicles, cars, evs, manufacturer, cad) {
     mutate(trim = trim_label(trim, baseModel), eligible = TRUE)
   evidence <- bind_rows(
     manufacturer = manufacturer |>
-      select(id, trim, msrp) |>
+      select(id, trim, msrp, source_id = url) |>
       inner_join(models, join_by(id)) |>
       mutate(trim = trim_label(trim, baseModel), eligible = TRUE),
     evcompare = evcompare, carsheet = carsheet,
@@ -99,7 +100,7 @@ find_trims <- function(vehicles, cars, evs, manufacturer, cad) {
       curb_weight_lbs = first(curb_weight_lbs, na_rm = TRUE),
       battery_kwh = first(usableKwh, na_rm = TRUE),
       msrp_includes_delivery = first(msrp_includes_delivery), shared = first(shared),
-      sources = str_c(source, collapse = "|"), .by = c(id, key)
+      sources = str_c(source, collapse = "|"), source_id = first(source_id), .by = c(id, key)
     ) |>
     arrange(id, msrp_usd, key) |>
     select(-key)
@@ -149,5 +150,5 @@ add_ovs_ids <- function(trims, registry) {
     mutate(key = name_key(trim)) |>
     left_join(ids, join_by(id, key), relationship = "one-to-one", unmatched = "drop") |>
     select(ovs_id, id, trim, msrp_usd, horsepower, curb_weight_lbs, battery_kwh, sources,
-           msrp_includes_delivery, shared)
+           source_id, msrp_includes_delivery, shared)
 }

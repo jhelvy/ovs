@@ -12,6 +12,8 @@ Doubles the trims, from 26,787 to 57,792, and prices 1,580 more vehicles.
 - **New column `msrp_includes_delivery` in both tables.** It marks prices that may include the delivery
   fee, which is not part of MSRP: 1,381 trims and 219 vehicles. Of those vehicles, 120 are EPA prices
   from 2011 that earlier releases did not flag.
+- **New column `source_id` in `trims`.** It gives the CarSheet or EV Compare ID, or the page URL, behind
+  each trim's name and price. See [how to use it](https://jhelvy.github.io/ovs/vignettes/get-started.html#trace-a-trim-to-its-source).
 - 30,495 vehicles have a price, up from 28,915.
 - A trim name that repeats within a vehicle now says what differs, such as "LX, Coupe".
 - **1,893 price intervals changed.** 1,216 are narrower, because trims of other versions no longer

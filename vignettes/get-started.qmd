@@ -93,6 +93,25 @@ last. A second source adds values only when its trim name matches.
 
 Each `ovs_id` is permanent and is never reused.
 
+### Trace a trim to its source
+
+`sources` names where a trim comes from. `source_id` gives the record in the first source listed, which
+supplies the name and price.
+
+```{r}
+trims |>
+  filter(id == 48666) |>
+  select(ovs_id, trim, msrp_usd, sources, source_id)
+```
+
+| First source | `source_id` |
+| --- | --- |
+| `carsheet` | `carsheet_id` in the [CarSheet file](https://github.com/jhelvy/ovs/blob/main/data-raw/carsheet.parquet) |
+| `evcompare` | `id` in the [EV Compare file](https://github.com/jhelvy/ovs/blob/main/data-raw/evcompare.json) |
+| `manufacturer`, `epa_listing`, `car_and_driver` | URL of the page |
+
+If several records give the same name and price, `source_id` is one of them.
+
 ## Example: electric range by model year
 
 How has the range of electric vehicles changed, and have other makes caught up

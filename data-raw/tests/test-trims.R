@@ -21,7 +21,8 @@ test_that("the saved trims rebuild from the inputs and registry without new IDs"
 
 test_that("trims hold only their own values and join to one vehicle", {
   expect_named(public, c("ovs_id", "id", "trim", "msrp_usd", "horsepower", "curb_weight_lbs",
-                         "battery_kwh", "sources", "msrp_includes_delivery", "shared"))
+                         "battery_kwh", "sources", "source_id",
+                         "msrp_includes_delivery", "shared"))
   expect_false(anyNA(public[c("msrp_includes_delivery", "shared")]))
   expect_false(anyNA(public$ovs_id) || anyDuplicated(public$ovs_id) > 0)
   expect_false(anyDuplicated(transmute(public, id, key = name_key(trim))) > 0)
@@ -35,6 +36,33 @@ test_that("trims hold only their own values and join to one vehicle", {
     inner_join(saved, join_by(id))
   expect_equal(bounds$low, bounds$msrp_min_usd)
   expect_equal(bounds$high, bounds$msrp_max_usd)
+})
+
+test_that("source_id leads to the record with the trim's price", {
+  expect_false(anyNA(public$source_id))
+  first <- public |>
+    left_join(select(saved, id, year, make, baseModel), join_by(id)) |>
+    mutate(source = str_extract(sources, "^[^|]+"))
+  from <- function(name) filter(first, source == name)
+  sheet <- inner_join(from("carsheet"), carsheet, join_by(source_id == carsheet_id),
+                      suffix = c("", ".source"))
+  expect_equal(nrow(sheet), nrow(from("carsheet")))
+  expect_equal(sheet$msrp_usd, as.numeric(sheet$msrp))
+  expect_equal(sheet$year, as.integer(sheet$year.source))
+  evs <- inner_join(from("evcompare"), feed, join_by(source_id == id), suffix = c("", ".source"))
+  expect_equal(nrow(evs), nrow(from("evcompare")))
+  expect_equal(evs$msrp_usd, as.numeric(evs$msrp))
+  # A page's price is higher only by the delivery fee.
+  pages <- inner_join(from("car_and_driver"), cad, join_by(source_id == url), suffix = c("", ".source"))
+  expect_equal(nrow(pages), nrow(from("car_and_driver")))
+  expect_equal(pages$year, as.integer(pages$year.source))
+  expect_true(all(if_else(pages$msrp_includes_delivery, pages$price == pages$msrp_usd,
+                          pages$price > pages$msrp_usd)))
+  maker <- inner_join(from("manufacturer"), prices,
+                      join_by(id, source_id == url, msrp_usd == msrp), relationship = "many-to-many")
+  expect_setequal(maker$ovs_id, from("manufacturer")$ovs_id)
+  epa <- from("epa_listing")
+  expect_equal(str_extract(epa$source_id, "[0-9]+$"), as.character(epa$id))
 })
 
 test_that("identified trims are listed and unresolved ones are left out", {
@@ -67,6 +95,7 @@ test_that("two sources for one trim share a row and siblings keep their own valu
   found <- find_trims(vehicle, cars, feed, prices, no_cad)
   expect_equal(found$trim, c("EX", "SX Touring"))
   expect_equal(found$sources, c("manufacturer|carsheet", "manufacturer"))
+  expect_equal(found$source_id, filter(prices, id == 48666)$url)
   expect_equal(found$msrp_usd, c(34490, 40790))
   expect_equal(found$horsepower, c(180, NA))
 })

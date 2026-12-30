@@ -194,7 +194,7 @@
 #' trims here is unresolved, not trimless.
 #'
 #' @format
-#' A data frame with 57,792 rows and 10 columns.
+#' A data frame with 57,792 rows and 11 columns.
 #'
 #' Variable | Unit | Description | Source
 #' -------- | ---- | ----------- | ------
@@ -206,6 +206,7 @@
 #' `curb_weight_lbs` | pounds | Curb weight. | CarSheet or Car and Driver
 #' `battery_kwh` | kWh | Usable battery energy. | EV Compare
 #' `sources` |  | Sources for the row, separated by a vertical bar: manufacturer, evcompare, carsheet, epa_listing or car_and_driver. The first supplies the name and price. | Open Vehicle Specs
+#' `source_id` |  | Record in the first source listed: the CarSheet or EV Compare ID, or the URL of the manufacturer, FuelEconomy.gov or Car and Driver page. If several records give the same name and price, this is one of them. | Open Vehicle Specs
 #' `msrp_includes_delivery` |  | TRUE if the price is known or likely to include the delivery fee, which is not part of MSRP. | Open Vehicle Specs
 #' `shared` |  | TRUE if the source trim fits several EPA IDs equally well and is listed under each one. | Open Vehicle Specs
 #'

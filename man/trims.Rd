@@ -5,7 +5,7 @@
 \alias{trims}
 \title{Trims in the Open Vehicle Specs data}
 \format{
-A data frame with 57,792 rows and 10 columns.\tabular{llll}{
+A data frame with 57,792 rows and 11 columns.\tabular{llll}{
    Variable \tab Unit \tab Description \tab Source \cr
    \code{ovs_id} \tab  \tab Permanent ID of the trim. Unique in this table. \tab Open Vehicle Specs \cr
    \code{id} \tab  \tab EPA vehicle ID. Joins to the vehicles table. \tab EPA \cr
@@ -15,6 +15,7 @@ A data frame with 57,792 rows and 10 columns.\tabular{llll}{
    \code{curb_weight_lbs} \tab pounds \tab Curb weight. \tab CarSheet or Car and Driver \cr
    \code{battery_kwh} \tab kWh \tab Usable battery energy. \tab EV Compare \cr
    \code{sources} \tab  \tab Sources for the row, separated by a vertical bar: manufacturer, evcompare, carsheet, epa_listing or car_and_driver. The first supplies the name and price. \tab Open Vehicle Specs \cr
+   \code{source_id} \tab  \tab Record in the first source listed: the CarSheet or EV Compare ID, or the URL of the manufacturer, FuelEconomy.gov or Car and Driver page. If several records give the same name and price, this is one of them. \tab Open Vehicle Specs \cr
    \code{msrp_includes_delivery} \tab  \tab TRUE if the price is known or likely to include the delivery fee, which is not part of MSRP. \tab Open Vehicle Specs \cr
    \code{shared} \tab  \tab TRUE if the source trim fits several EPA IDs equally well and is listed under each one. \tab Open Vehicle Specs \cr
 }

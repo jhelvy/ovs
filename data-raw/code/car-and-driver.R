@@ -188,7 +188,7 @@ car_and_driver_trims <- function(vehicles, cad, cars) {
     mutate(repeats = n_distinct(msrp) > 1, .by = c(id, short)) |>
     mutate(trim = if_else(repeats, full, short), key = name_key(trim)) |>
     summarise(
-      trim = first(trim), shared = any(shared), horsepower = consensus(horsepower),
+      trim = first(trim), source_id = first(url), shared = any(shared), horsepower = consensus(horsepower),
       curb_weight_lbs = consensus(curb_weight_lbs),
       .by = c(id, key, msrp, msrp_includes_delivery)
     ) |>
